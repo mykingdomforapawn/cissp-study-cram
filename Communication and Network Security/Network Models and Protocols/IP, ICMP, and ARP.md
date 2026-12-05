@@ -54,8 +54,7 @@ The **Internet Control Message Protocol** carries **error and diagnostic message
 
 Abuse:
 
-- **Ping flood / Smurf**: ICMP echo requests sent to a broadcast address with a spoofed source so every host replies to the victim (amplification). **Fraggle** is the same with UDP.
-- **Ping of death**: oversized ICMP packet crashing old stacks.
+- **Denial of service**: ping floods, Smurf (echo requests to a broadcast address with the victim's spoofed source), and the ping of death all abuse ICMP; see [[Denial-of-Service Attacks]].
 - **ICMP redirect** can alter a host's routing; **ICMP tunneling** hides data in echo payloads.
 - **Reconnaissance**: ping sweeps and traceroute map the network.
 

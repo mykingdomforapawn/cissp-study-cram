@@ -35,7 +35,7 @@ Unlike a cluster, there is **no single owner or administrative domain**, and nod
 In a **peer-to-peer** network, every participant is both client and server, sharing resources directly with the others, with **no central server**. Examples are BitTorrent file sharing and blockchain networks. Legitimate uses include software distribution and content delivery, and some botnets use P2P for command and control.
 
 **Security concerns:**
-- **Malware** hidden in shared files, and no authority vouches for what is downloaded.
+- **Malware** hidden in shared files, and no authority vouches for what is downloaded. P2P is one of the most common routes for malware into a network, riskier than email or chat, which pass through central gateways that can filter them.
 - **Data leakage.** Misconfigured clients share folders, and sensitive files leave the organization.
 - **Illegal content and copyright** violations, with the organization's network and liability involved.
 - **Bandwidth use** and unmanaged inbound connections that bypass perimeter controls.

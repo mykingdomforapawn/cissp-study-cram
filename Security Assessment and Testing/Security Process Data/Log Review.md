@@ -1,4 +1,4 @@
-Logs are the raw material of **accountability** — the final A of the [[AAA Framework]]. Collecting them is necessary but not sufficient: **a log nobody reviews provides no detective control**, only evidence after the fact. Log review is the process that turns stored records into detection. The operational monitoring built on top of this belongs to security operations; this note covers the review process itself.
+Logs are the raw material of **accountability** — the final A of the [[AAA Framework]]. Collecting them is necessary but not sufficient: **a log nobody reviews provides no detective control**, only evidence after the fact. Log review is the process that turns stored records into detection. The operational side — log management, syslog, and SIEM monitoring — is in [[Logging and Log Management]] and [[Security Monitoring and SIEM]]; this note covers the review process itself.
 
 ## What Log Review Is For
 

@@ -27,12 +27,12 @@ A session is closed gracefully with **FIN / ACK** exchanges, or abruptly with **
 
 Attacks that exploit TCP mechanics:
 
-- **SYN flood**: many half-open connections exhaust the server's connection table. Defenses are SYN cookies and rate limiting.
+- **SYN flood** and **TCP reset attacks** abuse the handshake and the RST flag to deny service; see [[Denial-of-Service Attacks]].
 - **Session hijacking / sequence prediction**: if the attacker can guess sequence numbers they can inject into or take over a session. Random initial sequence numbers and encryption are the defenses.
 
 ## UDP
 
-The **User Datagram Protocol** is **connectionless** and **best-effort**: no handshake, no acknowledgment, no ordering, no retransmission. The header is only 8 bytes. It suits traffic where speed matters more than every packet arriving: DNS queries, VoIP, streaming, SNMP, DHCP, TFTP. Because there is no handshake, source addresses are trivially spoofed, which makes UDP services the usual amplifiers in reflection DDoS attacks (DNS, NTP, memcached).
+The **User Datagram Protocol** is **connectionless** and **best-effort**: no handshake, no acknowledgment, no ordering, no retransmission. The header is only 8 bytes. It suits traffic where speed matters more than every packet arriving: DNS queries, VoIP, streaming, SNMP, DHCP, TFTP. Because there is no handshake, source addresses are trivially spoofed, which makes UDP services the usual amplifiers in reflection DDoS attacks (DNS, NTP, memcached; see [[Denial-of-Service Attacks]]).
 
 ## Ports
 
