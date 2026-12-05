@@ -13,6 +13,17 @@ Two concepts that define legal and ethical responsibility in security:
 
 Failing due care after due diligence is legal negligence. An organization that identified a vulnerability but took no action is liable when a breach results. The two always appear as a pair — diligence without care is just awareness of a problem you ignored.
 
+## Professional Ethics
+
+Security professionals hold privileged access and trust, so they are bound by a code of ethics as well as by law. The ISC2 Code of Ethics has four canons, listed **in order of precedence**:
+
+1. **Protect society**, the common good, necessary public trust and confidence, and the infrastructure.
+2. **Act honorably**, honestly, justly, responsibly, and legally.
+3. **Provide diligent and competent service to principals** — the employer or client.
+4. **Advance and protect the profession.**
+
+When duties conflict, the order decides: public safety comes first, duties to the employer or client come before the professional's own standing, and the profession comes last. Loyalty to an employer never extends to breaking the law or endangering the public. Ethics sit above policy: an employer cannot instruct a professional out of the first canon.
+
 ## Assessment and Audit Methods
 
 - **On-Site Assessment**

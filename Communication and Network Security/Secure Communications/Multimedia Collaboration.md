@@ -30,6 +30,17 @@ IM and persistent chat (team channels, direct messages) are the informal layer, 
 
 **Presence information** — "available", "in a meeting", location, device — is useful and is also **metadata disclosure**: it reveals schedules, travel, and working patterns, internally and sometimes to outside contacts.
 
+## Peer-to-Peer File Sharing
+
+Peer-to-peer (P2P) file sharing swaps files directly between participants' machines with no central server to police the content. It is the classic **high-risk application type**:
+
+- **Malware delivery** — files are anonymous and unvetted, and malicious copies are disguised as popular content. P2P is a common route for malware into a network.
+- **Data leakage** — misconfigured clients share whole folders, exposing internal files to the public swarm.
+- **Legal exposure** — copyrighted material on corporate systems creates liability for the organization.
+- **Bypasses controls** — traffic is often encrypted or runs on arbitrary ports, evading content filtering, and the software is rarely approved or patched.
+
+Controls: prohibit P2P clients by policy, block them with application allowlisting and egress filtering, and detect them with network monitoring. Compared with email and chat, which can at least be filtered centrally, P2P is the **higher-risk** channel.
+
 ## Common Controls
 
 - **Sanction specific platforms** and state which data classifications may be discussed on them; block or discourage the rest.

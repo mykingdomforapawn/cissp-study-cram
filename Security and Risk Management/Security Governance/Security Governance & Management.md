@@ -27,6 +27,17 @@ Governance is the oversight that ensures security strategies align with business
 
 **Rollback plan** — not a tier in the hierarchy but frequently listed alongside them: the predefined means of returning to a prior state after a change fails to meet expectations. Where the three plans above look forward, a rollback plan is the prepared retreat, and preparing it is part of authorizing the change rather than a reaction to the failure.
 
+## Plan-Do-Check-Act
+
+The **Deming cycle** is the continual-improvement loop behind management systems such as the ISO 22301 business continuity system and the ISO 27001 security management system. It is a cycle, not a project: the output of the last phase feeds the next round.
+
+- **Plan** — establish the policy, objectives, targets, controls, and procedures that serve the goal.
+- **Do** — implement and operate what was planned: put the policy, controls, and procedures into effect.
+- **Check** — monitor and review performance against the policy and objectives, report to management, and decide what remediation is needed.
+- **Act** — take corrective action based on management review, to maintain and improve the system.
+
+The common mix-up is between Do and Check: *Do* is implementation, *Check* is measurement and reporting. See [[Continuity Planning]] for the continuity system it is applied to.
+
 ## Business Cases
 
 A **business case** is a documented argument, or stated position, establishing a need to make a decision or take some form of action. Making one means demonstrating a business-specific need to alter an existing process or adopt a particular approach.

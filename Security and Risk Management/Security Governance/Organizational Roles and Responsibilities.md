@@ -41,6 +41,8 @@ How roles are assigned and rotated is a governance mechanism in itself — these
 
 - **Separation of Duties**: No single person controls an entire sensitive process end-to-end. Critical tasks are split across multiple roles so that fraud or error requires collusion. Example: the person who initiates a wire transfer cannot also be the one who approves it.
 
+- **Two-Person Control (Dual Control)**: A single sensitive *action* requires two authorized people acting together at the same time — two keys turned simultaneously, two approvals before a payment executes, two custodians present to access the key vault. Distinct from separation of duties: separation of duties splits a *process* across different roles over time, while two-person control requires simultaneous participation in *one* step. Both defeat a lone actor; only two-person control stops the single approver from acting alone within their own authority.
+
 - **Job Rotation**: Employees periodically move between roles. This exposes any irregularities that relied on one person's continuous presence to stay hidden, and cross-trains staff as a secondary benefit. Example: rotating who manages the backup system reveals if someone has been quietly deleting logs.
 
 - **Mandatory Vacation**: Employees are required to take leave and a colleague temporarily covers their duties. Fraud that requires daily intervention to conceal — such as skimming from accounts — surfaces during the absence. Example: a financial controller taking forced leave reveals discrepancies a substitute notices immediately.
