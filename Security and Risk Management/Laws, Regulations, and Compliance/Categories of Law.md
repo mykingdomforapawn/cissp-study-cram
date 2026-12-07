@@ -9,3 +9,5 @@ Legal systems classify law into categories that determine how a case is proven, 
 Administrative law is distinct in how it's created: it doesn't require an act of Congress. Executive branch agencies promulgate it directly as regulations, policies, and procedures — though it remains subject to judicial review and must stay within the bounds of the criminal and civil law the legislature has enacted.
 
 The same underlying incident is often pursued under more than one category at once — e.g., an attacker faces criminal prosecution while the breached company separately faces a regulatory fine and civil lawsuits from affected customers.
+
+The category also drives how an investigation is run: the burden of proof and the strictness of evidence handling differ for each (see [[Investigation Types]] and [[Evidence]]).

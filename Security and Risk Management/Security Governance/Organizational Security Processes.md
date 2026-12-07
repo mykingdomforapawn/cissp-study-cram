@@ -15,14 +15,7 @@ Failing due care after due diligence is legal negligence. An organization that i
 
 ## Professional Ethics
 
-Security professionals hold privileged access and trust, so they are bound by a code of ethics as well as by law. The ISC2 Code of Ethics has four canons, listed **in order of precedence**:
-
-1. **Protect society**, the common good, necessary public trust and confidence, and the infrastructure.
-2. **Act honorably**, honestly, justly, responsibly, and legally.
-3. **Provide diligent and competent service to principals** — the employer or client.
-4. **Advance and protect the profession.**
-
-When duties conflict, the order decides: public safety comes first, duties to the employer or client come before the professional's own standing, and the profession comes last. Loyalty to an employer never extends to breaking the law or endangering the public. Ethics sit above policy: an employer cannot instruct a professional out of the first canon.
+Security professionals are bound by a code of ethics as well as by law. The ISC2 canons, their order of precedence, and the complaints process are in [[Professional Ethics]]; the short version is that duty to society outranks duty to the employer.
 
 ## Assessment and Audit Methods
 

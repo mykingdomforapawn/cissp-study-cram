@@ -31,7 +31,7 @@ Different references divide the process differently, but they describe the same 
 
 ## Evidence During Response
 
-Anything gathered during an incident may end up in court or a disciplinary hearing, so it is collected as evidence from the start: preserved unaltered, documented, and tracked through a **chain of custody**. The tension is real: containment and recovery want systems cleaned and back in service quickly; investigation wants them left untouched. The incident response plan decides in advance which takes priority for which kinds of system.
+Anything gathered during an incident may end up in court or a disciplinary hearing, so it is collected as evidence from the start: preserved unaltered, documented, and tracked through a **chain of custody**. The tension is real: containment and recovery want systems cleaned and back in service quickly; investigation wants them left untouched. The incident response plan decides in advance which takes priority for which kinds of system. Evidence rules and handling are in [[Evidence]], [[Digital Forensics]], and [[Investigation Process]].
 
 ## Counterattacks
 
