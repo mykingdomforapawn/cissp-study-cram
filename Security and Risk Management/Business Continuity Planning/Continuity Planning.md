@@ -2,10 +2,7 @@ The third element of BCP (see [[BCP vs DRP]]) turns BIA priorities into actual r
 
 Common continuity strategies:
 
-- **Alternate sites** — facilities to fail over to when a primary site is unavailable:
-	- **Hot site** — fully equipped and near-live, fastest to activate, most expensive
-	- **Warm site** — partially equipped, requires some setup and data restoration
-	- **Cold site** — bare facility with power/space only, cheapest but slowest to activate
+- **Alternate sites** — facilities to fail over to when a primary site is unavailable (hot, warm, cold, mobile, cloud; see [[Recovery Strategy]])
 - **Personnel continuity** — succession planning and cross-training so critical roles aren't single points of failure
 - **Communications continuity** — backup channels to reach staff, customers, and partners when primary systems are down
 - **Alternative systems** — redundant components (e.g., a second communications circuit) that take over when the primary fails; one of several general provision categories alongside hardening a system or reducing its exposure
