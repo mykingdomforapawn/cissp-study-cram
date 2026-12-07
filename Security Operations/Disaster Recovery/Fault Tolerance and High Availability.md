@@ -20,6 +20,7 @@
 
 - **Failover cluster** — two or more servers share a workload; if one fails, another takes over. Active-active vs active-passive, virtual IPs, and split-brain are in [[Load Balancing and Quality of Service]].
 - **Clustering** adds **shared state or storage** between nodes, so the survivor can continue the work, not just accept new requests.
+- A **load balancer in front of multiple servers** protects against **any cause** of a single server failing, while dual power supplies or RAID each cover only one failure type. RAID protects the **disks** only, while clustering and load balancing protect **server compute**.
 - **Redundant components** inside one server: dual power supplies, multiple network cards, hot-swappable fans and memory.
 - **Virtualization** moves a VM to another host on failure or for maintenance (see [[Virtualization and Hypervisors]]).
 - **Geographic redundancy** extends the same idea across sites (see [[Recovery Strategy]]).
@@ -34,6 +35,11 @@ Power failure is the most common cause of facility outages. The details are in [
 
 - **Fail-secure** (fail closed) mechanisms halt or deny on error so confidentiality and integrity are preserved (see [[Secure Design Principles]]).
 - After a failure the system should come back in a **secure state**, typically a **single-user or maintenance mode** with limited access, so an administrator can **check for integrity damage** and then restore normal operation.
+- Four recovery types, from least to most automated:
+	- **Manual recovery** — an administrator must intervene to bring the system back to a secure state.
+	- **Automated recovery** — the system recovers itself with **no administrator**, for at least one type of failure.
+	- **Automated recovery without undue loss** — as automated, but also ensures **no sensitive objects are lost or damaged**, using mechanisms such as transaction rollback and checkpoints.
+	- **Function recovery** — individual **functions** are recovered securely, and if a function **cannot be recovered securely it is rolled back or terminated**, so the system never continues in an insecure state.
 - The recovery sequence: **restore** from a known state, **verify** files and permissions, then **resume** normal operation.
 - Common triggers: an unexpected system reboot or crash, media failure, or a discovered security violation.
 
@@ -47,3 +53,4 @@ QoS keeps critical traffic working under contention and is covered in [[Load Bal
 - **Parity** lets an array rebuild a failed disk; rebuilds are vulnerable windows.
 - **Clustering** removes the server as a SPOF; the load balancer and the shared storage can still be SPOFs.
 - **Trusted recovery** returns a failed system to a secure state with controls intact, usually via restricted maintenance mode and an integrity check.
+- **Manual** needs an administrator, **automated** does not, **without undue loss** also protects objects from damage, **function recovery** rolls back or terminates what it cannot recover securely.

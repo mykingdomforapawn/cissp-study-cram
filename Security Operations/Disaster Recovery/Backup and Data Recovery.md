@@ -4,11 +4,11 @@ Backups are the last line of defense against data loss from disasters, hardware 
 
 Backup types differ in what they copy and how they treat the **archive bit** (a file attribute set when a file changes).
 
-| Type | Copies | Archive bit | Backup time | Restore |
-|---|---|---|---|---|
-| **Full** | **Everything** | Cleared | Longest | Fastest: one set |
-| **Incremental** | Changes since the **last backup of any type** | Cleared | Shortest | Slowest: last full **plus every incremental** in order |
-| **Differential** | Changes since the **last full** backup | **Not** cleared | Grows through the week | Last full **plus the latest differential** only |
+| Type             | Copies                                        | Archive bit     | Backup time            | Restore                                                |
+| ---------------- | --------------------------------------------- | --------------- | ---------------------- | ------------------------------------------------------ |
+| **Full**         | **Everything**                                | Cleared         | Longest                | Fastest: one set                                       |
+| **Incremental**  | Changes since the **last backup of any type** | Cleared         | Shortest               | Slowest: last full **plus every incremental** in order |
+| **Differential** | Changes since the **last full** backup        | **Not** cleared | Grows through the week | Last full **plus the latest differential** only        |
 
 - Incremental and differential are used between full backups: incremental is quick to make but slow to restore, differential makes the opposite trade.
 - With **incremental**, a missing or corrupt set in the chain breaks the restore of everything after it.

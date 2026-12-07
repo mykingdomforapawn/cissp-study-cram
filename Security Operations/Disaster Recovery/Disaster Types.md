@@ -16,16 +16,16 @@ A **disaster** is any event that disrupts critical operations long enough to thr
 
 ## Human-Made Disasters
 
-| Disaster | Typical impact | Typical mitigation |
-|---|---|---|
-| **Fire** (arson, accident, electrical) | As above, often from carelessness | Fire prevention, housekeeping, suppression |
-| **Terrorism** | Casualties, building loss, area closed | Location choice, perimeter and access control (see [[Perimeter Security Controls]]), personnel safety (see [[Personnel Safety and Security]]) |
-| **Bombing / explosion** (also industrial accidents, gas leaks) | Structural loss, area evacuated | Setback distance, blast-resistant design, evacuation plans |
-| **Power outage** | Systems down, data corruption | UPS and generators (see [[Fault Tolerance and High Availability]]) |
-| **Network, utility, and infrastructure failure** | Connectivity, water, cooling, or telecom lost | Redundant carriers and paths, diverse routing, SLAs |
-| **Hardware / software failure** | Outage, data loss, bad patches | Redundancy, spares, change control (see [[Change Management]]) |
-| **Strikes / picketing** | Staff absent, site blocked, supply disruption | Cross-trained staff, contractors, alternate access, good labor relations |
-| **Theft / vandalism** | Equipment or data loss, sabotage | Physical controls (see [[Physical Access Controls]]), insider controls (see [[Personnel Security Lifecycle]]) |
+| Disaster                                                       | Typical impact                                | Typical mitigation                                                                                                                            |
+| -------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fire** (arson, accident, electrical)                         | As above, often from carelessness             | Fire prevention, housekeeping, suppression                                                                                                    |
+| **Terrorism**                                                  | Casualties, building loss, area closed        | Location choice, perimeter and access control (see [[Perimeter Security Controls]]), personnel safety (see [[Personnel Safety and Security]]) |
+| **Bombing / explosion** (also industrial accidents, gas leaks) | Structural loss, area evacuated               | Setback distance, blast-resistant design, evacuation plans                                                                                    |
+| **Power outage**                                               | Systems down, data corruption                 | UPS and generators (see [[Fault Tolerance and High Availability]])                                                                            |
+| **Network, utility, and infrastructure failure**               | Connectivity, water, cooling, or telecom lost | Redundant carriers and paths, diverse routing, SLAs                                                                                           |
+| **Hardware / software failure**                                | Outage, data loss, bad patches                | Redundancy, spares, change control (see [[Change Management]])                                                                                |
+| **Strikes / picketing**                                        | Staff absent, site blocked, supply disruption | Cross-trained staff, contractors, alternate access, good labor relations                                                                      |
+| **Theft / vandalism**                                          | Equipment or data loss, sabotage              | Physical controls (see [[Physical Access Controls]]), insider controls (see [[Personnel Security Lifecycle]])                                 |
 
 - **Utilities are shared dependencies.** A single carrier, a single power feed, or a single route into the building is a single point of failure even when the servers are redundant.
 - **Cyberattacks** (ransomware, destructive malware) are also disasters when they take systems out for days, and are handled by [[Incident Response Process]] with recovery from backups.

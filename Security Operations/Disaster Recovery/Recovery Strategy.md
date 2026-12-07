@@ -3,6 +3,7 @@ Recovery strategy turns the [[Business Impact Analysis]] into decisions about **
 ## Business Unit and Functional Priorities
 
 - The BIA ranks functions by criticality and sets each one's **RTO** and **RPO**. Recovery proceeds in that order, **not** in order of which department is loudest or senior.
+- **Life safety systems come first** (fire suppression, alarms, evacuation, environmental controls that protect people), ahead of any business system, because people are always the highest priority.
 - Recovery also follows **dependencies**: a function cannot come up before the network, authentication, and data it relies on.
 - Priorities must be agreed with business unit leaders in advance, because nobody can negotiate them during a disaster.
 
@@ -49,6 +50,7 @@ An alternate site takes over when the primary is unusable. It must be **far enou
 
 Cloud infrastructure can act as a **hot, warm, or cold site** without owning a facility.
 
+- **Location independence**: cloud-stored backups are reachable from **whichever site** recovery ends up at, which suits plans that have not fixed the recovery location.
 - **Cost**: pay for capacity when needed, with only data replication running continuously (a "pilot light" approach); no idle hardware.
 - **Speed and geography**: resources start in minutes and can run in several **regions**, so a regional disaster does not take all of them.
 - **Responsibility**: the customer still owns recovery of its **own data, configuration, and backups**; the provider's availability SLA does not replace a DR plan (see [[Cloud Service and Deployment Models]]).

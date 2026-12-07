@@ -9,6 +9,15 @@ The disaster recovery plan (DRP) is the technical, executable part of continuity
 - **Logistics and supplies** — everything staff need to work: **transport** to the site, food, lodging, equipment, forms, **spare hardware**, and cash. Also **vendor** and **service-level agreement** contacts, plus pre-arranged emergency purchasing authority.
 - **Documentation** — current **network diagrams, system inventories, configurations, restore procedures, and credentials**, stored securely off-site. A plan with stale diagrams recovers a system that no longer exists. Documentation and training also need **change control** so they follow changes in the environment (see [[Change Management]]).
 
+## Plan Documents
+
+One plan serves several audiences, so it is usually a **set of documents**:
+
+- **Executive summary** — a high-level, non-technical view of the whole effort, for senior management and for **public relations and others who need an overview** while recovery is underway.
+- **Technical guides** — detailed procedures for the IT staff doing the recovery.
+- **Department-specific plans** — what each business unit does to continue or restore its own function.
+- **Checklists** — short, step-by-step lists for the first actions and for each recovery task.
+
 ## Recovery vs Restoration
 
 These are two separate phases with **separate teams**:
