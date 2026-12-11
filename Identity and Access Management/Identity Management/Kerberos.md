@@ -29,7 +29,7 @@ Two consequences worth holding on to:
 ## Strengths and Weaknesses
 
 - **What it provides**: **authentication** is the primary purpose — proving a principal is who it claims to be. Confidentiality and integrity come along as side effects of the symmetric encryption protecting tickets and session traffic. It provides **no accounting or logging of its own**, so Kerberos alone does not deliver accountability; that comes from the systems and directory around it (see [[AAA Framework]]).
-- **Strengths**: no password on the wire, mutual authentication, replay protection through timestamps, and a single place to revoke an identity.
+- **Strengths**: no password on the wire, mutual authentication, and replay protection through timestamps.
 - **The KDC is a single point of failure** — it is unavailable and nobody authenticates; it is compromised and every identity in the realm is forgeable. Deploy it redundantly and treat it as the most protected asset in the domain (compare the directory itself in [[Single Sign-On and Directory Services]]).
 - Depends on **time synchronization** and on the strength of the key derived from the user's password — a weak password remains offline-crackable from captured material.
 
@@ -44,12 +44,3 @@ Two consequences worth holding on to:
 | **Silver ticket** | With **one service account's** key, an attacker forges tickets for that service alone — quieter, since the KDC is never contacted | Service account key rotation, monitor service-side logons without matching KDC events |
 
 Golden and silver tickets are the reason domain controller compromise is treated as unrecoverable by patching alone. The credential-theft tooling that harvests the underlying hashes is covered in [[Access Control Attacks]].
-
-## Key Points
-
-- **Kerberos uses symmetric cryptography and a trusted KDC; the password never crosses the network.**
-- **Its purpose is authentication; confidentiality and integrity are side effects, and it logs nothing, so accountability comes from elsewhere.**
-- **The AS issues a TGT, the TGS exchanges it for a service ticket, and the service validates the ticket with its own key.**
-- **Tickets are time-stamped and short-lived, so Kerberos depends on synchronized clocks — skew breaks authentication.**
-- **The KDC is a single point of failure and the highest-value target in the realm.**
-- **Kerberoasting cracks service tickets offline; a golden ticket forges any identity from the KDC key, a silver ticket forges access to one service.**

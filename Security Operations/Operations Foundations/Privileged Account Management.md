@@ -11,7 +11,7 @@ Privileged accounts — administrators, root, service accounts, database owners,
 - **Inventory and ownership.** Every privileged account has a named owner. Unowned admin accounts are the ones left behind after someone leaves.
 - **Separate admin identities.** Administrators hold a normal account for daily work and a distinct privileged account used only for administrative tasks, so routine email and browsing never run with elevated rights.
 - **Just-in-time elevation.** Privilege is granted for a bounded window on request and automatically revoked, rather than held permanently. The standing attack surface shrinks to near zero between tasks.
-- **Credential vaulting.** Shared and service account passwords live in a vault that checks them out per use, rotates them afterward, and records who had them — restoring individual accountability for a shared account.
+- **Credential vaulting.** Shared and service account passwords are checked out per use, rotated afterward, and recorded, restoring individual accountability (mechanics in [[Credential and Session Management]]).
 - **Enhanced monitoring.** Privileged sessions are logged in more detail than ordinary ones, often recorded in full, and reviewed rather than merely retained.
 - **Separation of duties applied to administration.** The person who grants privileged access is not the person who reviews the access logs (see [[Organizational Roles and Responsibilities]]).
 - **Frequent recertification.** Privileged access is reviewed on a shorter cycle than standard access, and revoked on role change rather than only on termination.

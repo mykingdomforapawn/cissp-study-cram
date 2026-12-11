@@ -76,13 +76,7 @@ Several named ideas express the same instinct:
 
 **Zero trust** removes the idea of a trusted internal network. The slogan is **"never trust, always verify"**. Location on the network grants nothing; every request is evaluated on its own.
 
-- **Assume breach** — design as if the attacker is already inside, the same philosophy as in [[Defense in Depth]].
-- **Verify explicitly** — authenticate and authorize every request using identity, device health, location, and context, not network position.
-- **Least privilege** — grant only what the task needs, often just in time.
-- **Micro-segmentation** — small isolated zones so a compromise cannot move laterally.
-- **Continuous evaluation** — trust is re-assessed during a session, not granted once at login.
-
-Zero trust is a strategy, not a single product. The enforcement architecture — policy engine, policy administrator, and policy enforcement point, split across a control and a data plane — is in [[Zero Trust Architecture]].
+It assumes breach (the philosophy of [[Defense in Depth]]) and verifies every request explicitly. Tenets, the policy engine/administrator/enforcement point architecture, and implementation are in [[Zero Trust Architecture]].
 
 An **air gap** (see [[Network Segmentation]]) is the opposite end of the spectrum: zero trust controls connectivity request by request, while an air gap removes it. It is not absolute, since removable media, insiders, and side channels can still cross it.
 

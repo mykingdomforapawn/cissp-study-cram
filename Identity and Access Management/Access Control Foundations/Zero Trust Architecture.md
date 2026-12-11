@@ -2,13 +2,7 @@
 
 ## Why the Perimeter Model Failed
 
-The traditional model is a hard shell around a soft interior: authenticate once at the edge, then move freely. Three changes broke it.
-
-- **The perimeter dissolved** — cloud services, remote work, and partner access mean most resources and many users are outside it.
-- **One compromise became total** — an attacker who phishes a single user inherits a trusted position and moves east-west unopposed (see [[Network Segmentation]]).
-- **Trust was implicit and permanent** — nothing re-checked the session after login.
-
-Zero trust inverts all three: no implicit trust from location, the smallest possible unit of access, and continuous re-evaluation.
+The traditional model is a hard shell around a soft interior: authenticate once at the edge, then move freely. It broke because the **perimeter dissolved** (cloud, remote work, partner access), **one compromise became total** (a phished user inherits a trusted position and moves east-west, see [[Network Segmentation]]), and **trust was implicit and permanent** (nothing re-checked the session). Zero trust inverts all three: no implicit trust from location, the smallest possible unit of access, and continuous re-evaluation.
 
 ## Core Tenets
 
@@ -20,7 +14,7 @@ Drawn from **NIST SP 800-207**:
 - The decision is **dynamic**, based on identity, device posture, behavior, and other context — this is attribute- and risk-based authorization (see [[Access Control Models]]).
 - Nothing is permanently trusted: the organization **monitors the integrity and posture** of everything it owns and re-evaluates.
 - Authentication and authorization are **strictly enforced before** access, and re-enforced continually during the session.
-- The organization **collects telemetry** on the current state and uses it to improve policy.
+- The organization **collects telemetry** and uses it to improve policy.
 
 ## Policy Enforcement Architecture
 
@@ -38,13 +32,13 @@ Feeding the policy engine: identity management, device inventory and endpoint po
 
 ## Implementation
 
-Zero trust is an architecture reached incrementally, not a product. The usual path:
+Zero trust is reached incrementally, not bought. The usual path:
 
-1. **Identify the protect surface** — the specific data, applications, assets, and services worth defending. Smaller and better defined than the whole attack surface.
-2. **Map the transaction flows** to those resources, so policy can be written against real traffic.
+1. **Identify the protect surface** — the specific data, applications, assets, and services worth defending.
+2. **Map the transaction flows** to those resources.
 3. **Place enforcement close to the resource** — microsegmentation, identity-aware proxies, host firewalls (see [[Network Segmentation]]).
 4. **Write least-privilege policy per resource**, in attribute terms rather than by network address.
-5. **Monitor and refine continuously** — the telemetry is both the detection mechanism and the input for the next policy revision.
+5. **Monitor and refine continuously**, using telemetry as the input for the next policy revision.
 
 **SASE** delivers much of this from the cloud, enforcing policy near the user wherever they are; see [[Secure Design Principles]].
 
@@ -54,12 +48,3 @@ Zero trust is an architecture reached incrementally, not a product. The usual pa
 - The **policy engine becomes the critical asset**: compromise it and every decision is attacker-controlled; lose it and nothing is reachable.
 - Continuous verification has a user-experience cost, which is why risk-based step-up is preferred over constant re-prompting.
 - Legacy applications that cannot express identity or attributes have to be fronted by a proxy or left in a segmented enclave.
-
-## Key Points
-
-- **Zero trust grants nothing based on network location; every request is authenticated, authorized, and encrypted.**
-- **Access is per session and per resource, and never implies access to anything else.**
-- **The policy engine decides, the policy administrator establishes the session, the policy enforcement point enforces it on the data path.**
-- **The policy engine and administrator are the control plane; the PEP is the data plane.**
-- **Decisions depend on identity, device posture, and risk — so accurate identity and asset inventories are the prerequisite.**
-- **NIST SP 800-207 is the reference architecture.**

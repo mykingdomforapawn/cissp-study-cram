@@ -1,4 +1,4 @@
-Not every subject is a person. Devices and software identities authenticate too, and they are usually the weakest-governed credentials in an environment — they do not forget passwords, so nobody notices they were never rotated.
+Not every subject is a person. Devices and software identities authenticate too, and they are usually the weakest-governed credentials in an environment.
 
 ## Device Authentication
 
@@ -18,8 +18,7 @@ The device itself proves identity before its user is even considered, so that a 
 - Use **certificates, API keys, or signed tokens**, not interactive passwords.
 - Grant **least privilege** and scope to a single purpose; service accounts accumulate rights because nobody owns them.
 - **Deny interactive logon** so the account cannot be used as a person.
-- **Rotate automatically.** Static long-lived secrets in config files and scripts are the classic weakness — see [[Credential and Session Management]].
-- Prefer **platform-managed identities** that issue short-lived credentials on demand, removing the stored secret entirely.
+- **Rotate automatically.** Static long-lived secrets in scripts and config files are the classic weakness; platform-managed identities and vault retrieval are in [[Credential and Session Management]].
 - Assign a **human owner** so the account appears in access reviews.
 
 ## Mutual Authentication
@@ -27,9 +26,3 @@ The device itself proves identity before its user is even considered, so that a 
 **Both parties prove identity to each other**, rather than only the client proving itself to the server. This is what defeats impostor servers: evil twin access points, phished login pages, and on-path interception.
 
 Examples: **mutual TLS** (client and server certificates), **EAP-TLS**, **Kerberos** (the service also proves itself to the client), **MS-CHAPv2**. A server-only TLS handshake authenticates the server to the client — mutual TLS adds the reverse, which is why it is the common choice between services.
-
-## Key Points
-
-- **Device identity uses certificates, TPM-bound keys, and 802.1X; fingerprinting is a signal, not a control.**
-- **Service accounts need least privilege, no interactive logon, an owner, and automatic rotation — short-lived managed identities are better than stored secrets.**
-- **Mutual authentication means both sides prove identity, and it is what stops impostor servers.**

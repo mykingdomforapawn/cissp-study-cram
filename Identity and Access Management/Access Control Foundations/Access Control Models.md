@@ -33,7 +33,7 @@ Permissions are granted to **roles** matching job functions, and users receive p
 
 - Fits organizations with **high turnover** and well-defined functions, which is most of them.
 - Makes the intended policy reviewable in one place and makes transfers survivable — the standard defense against **privilege creep** (see [[Identity and Access Provisioning Lifecycle]]).
-- Cost: a role is an approximation, so any usable role over-grants somebody. Too many narrow roles ("role explosion") returns to unmanageability.
+- Cost: a role is an approximation, so any usable role over-grants somebody ([[AAA Framework]] on abstraction). Too many narrow roles ("role explosion") returns to unmanageability.
 - Implemented with **groups** in most directory products; group membership is the practical form of a role.
 
 Three mechanics that decide most questions about RBAC:
@@ -42,7 +42,7 @@ Three mechanics that decide most questions about RBAC:
 - **Roles are hierarchical**, derived from the organization's own structure: a senior role typically inherits the permissions of the junior roles beneath it, so the hierarchy is defined once rather than re-listed per role.
 - **RBAC uses no labels.** Labels are MAC. If a question mentions clearance or classification labels, it has left RBAC behind.
 
-Holding multiple roles over a career is how **privilege creep** (also called **creeping privileges**) happens: roles accumulate at each transfer and the old ones are never removed. The fix is removal at transfer plus periodic access review, not better role design — see [[Identity and Access Provisioning Lifecycle]].
+Privilege creep (roles accumulating across transfers) is covered in [[Identity and Access Provisioning Lifecycle]].
 
 ### Rule-Based Access Control
 
@@ -50,7 +50,7 @@ Access is decided by **global rules applied to every subject alike** — typical
 
 - The firewall ruleset is the canonical example; so is "no logins outside business hours".
 - The distinguishing feature: the rule is attached to **the system, not to the identity**. The same rule tests every request.
-- An **ACL** is often classified here as well, and the two framings are both correct: an ACL is a column of the access control matrix *and* an ordered set of rules evaluated against each request, ending in implicit deny. Think of the matrix view as what an ACL **describes** and the rule view as how it is **evaluated**.
+- An **ACL** is often classified here too: it is a column of the access control matrix *and* an ordered rule set ending in implicit deny — the matrix view is what it **describes**, the rule view how it is **evaluated**.
 
 ### Attribute-Based Access Control (ABAC)
 
@@ -79,12 +79,3 @@ Access depends on a **risk score computed at the moment of the request** — loc
 | **Risk-based** | Administrators, via a **risk model** | A score computed per request | Adaptive authentication |
 
 The discriminator is usually a single phrase: *owner decides* → DAC; *labels or clearance* → MAC; *job function or high turnover* → RBAC; *applies to everyone equally* → rule-based; *combination of conditions* → ABAC.
-
-## Key Points
-
-- **DAC lets the owner decide; everything else is nondiscretionary and set centrally.**
-- **MAC compares a subject's clearance label with an object's classification label and cannot be overridden by users.**
-- **MAC environments are hierarchical, compartmentalized, or hybrid; compartments enforce need-to-know.**
-- **RBAC assigns permissions to job functions and is the answer for high-turnover organizations.**
-- **Rule-based control applies the same global rules to every subject; ABAC evaluates subject, object, action, and environment attributes.**
-- **Risk-based control scores each request and can step up authentication instead of simply denying.**

@@ -24,11 +24,4 @@ Both are **synchronous** — derived from shared state. **Asynchronous** tokens 
 - **Software authenticators** — an app on a phone; free and convenient, but exposed to a compromised or malware-infected device.
 - **Push authenticators** — the server sends an approval prompt. Convenient, and vulnerable to **MFA fatigue**: an attacker with the password spams prompts until the user taps accept. **Number matching** and request context are the countermeasures.
 - **SMS and email OTPs** — "something you have" only loosely; broken by SIM swapping, SS7 interception, and mailbox compromise. NIST treats SMS as a restricted authenticator.
-- **FIDO2 / WebAuthn security keys** — public-key authentication bound to the site's origin, so a phished site cannot use the response. The **phishing-resistant** class, and the basis of passkeys — see [[Multifactor and Passwordless Authentication]].
-
-## Key Points
-
-- **A smartcard's private key never leaves the chip; PIV and CAC are the government forms.**
-- **HOTP is counter-based and stays valid until used; TOTP is time-based and expires.**
-- **Push MFA is defeated by prompt fatigue; number matching counters it.**
-- **SMS OTP is the weakest possession factor; FIDO2/WebAuthn is the phishing-resistant one.**
+- **FIDO2 / WebAuthn security keys** — the **phishing-resistant** class; see [[Multifactor and Passwordless Authentication]].

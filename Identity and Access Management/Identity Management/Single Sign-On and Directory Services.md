@@ -28,16 +28,4 @@ Because the directory is the single source of identity truth, it is a **primary 
 
 ## LDAP and PKI
 
-The directory and the PKI reinforce each other:
-
-- The directory **publishes certificates** and CRLs, so clients can retrieve a user's public key or check revocation by directory lookup.
-- The PKI **authenticates directory access** — LDAPS uses a server certificate, and clients may present certificates instead of passwords.
-
-Both are centralized trust stores, and their compromise is equally total. See [[Public Key Infrastructure]].
-
-## Key Points
-
-- **SSO centralizes authentication only; authorization stays with each system.**
-- **SSO's trade-off is convenience against a single point of compromise — pair it with MFA.**
-- **LDAP (389) / LDAPS (636) queries the directory; Active Directory combines the directory with Kerberos.**
-- **The directory publishes certificates and CRLs; the PKI secures and authenticates directory access.**
+The directory **publishes certificates** and CRLs, so clients can retrieve a public key or check revocation by lookup; the PKI **authenticates directory access** (LDAPS uses a server certificate, and clients may present certificates instead of passwords). Both are centralized trust stores, and their compromise is equally total. See [[Public Key Infrastructure]].

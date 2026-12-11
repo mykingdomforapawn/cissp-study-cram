@@ -10,7 +10,7 @@ An enterprise **credential management system** is the authoritative store and is
 - Strong authentication to the vault itself, because the vault is now the whole organization's single point of compromise.
 - A **break-glass** account exists for vault outages, stored offline and alarmed on use.
 
-**CMS** in the smartcard sense also means a **credential management system** for certificate and card lifecycle: issuance, renewal, revocation, and replacement of lost cards, tied to [[Public Key Infrastructure]].
+The same term covers certificate and smartcard lifecycle: issuance, renewal, revocation, and replacement, tied to [[Public Key Infrastructure]].
 
 ## Credential Manager Applications
 
@@ -30,8 +30,6 @@ The problem is **hardcoded credentials**: a password in a script is stored in cl
 2. Fetch the secret at runtime from a **vault**, never store it in the script.
 3. If a stored credential is unavoidable: restrict file permissions, scope the account minimally, and rotate on a schedule.
 
-See [[Device and Service Authentication]].
-
 ## Session Management
 
 A session persists authentication, so an unattended or stolen session bypasses every control at the front door.
@@ -44,10 +42,3 @@ A session persists authentication, so an unattended or stolen session bypasses e
 - **Secure session tokens**: high entropy, transmitted over TLS, `HttpOnly` and `Secure` cookies, **regenerated at login** to prevent session fixation, and bound where possible to the client. See [[Web Applications]] and [[Network Attacks]] for hijacking and fixation.
 
 Federated sessions add a second layer: ending the IdP session does not necessarily end the SP sessions it created, which is what **single logout** addresses — imperfectly, which is why short SP session lifetimes matter.
-
-## Key Points
-
-- **Privileged vaults check out accounts and rotate them after use, so shared passwords are never persistently known.**
-- **Password managers fix reuse and resist phishing by domain matching; the master secret becomes the concentrated risk.**
-- **Hardcoded credentials in scripts are the classic weakness — use managed identities or runtime vault retrieval.**
-- **Idle timeout, absolute timeout, screen lock, and server-side invalidation on logout; regenerate the session ID at login.**

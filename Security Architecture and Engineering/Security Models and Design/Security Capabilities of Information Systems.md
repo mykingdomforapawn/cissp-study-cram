@@ -24,13 +24,7 @@ A root of trust anchors a **chain of trust**: it verifies the first boot stage, 
 
 ## Interfaces
 
-A **constrained (restricted) interface** limits what a user can see or do to what their role permits, instead of relying only on blocking forbidden actions behind the scenes. It limits the actions of both authorized and unauthorized users. It is not authentication (verifying identity) and not auditing (tracking events).
-
-- **Menus and shells** that offer only permitted commands, and **greyed-out or hidden** options for functions the user cannot use.
-- **Database views** that expose only certain columns or rows.
-- **Physical limits**, such as a keypad that allows no more than the function it was built for.
-
-This implements least privilege at the point of use. Interfaces also include APIs, where **input validation** and authentication are what prevent a well-formed but malicious request from reaching the system.
+A **constrained (restricted) interface** (menus, shells, database views, physical keypads) offers only what a role permits; it implements least privilege at the point of use and is covered, with its server-side limitation, in [[Authorization Mechanisms]]. Interfaces also include APIs, where **input validation** and authentication are what prevent a well-formed but malicious request from reaching the system.
 
 ## Fault Tolerance
 

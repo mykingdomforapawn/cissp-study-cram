@@ -22,9 +22,3 @@ Everything downstream inherits this step's quality. A certificate, a hardware to
 - Re-proofing is needed for **account recovery** — a weak reset path silently lowers the assurance of the whole scheme, which is how most "strong" MFA deployments are actually broken.
 
 Registration is the technical half of hiring; the HR half is in [[Personnel Security Lifecycle]], and account creation itself in [[Identity and Access Provisioning Lifecycle]].
-
-## Key Points
-
-- **Proofing establishes identity once; authentication only proves continuity with that moment.**
-- **IAL grades proofing, AAL grades the authenticator, FAL grades the federation — they are set independently.**
-- **The account recovery path is a second registration and must match the original's rigor.**

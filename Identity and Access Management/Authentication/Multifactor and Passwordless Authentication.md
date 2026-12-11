@@ -1,4 +1,4 @@
-**Multifactor authentication (MFA)** requires evidence from **two or more different factor types**, so that compromising one does not grant access. Two of the same type is single-factor regardless of count — see [[Authentication Factors]].
+**Multifactor authentication (MFA)** requires evidence from **two or more different factor types** ([[Authentication Factors]]), so that compromising one does not grant access.
 
 - **Two-factor (2FA)** is MFA with exactly two.
 - **Step-up authentication** demands an additional factor only for a sensitive action (a wire transfer, a privilege change), not at every login.
@@ -17,10 +17,3 @@ Authentication with **no shared secret** to phish, reuse, or steal from the veri
 A single passkey gesture is effectively **multifactor**: possession of the device plus the biometric or PIN that unlocks the key. The biometric is verified **locally** and never sent to the service.
 
 Other passwordless forms are weaker: **magic links** and **email OTPs** reduce the account to the security of the mailbox.
-
-## Key Points
-
-- **MFA needs different factor types; 2FA is MFA with two.**
-- **Adaptive authentication challenges on risk score; step-up challenges on sensitive action.**
-- **An MFA deployment is only as strong as its weakest fallback and its recovery path.**
-- **FIDO2/WebAuthn is phishing-resistant because the signature is bound to the origin; passkeys trade device-binding for sync convenience.**

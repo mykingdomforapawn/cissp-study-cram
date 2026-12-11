@@ -25,9 +25,3 @@ Two credentials of the **same type are not multifactor** — a password plus a s
 Independence also matters in practice: a password and an OTP both delivered to the same unlocked phone share a single point of failure even though they are formally Type 1 and Type 2.
 
 **Authenticator Assurance Levels (AAL)** grade the result: AAL1 single factor, AAL2 two factors, AAL3 two factors with a **hardware-based**, phishing-resistant authenticator.
-
-## Key Points
-
-- **Type 1 know, Type 2 have, Type 3 are — MFA requires factors from different types.**
-- **Attributes (somewhere you are, something you do) qualify a decision; they do not replace a factor.**
-- **AAL1/2/3 grade authenticator strength, independently of identity proofing (IAL).**

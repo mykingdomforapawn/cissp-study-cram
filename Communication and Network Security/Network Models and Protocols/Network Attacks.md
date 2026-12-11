@@ -62,4 +62,4 @@ The common root: **the protocol carries an identifier but no proof of identity**
 
 **Hijacking** takes over an **already-authenticated** session, so the attacker never needs the credential. Mechanisms: stealing a session cookie or token (via XSS, sniffing an unencrypted session, or a shared machine), predicting TCP sequence numbers, or inserting into a session from an on-path position. **TCP session hijacking** classically desynchronizes the legitimate client and continues the session in its place.
 
-Defenses: encrypt the whole session (not just the login), random and long session identifiers, **re-authenticate before sensitive actions**, bind the session to attributes that are hard to move, idle and absolute timeouts, cookie flags (Secure, HttpOnly, SameSite), and periodic re-authentication of the link, which is what CHAP does.
+Defenses: encrypt the whole session (not just the login) and re-authenticate periodically, which is what CHAP does. Token and timeout controls are in [[Credential and Session Management]].
