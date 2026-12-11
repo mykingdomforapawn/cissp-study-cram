@@ -125,7 +125,7 @@ Privacy is built into the system from the start rather than added afterward. It 
 
 It is applied through the **software development life cycle (SDLC)**: privacy requirements are set at the start, the design is reviewed through a privacy impact assessment, privacy is verified in testing, and retention and disposal are handled in maintenance and retirement. Raising it only at release is the reactive approach that the first principle rejects.
 
-In practice it shows up as **data minimization**, purpose limitation, retention limits, and anonymization or pseudonymization. It underlies the "data protection by design and by default" obligation in GDPR (see [[Laws]]).
+In practice it shows up as **data minimization**, purpose limitation, retention limits (see [[Information and Asset Handling Requirements]]), and anonymization or pseudonymization (see [[Data Protection Methods]]). It underlies the "data protection by design and by default" obligation in GDPR (see [[Laws]]).
 
 ## Secure Access Service Edge (SASE)
 

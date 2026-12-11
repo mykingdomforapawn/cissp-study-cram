@@ -1,6 +1,6 @@
-A baseline (see the policy hierarchy in [[Security Governance & Management]]) defines the minimum security configuration a system must meet. Rather than writing one from scratch, organizations typically start from a published framework — most commonly NIST SP 800-53 (see [[Security Control Frameworks]]) — and adapt it to their own environment through two related processes:
+A baseline (see the policy hierarchy in [[Security Governance & Management]]) defines the minimum security configuration a system must meet. Organizations typically start from a published framework, most commonly NIST SP 800-53 (see [[Security Control Frameworks]]), and adapt it in two steps:
 
-- **Scoping** — determining which controls in the framework actually apply, based on the system's environment, technology, and risk profile; controls that don't apply (e.g., a control for a technology the organization doesn't use) are excluded
-- **Tailoring** — adjusting the wording or strength of the controls that remain, to fit the organization's specific context (e.g., strengthening a password policy control beyond the framework's minimum because of higher risk tolerance requirements)
+- **Scoping** — determining which controls in the framework apply, based on the system's environment, technology, and risk profile; controls that do not apply (e.g., for a technology the organization does not use) are excluded
+- **Tailoring** — adjusting the wording or strength of the remaining controls to the organization's context (e.g., strengthening a password control beyond the framework minimum because of lower risk tolerance)
 
-The result is an organization-specific baseline: still traceable back to the source framework for audit purposes, but scaled to what's actually relevant rather than applied as a generic checklist.
+The result is an organization-specific baseline, traceable to the source framework for audit purposes. How a baseline is set on a given platform is covered in [[Configuration Management]].

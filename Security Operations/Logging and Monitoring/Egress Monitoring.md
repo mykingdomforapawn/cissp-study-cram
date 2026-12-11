@@ -7,10 +7,11 @@ Most monitoring watches what comes into the network. **Egress monitoring** watch
 - **Content inspection** — patterns such as card numbers or national ID numbers, keywords, and fingerprints of known sensitive documents.
 - **Labels and classification** — metadata applied to files according to the classification scheme (see [[Identifying and Classifying Assets]]).
 
-DLP comes in network, endpoint, and cloud forms, which are described in [[Information and Asset Handling Requirements]]. The operational points:
+DLP is deployed at different points depending on where data must be caught:
 
-- **Network DLP** sees email, web, and file transfers at the boundary, but only what it can read.
-- **Endpoint DLP** sees copying to USB, printing, and uploads on the device itself, including content before it is encrypted.
+- **Network DLP** inspects traffic leaving the network (email, web uploads, file transfers), but only what it can read.
+- **Endpoint DLP** runs on the device and catches copying to USB, printing, and uploads, including content before it is encrypted.
+- **Cloud DLP** monitors data moving to and from cloud services and SaaS applications, often delivered through a CASB (see [[Data Protection Methods]]).
 - DLP is only as good as the **classification behind it**: data nobody has identified as sensitive will not be protected.
 - Responses range from logging and warning the user to blocking the transfer and alerting security.
 

@@ -36,11 +36,9 @@ The most protected space in the facility.
 
 Media needs protection as strong as its data, often in a separate location.
 
-- A **secure, access-controlled area** with locked safes for the most sensitive items. A **media librarian or custodian** runs a **check-in/check-out** process that logs who removes and returns media, and **sanitization tools** wipe returned reusable media. Hashing is not part of this: reusable media should be cleaned, not preserved.
+- A **secure, access-controlled area** with locked safes for the most sensitive items, run by a **media librarian or custodian** with check-in/check-out and sanitization of returned media (see [[Media Management]]).
 - **Off-site backups**, far enough away to avoid the same disaster and secured as well as the primary (see [[BCP vs DRP]]).
 - Controlled **temperature, humidity**, and protection from magnetic fields, dust, fire, and water. Media-rated safes, since media tolerates less heat than paper.
-- **Encrypt** media in transit and use trusted couriers.
-- **Inventory and label** media, and sanitize or destroy it at end of life (see [[Data Storage Devices]], [[Information and Asset Handling Requirements]]).
 
 ## Evidence Storage
 
