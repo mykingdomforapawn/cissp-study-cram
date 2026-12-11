@@ -1,4 +1,4 @@
-Incident response is the organized process of detecting a security incident, limiting its damage, restoring normal operations, and learning from it. Its value comes from being **prepared before it is needed**: decisions about authority, escalation, evidence, and communication made calmly in advance, rather than improvised while systems are down. It sits beside continuity planning: incident response handles the security event itself, while [[BCP vs DRP|BCP/DRP]] keeps the business running and restores it after a disruption.
+Incident response is the organized process of detecting a security incident, limiting its damage, restoring normal operations, and learning from it, with decisions about authority, escalation, evidence, and communication made in advance. It handles the security event itself, while [[BCP vs DRP|BCP/DRP]] keeps the business running and restores it after a disruption.
 
 ## Events, Adverse Events, and Incidents
 
@@ -31,7 +31,7 @@ Different references divide the process differently, but they describe the same 
 
 ## Evidence During Response
 
-Anything gathered during an incident may end up in court or a disciplinary hearing, so it is collected as evidence from the start: preserved unaltered, documented, and tracked through a **chain of custody**. The tension is real: containment and recovery want systems cleaned and back in service quickly; investigation wants them left untouched. The incident response plan decides in advance which takes priority for which kinds of system. Evidence rules and handling are in [[Evidence]], [[Digital Forensics]], and [[Investigation Process]].
+Anything gathered during an incident may end up in court or a disciplinary hearing, so it is collected as evidence from the start (rules in [[Evidence]], [[Digital Forensics]], and [[Investigation Process]]). Containment and recovery want systems cleaned and back in service quickly; investigation wants them left untouched. The incident response plan decides in advance which takes priority for which kinds of system.
 
 ## Counterattacks
 
@@ -39,14 +39,4 @@ Anything gathered during an incident may end up in court or a disciplinary heari
 
 ## Insider Incidents and Sabotage
 
-**Sabotage** is deliberate damage by an insider: deleting data, planting a logic bomb, disrupting systems. It is most likely from disgruntled employees, especially around termination (see [[Personnel Security Lifecycle]]). It is hard to prevent because the insider holds legitimate access; the controls are least privilege, separation of duties, monitoring of privileged activity, and prompt revocation of access when employment ends (see [[Privileged Account Management]] and [[Identity and Access Provisioning Lifecycle]]). An insider incident involves HR and legal counsel from the start.
-
-## Key Points
-
-- **Event → adverse event → incident**: an incident threatens CIA or violates policy, and is formally declared.
-- **Preparation and authority come first** — the team must be empowered before the incident.
-- **Seven steps: detection, response, mitigation, reporting, recovery, remediation, lessons learned**; NIST SP 800-61 groups them into four phases.
-- **Contain by isolation, not shutdown** — powering off destroys volatile evidence.
-- **Recovery restores; remediation removes the root cause** everywhere it exists.
-- **Never counterattack** — block, preserve evidence, involve law enforcement.
-- **Lessons learned feeds the next round of preparation.**
+**Sabotage** is deliberate damage by an insider (deleting data, planting a logic bomb), most likely from a disgruntled employee around termination. Prevention is hard because the insider holds legitimate access: see [[Personnel Security Lifecycle]], [[Privileged Account Management]], and [[Identity and Access Provisioning Lifecycle]]. An insider incident involves HR and legal counsel from the start.

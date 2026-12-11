@@ -27,10 +27,3 @@ Anything outside the inventory is unpatched by default. That is why inventory co
 ## When Patching Isn't Possible
 
 Legacy systems, vendor-certified medical or industrial equipment, and anything past end of support may have no patch available (see [[Legacy Risk]]). The response is documented, approved, time-bounded **compensating controls** — isolation and segmentation, tighter access control, additional monitoring — plus a formally accepted risk and a plan to replace the system. An undocumented "we'll fix it later" is unmanaged risk, not an exception.
-
-## Key Points
-
-- Patch management is **one remediation option** inside the broader vulnerability management program.
-- Scope follows the **asset inventory**; network gear, firmware, mobile, and OT are the commonly missed categories.
-- **Test before deploying, verify by scanning after** — a deployment report is not evidence.
-- No patch available → **isolate, monitor, compensate, document, and accept the risk formally**.

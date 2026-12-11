@@ -17,7 +17,7 @@ Physical access controls follow the [[AAA Framework]]: **identify**, **authentic
 | **Semi-passive** | Battery powers the circuit, reader field powers the response |
 | **Active** | **Battery**, transmits on its own, **longer range** (vehicle gates, tracking) |
 
-They are convenient, but legacy cards can be **cloned** by a nearby reader (skimming) and work for any finder. Encrypted exchanges are more secure, and sensitive areas should add a **PIN or biometric**.
+They are convenient, but legacy cards can be **cloned** (skimming, see [[Bluetooth, RFID, and NFC]]) and work for any finder. Encrypted exchanges are more secure, and sensitive areas should add a **PIN or biometric**.
 
 ## Locks, Keys, and Combination Logs
 
@@ -49,11 +49,3 @@ They are convenient, but legacy cards can be **cloned** by a nearby reader (skim
 - **Door-held-open and forced-door alarms**, with camera review (see [[Intrusion Detection and Monitoring]]).
 - **Awareness training** so staff challenge unbadged people and report lost badges (see [[Security Awareness, Training, and Education]]).
 - **Access reviews** and logging.
-
-## Key Points
-
-- **Smartcards** (chip, cryptography) beat plain badges and magnetic stripe. Add a **PIN or biometric** for multifactor.
-- **Proximity:** **passive** (no battery, short range), **active** (battery, longer range). Cloning is the main risk.
-- **Programmable locks** allow quick re-keying and logs. Preset locks leave **no record**. Keep key and combination logs, and rekey or change codes after loss or departures.
-- **Tailgating** is **without** the authorized person's knowledge, **piggybacking** **with** it.
-- Counter abuse with **person traps, anti-passback, alarms, and trained staff**.

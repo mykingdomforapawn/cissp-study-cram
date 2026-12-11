@@ -1,4 +1,4 @@
-Unmanaged change is one of the most common causes of outages and of security regressions — more systems are broken by their own administrators than by attackers. Change management makes change **deliberate, reviewed, reversible, and recorded**, so that availability is protected and the documented state stays true (see [[Configuration Management]]).
+Unmanaged change is a common cause of outages and security regressions. Change management makes change **deliberate, reviewed, reversible, and recorded**, so that availability is protected and the documented state stays true (see [[Configuration Management]]).
 
 ## Goals
 
@@ -17,9 +17,7 @@ Unmanaged change is one of the most common causes of outages and of security reg
 6. **Verify** — confirm the change worked and nothing else broke; roll back if not.
 7. **Document** — update the baseline and configuration documentation. The change is not complete until the record matches reality.
 
-## Where the Process Comes From
-
-The request-review-test-implement-document sequence is the change management practice of **ITIL** (see [[Security Control Frameworks]]), the IT service management framework: change, configuration, and release management are all ITIL processes. Delivery methods such as Kanban or Lean Six Sigma organize work and remove waste but are not service management frameworks.
+This sequence is the change management practice of **ITIL**, the IT service management framework (see [[Security Control Frameworks]]).
 
 ## Emergency Changes
 
@@ -34,10 +32,3 @@ Some changes cannot wait for the next CAB — an actively exploited vulnerabilit
 ## Configuration Documentation
 
 The record of what is deployed, how it is configured, and why — including dependencies and interconnections. It is what makes incident response, recovery, and audit possible, and it is only useful if change management keeps it current. Documentation that is out of date is worse than none, because decisions get made on it.
-
-## Key Points
-
-- Change management protects **availability** above all, and keeps **documentation true**.
-- Core sequence: **request → review/approve (CAB) → test → implement → verify → document**, with a **back-out plan** throughout.
-- **Emergency changes defer paperwork, never skip it.**
-- **major.minor.patch**; version control is what makes rollback and "which version are we running?" answerable.

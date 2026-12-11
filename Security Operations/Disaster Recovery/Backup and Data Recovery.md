@@ -29,6 +29,7 @@ Backup types differ in what they copy and how they treat the **archive bit** (a 
 - Store off-site **far enough** to avoid the same disaster (see [[Disaster Types]]).
 - Keep backups according to the **retention policy**, and destroy expired media properly (see [[Information and Asset Handling Requirements]]).
 - **Log and monitor** backup jobs; silent failures are common.
+- **Vendor failure** is covered by source code escrow, not backups (see [[Third-Party Software and Service-Level Agreements]]).
 
 ## Tape Rotation
 
@@ -37,22 +38,3 @@ A **rotation scheme** decides which media to reuse and when:
 - **Grandfather-Father-Son (GFS)** — **daily** (son), **weekly** (father), and **monthly** (grandfather) sets, reusing the oldest set. The most common scheme.
 - **Tower of Hanoi** — a pattern of reuse that keeps a long history with few tapes.
 - Rotation also **retires** media after a set number of uses, since tape wears out.
-
-## Software Escrow Arrangements
-
-If a critical application's vendor goes out of business or stops supporting it, the customer cannot maintain it. In a **software escrow** arrangement, the vendor deposits the **source code** with a **neutral third party**, who releases it to the customer on defined **release conditions** (bankruptcy, end of support, breach of contract).
-
-- Escrow protects the customer's continuity, not the vendor's code (it stays confidential until release).
-- The deposit must be **kept current and verified** to be usable.
-- **SaaS and cloud** equivalent: a **cloud or SaaS escrow** that includes data and environment, since source code alone does not recreate a hosted service.
-- Different from **key escrow**, which holds encryption keys for recovery (see [[Symmetric Key Management]]).
-
-## Key Points
-
-- **Incremental** = fastest backup, slowest restore (full + all incrementals); **differential** = full + latest differential.
-- **Full** is the fastest to restore.
-- **3-2-1**: three copies, two media, one off-site; one copy **offline or immutable**.
-- **Untested backups** are not a control: test restores.
-- **Disk-to-disk** is fast but online and so reachable by ransomware.
-- **GFS** = daily, weekly, monthly rotation.
-- **Software escrow** puts source code with a neutral party, released on defined conditions; not the same as key escrow.

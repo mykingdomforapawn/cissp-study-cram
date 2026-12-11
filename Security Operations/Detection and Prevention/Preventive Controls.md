@@ -1,4 +1,4 @@
-Most incidents exploit weaknesses that were already known and fixable. The cheapest incident response is the incident that never happens, so the operational baseline is a set of routine preventive measures applied everywhere, with more specialized controls layered on top (see [[Defense in Depth]] and [[Security Controls]]).
+Most incidents exploit weaknesses that were already known and fixable, so the operational baseline is a set of routine preventive measures applied everywhere, with specialized controls layered on top (see [[Defense in Depth]] and [[Security Controls]]).
 
 ## Basic Preventive Measures
 
@@ -8,8 +8,6 @@ Most incidents exploit weaknesses that were already known and fixable. The cheap
 - **Run current antimalware** on every system that can run it.
 - **Use firewalls** at the perimeter, between internal zones, and on hosts (see [[Firewalls and Proxies]]).
 - **Apply least privilege and manage configuration** (see [[Configuration Management]]).
-
-None of these is sophisticated. Each is routinely neglected, and that neglect is what most attacks rely on.
 
 ## Honeypots, Honeynets, and Pseudo-Flaws
 
@@ -37,9 +35,9 @@ The threats are described in [[Malware Types]]. **No platform is immune**: Windo
 
 Antimalware combines **signature detection** (known malware) with **heuristic and behavioural detection** (suspicious behaviour from unknown code). Signatures must be updated constantly, ideally automatically and centrally managed so users cannot disable protection.
 
-Deploy it at several layers — **email and web gateways**, **servers**, and **endpoints** — so that malware missed at one point is caught at another. Using different vendors at different layers means one vendor's blind spot is not everyone's. Antimalware is most effective combined with least privilege: malware running with a standard user's rights can do far less than malware running as an administrator. Ransomware is the case that shows antimalware is not enough on its own: tested offline backups are the control that makes recovery possible.
+Deploy it at several layers — **email and web gateways**, **servers**, and **endpoints** — so that malware missed at one point is caught at another. Using different vendors at different layers means one vendor's blind spot is not everyone's. Combined with least privilege, it limits what malware can do: malware running with a standard user's rights can do far less than malware running as an administrator.
 
-Beyond signatures, **advanced threat protection** layers behavioral and machine-learning detection, sandbox detonation, reputation and threat intelligence, and endpoint detection and response on top of basic antimalware to catch **unknown and fileless** threats (see [[Network Access Control and Endpoint Security]] for EPP, EDR, and XDR). Products marketed as **next-generation endpoint protection (NGEP)** are this combination in one agent: signature detection plus behavioral analysis and response.
+**Advanced threat protection** layers behavioral and machine-learning detection, sandbox detonation, reputation and threat intelligence, and endpoint detection and response on top of signatures to catch **unknown and fileless** threats; **next-generation endpoint protection (NGEP)** is this combination in one agent (EPP, EDR, and XDR: [[Network Access Control and Endpoint Security]]).
 
 Match the tool to the question being asked:
 
@@ -69,15 +67,3 @@ A **sandbox** runs untrusted code in an isolated environment where it cannot aff
 ## Third-Party Security Services
 
 Organizations outsource parts of security operations to specialists: **managed security service providers (MSSPs)**, security-as-a-service offerings, outsourced security operations centres, and managed detection and response (**MDR**). These provide round-the-clock monitoring and expertise many organizations cannot staff themselves. The provider takes on the **work, never the accountability**: the organization still owns the risk, must define requirements and response authority in the contract and SLA, and must verify the provider's controls, for example through SOC reports (see [[Audit Types and Reporting Standards]] and [[Vendor, Consultant, and Contractor Agreements]]).
-
-## Key Points
-
-- **The basics — patching, removing unneeded services, IDPS, antimalware, firewalls — prevent most incidents.**
-- **Any activity on a honeypot is suspicious**; honeynets, padded cells, pseudo-flaws, and darknets extend the idea.
-- **Enticement is legal; entrapment (inducing a crime) is not.**
-- **Warning banners remove the expectation of privacy and support prosecution.**
-- **Antimalware at multiple layers, centrally managed; combine with least privilege.**
-- **Match the tool to the question: signatures for known malware, EDR for endpoint behavior, UEBA for user behavior, integrity monitoring for unauthorized change, MDR for outsourced monitoring and response.**
-- **Integrity monitoring compares against a known-good baseline** and catches unauthorized change that signatures miss.
-- **Allowlisting beats denylisting** against unknown malware, at a higher maintenance cost.
-- **Outsourcing transfers the work, not the accountability.**

@@ -44,20 +44,11 @@ An alarm alone is not proof: it may be an animal, a draft, or a fault. **Seconda
 
 **CCTV** provides **detection, verification, deterrence,** and **evidence**. Visible cameras deter, and recordings support investigation.
 
-- **Coverage:** clear sight lines to entry and exit points, all exterior walls, and interior hallways, plus valuable assets and public areas such as parking structures and walkways.
+- **Coverage:** clear sight lines to entry and exit points, all exterior walls, and interior hallways, plus valuable assets and public areas such as parking structures and walkways, avoiding blind spots, glare, and backlight.
 - **Overt vs hidden:** visible cameras give a **deterrent** benefit, concealed ones mainly **detect**.
 - **Types:** **fixed** (single view, reliable), **PTZ** (pan-tilt-zoom, covers wide areas), **dome** (hides lens direction), **infrared/low-light**, and **IP** cameras (flexible, but with the convergence risks in [[Facility Planning and Design]]).
 - **Lens:** a wide angle covers more area, a longer lens gives detail at distance, and **resolution** must suffice to identify people.
-- **Placement:** cover entrances, perimeters, and sensitive areas, avoiding blind spots, glare, and backlight (see [[Perimeter Security Controls]]).
 - **Live monitoring** allows real-time response, while **recording** alone only helps afterwards. Recordings need adequate retention, secure storage, and **integrity protection** to serve as evidence.
 - **Embedded intelligence:** some cameras have a **system on a chip (SoC)** that adds time-lapse, tracking, facial recognition, object detection, or infrared and color-filtered recording. These reduce operator load but raise accuracy and **privacy** questions. Simple **motion-triggered** cameras can be fooled by animals, birds, insects, weather, or foliage.
 - **Privacy:** notify people, do not film where privacy is expected (restrooms, changing rooms), and limit access to footage (see [[Laws]]).
 - Protect cameras with tamper protection, backup power, and patching and segmentation.
-
-## Key Points
-
-- A physical IDS = **sensors, panel, alerting**. Sensors cover **perimeter breach** (contacts, glass break, vibration, beams) and **motion** (**PIR**, ultrasonic, microwave, dual-technology).
-- **PIR** senses heat. **Ultrasonic and microwave** emit energy and detect change. **Dual-technology** cuts false alarms.
-- Alarms: **local**, **central station**, **auxiliary**, with tamper protection, backup power, secure signaling.
-- **Secondary verification** (cameras, second sensor, guard check) confirms alarms before response.
-- **CCTV** deters, detects, and records. **Live monitoring** gives response, **recording** gives evidence, and both need privacy compliance and cybersecurity.

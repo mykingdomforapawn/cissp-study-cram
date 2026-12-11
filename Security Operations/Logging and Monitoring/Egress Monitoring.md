@@ -17,8 +17,10 @@ DLP is deployed at different points depending on where data must be caught:
 
 ## Steganography and Watermarking
 
-- **Steganography** hides data inside other files, typically images or audio, so that exfiltrated data looks like an ordinary picture. It is hard to detect; signs include files larger than they should be, or file hashes that differ from known originals. See [[Ciphers]] for how it works.
-- **Watermarking** embeds an identifying mark into documents. For egress monitoring, a DLP system can detect watermarked documents leaving the network and block them — the watermark works as a classification label the DLP system can read.
+Both are defined in [[Ciphers]]. For egress monitoring:
+
+- **Steganography** lets exfiltrated data pass as an ordinary picture or audio file. It is hard to detect; signs include files larger than they should be, or file hashes that differ from known originals.
+- **Watermarking** lets a DLP system recognize watermarked documents leaving the network and block them, working as a classification label.
 
 ## The Encryption Problem
 
@@ -37,11 +39,3 @@ Beyond DLP, simple egress filtering at the firewall limits what can leave at all
 - **Block spoofed source addresses** — outbound packets must carry internal source addresses, which also stops the network being used in reflection attacks (see [[Denial-of-Service Attacks]]).
 - **Force outbound web traffic through a proxy** and DNS through internal resolvers, where it can be logged and filtered (see [[Firewalls and Proxies]] and [[DNS and DNS Attacks]]).
 - Watch for **beaconing** — regular, small outbound connections to the same destination, typical of command and control.
-
-## Key Points
-
-- **Egress monitoring watches what leaves** — exfiltration and command-and-control are the last chances to stop an attack.
-- **DLP finds sensitive data by content or by label, and depends on classification being done first.**
-- **Steganography hides data in ordinary files; watermarks let DLP recognize documents that must not leave.**
-- **Encryption blinds network DLP** — use TLS inspection, endpoint DLP, and traffic analysis.
-- **Egress filtering: allow only required outbound traffic and block spoofed source addresses.**

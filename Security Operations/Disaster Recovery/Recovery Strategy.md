@@ -15,7 +15,6 @@ The disaster response is led by a **crisis management team** with clear authorit
 - **Command center** — an agreed location (with an alternate) where decisions are made.
 - **Succession** — every key role has a deputy, because the primary may be unreachable or injured.
 - **Staff training** matters: people must know their role and how to reach the team (see [[Approval and Implementation]]).
-- **Human safety comes first**, before systems and data.
 
 ## Emergency Communications
 
@@ -75,13 +74,3 @@ Backups alone lose all data since the last backup. These techniques move data of
 | **Remote mirroring** | A **live, synchronized duplicate** database at a remote site, updated with every write | Almost none; most expensive, needs a hot site |
 
 The order is vaulting (cheapest, largest data loss) → journaling → mirroring (most expensive, least data loss). Mirroring copies **corruption and malicious deletion** as fast as legitimate changes, so it complements point-in-time backups.
-
-## Key Points
-
-- **Recovery order follows the BIA**, with dependencies, and the strategy is sized to the **RTO**.
-- **Hot: seconds-hours, warm: hours-days (no data), cold: weeks (empty space), mobile: trailer.**
-- A **cold site** is cheap but the least likely to meet an RTO.
-- **Cloud** gives flexible recovery, but responsibility for data stays with the customer.
-- **Mutual assistance agreements** are cheap and unreliable.
-- **Vaulting** = batch files, **journaling** = transaction logs, **mirroring** = live duplicate.
-- **Crisis management**: declare, command center, succession; **safety first**.

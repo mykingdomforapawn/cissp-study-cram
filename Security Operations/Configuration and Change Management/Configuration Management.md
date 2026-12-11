@@ -22,18 +22,9 @@ A **master image** captures an entire hardened, configured system so it can be d
 
 ## Automation
 
-- **Infrastructure as code** — configuration expressed as version-controlled definitions and applied by tooling, so the configuration is reviewable, diffable, and reproducible (see [[Microservices, IaC, and Immutable Architecture]]).
+- **Infrastructure as code and immutable infrastructure** — configuration as version-controlled definitions, with changes made by replacing systems rather than modifying them (see [[Microservices, IaC, and Immutable Architecture]]).
 - **Continuous enforcement** — tooling reapplies the baseline on a schedule, so manual changes are reverted rather than merely noticed.
-- **Immutable infrastructure** — systems are never modified in place; a change means deploying a replacement built from a new image, which eliminates drift by construction.
-- Automation is also what makes **elastic** environments safe: capacity that appears on its own must be hardened and monitored on its own (see [[Cloud Service and Deployment Models]]).
 
 ## Configuration Drift
 
 The gradual divergence of real systems from their documented baseline, caused by emergency fixes, manual tuning, and undocumented changes. Drift erodes the ability to detect intrusions (everything looks a bit unusual), breaks the assumption that testing one system represents the rest, and makes rebuilding a failed system unreliable. The responses are detection (periodic compliance scanning against the baseline, see [[Vulnerability Management Workflow]]), enforcement, and change management.
-
-## Key Points
-
-- **Provision secure, don't harden later** — the gap is the exposure.
-- **Configuration baseline** = approved technical state of a system; **control baseline** = scoped and tailored framework controls.
-- **Images give consistency and fast recovery** but propagate flaws and go stale — patch after deployment.
-- **Drift is the core problem** configuration management exists to prevent; detect it by scanning against the baseline.

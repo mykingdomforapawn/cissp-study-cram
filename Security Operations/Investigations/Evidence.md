@@ -41,11 +41,3 @@ A record typically captures:
 - How it was stored, and who had access
 
 Each person who touches the evidence appears in the chain, and every gap is a point the other side can attack. Evidence is stored in a **secured, access-controlled location**, and digital evidence is protected by **hashes** taken at collection and re-checked later (see [[Digital Forensics]]).
-
-## Key Points
-
-- **Admissible = relevant, material, competent** (legally obtained).
-- **Four types: real, documentary, testimonial, demonstrative.**
-- **Best evidence** wants the original; accurate digital copies are generally accepted.
-- **Hearsay** is excluded unless an exception applies; **routine business records** qualify.
-- **Chain of custody** documents every hand-off; a gap weakens the evidence.

@@ -27,7 +27,7 @@
 
 ## Protecting Power Sources
 
-Power failure is the most common cause of facility outages. The details are in [[Utilities and Equipment Failure]]: a **UPS** bridges the gap, a **generator** provides long-term power through an automatic transfer switch, and critical gear gets **redundant feeds** and **dual power supplies** on separate circuits. The designed order is utility power, then UPS, then generator, with the UPS covering the seconds the generator needs to start.
+Power failure is the most common cause of facility outages. The order is utility power, then UPS (covering the seconds the generator needs to start), then generator; UPS, generator, and redundant feeds are in [[Utilities and Equipment Failure]].
 
 ## Trusted Recovery
 
@@ -43,14 +43,3 @@ Power failure is the most common cause of facility outages. The details are in [
 - The recovery sequence: **restore** from a known state, **verify** files and permissions, then **resume** normal operation.
 - Common triggers: an unexpected system reboot or crash, media failure, or a discovered security violation.
 
-## Quality of Service
-
-QoS keeps critical traffic working under contention and is covered in [[Load Balancing and Quality of Service]].
-
-## Key Points
-
-- **RAID is availability, not backup.** RAID 0 has no redundancy, 1 mirrors, 5 survives one disk, 6 two, 10 is mirrored stripes.
-- **Parity** lets an array rebuild a failed disk; rebuilds are vulnerable windows.
-- **Clustering** removes the server as a SPOF; the load balancer and the shared storage can still be SPOFs.
-- **Trusted recovery** returns a failed system to a secure state with controls intact, usually via restricted maintenance mode and an integrity check.
-- **Manual** needs an administrator, **automated** does not, **without undue loss** also protects objects from damage, **function recovery** rolls back or terminates what it cannot recover securely.

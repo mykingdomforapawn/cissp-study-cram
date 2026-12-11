@@ -19,10 +19,7 @@
 
 ## Elasticity and Scalability
 
-- **Scalability** is the ability to handle growth by adding resources. It is a capability that is exercised on request or by plan.
-- **Elasticity** (also called **dynamic resource allocation**) is the ability to **automatically add and release resources** (compute, memory, storage, network) as demand rises and falls, so capacity follows load in both directions and cost follows use.
-
-Virtualization is what makes both possible, because VMs can be started, stopped, resized, and moved quickly. Elasticity is a defining feature of the cloud. Security consequences are that instances appear and disappear without manual steps, so protection (hardening, monitoring, agents, patching) has to be built into the image and the automation (see [[Microservices, IaC, and Immutable Architecture]]).
+Virtualization is what makes scalability and elasticity possible, because VMs can be started, stopped, resized, and moved quickly. Definitions and security consequences are in [[Cloud Service and Deployment Models]].
 
 ## Virtual Software
 

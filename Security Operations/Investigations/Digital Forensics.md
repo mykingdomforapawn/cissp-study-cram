@@ -4,7 +4,7 @@ Digital forensics is the collection, preservation, and analysis of digital evide
 
 The standard flow is: **identify → preserve → collect → examine → analyze → report**.
 
-- **Preserve the scene.** First responders avoid unnecessary actions. Isolating a system from the network is better than powering it off, because power-off loses **volatile** data (see [[Incident Response Process]]).
+- **Preserve the scene.** First responders avoid unnecessary actions and isolate rather than power off, since power-off loses **volatile** data (see [[Incident Response Process]]).
 - **Collect in order of volatility**, most fleeting first:
   1. CPU registers and cache
   2. RAM, running processes, network connections, routing and ARP tables
@@ -37,11 +37,3 @@ The standard flow is: **identify → preserve → collect → examine → analyz
 - **Virtual and cloud systems** can be captured as **snapshots**, but the provider controls much of the infrastructure, so access to the evidence depends on the contract and the provider's cooperation (see [[Cloud Service and Deployment Models]]).
 - **Mobile devices** need specialized tools, and encryption and remote wipe make quick isolation important.
 - **Do not trust the suspect system.** Run tools from trusted media, because its own programs may have been altered.
-
-## Key Points
-
-- **Preserve, collect, examine, analyze, report**, with documentation throughout.
-- **Collect the most volatile data first**; isolate rather than power off.
-- **Analyze a verified copy**, behind a **write blocker**, never the original.
-- **Hashes prove integrity**, and the chain of custody covers the handling.
-- **Artifacts must be correlated** with reliable time.

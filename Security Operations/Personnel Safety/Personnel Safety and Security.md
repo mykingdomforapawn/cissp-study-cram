@@ -1,4 +1,4 @@
-Security operations protect people as well as assets, and when the two conflict, people win (see [[Physical Security Management]]). This note covers the three situations where that duty becomes an operational control: **duress**, **travel**, and **emergency management**.
+Security operations protect people as well as assets, and when the two conflict, people win (see life safety in [[Physical Security Management]]). This note covers the three situations where that duty becomes an operational control: **duress**, **travel**, and **emergency management**.
 
 ## Duress
 
@@ -24,12 +24,7 @@ Employees travelling, especially internationally, leave the organization's physi
 
 The operational side of keeping people safe when something goes wrong.
 
-- **Occupant emergency plan** — evacuation routes, assembly points, roll call including visitors, and floor wardens, practised with drills. Covered in [[Physical Security Management]]; it protects people, while [[BCP vs DRP|BCP/DRP]] restores operations.
+- **Occupant emergency plan (OEP)** — evacuation routes, assembly points, **roll call including visitors**, and **floor wardens**, practised with drills. It protects people, while [[BCP vs DRP|BCP/DRP]] restores operations.
 - **Emergency communication** — a mass notification path that does not depend on the systems that may be down, plus an out-of-band roster.
+- **Shelter-in-place** plans cover hazards where leaving is more dangerous than staying (see environmental hazards in [[Physical Security Management]]).
 - **Training is what makes it work.** Plans people have never rehearsed fail under stress; drills are the control, the document is only the record.
-
-## Key Points
-
-- **Duress codes must appear to succeed** and alert silently — a visible alarm puts the coerced person at greater risk.
-- **Travel:** minimal clean devices, expect border search, treat all public networks as hostile, brief staff before departure.
-- **Emergency management protects people; continuity planning protects the business** — the two are separate plans with separate goals.

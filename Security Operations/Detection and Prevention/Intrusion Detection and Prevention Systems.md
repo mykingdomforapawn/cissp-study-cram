@@ -1,4 +1,4 @@
-An **intrusion detection system (IDS)** monitors activity and raises alerts when it sees signs of an attack; an **intrusion prevention system (IPS)** does the same but sits in the traffic path and can stop the attack. Both are only as useful as their tuning and the people who respond to them: an alert nobody reads is not a control. The physical-security counterpart, door sensors and motion detectors, is covered in [[Intrusion Detection and Monitoring]].
+An **intrusion detection system (IDS)** monitors activity and raises alerts when it sees signs of an attack; an **intrusion prevention system (IPS)** does the same but sits in the traffic path and can stop the attack. Physical sensors and alarms are covered in [[Intrusion Detection and Monitoring]].
 
 ## Detection Methods
 
@@ -47,11 +47,3 @@ An IPS is placed **inline**: traffic passes through it, so it can drop malicious
 - A **false positive blocks legitimate traffic**, not just raises an alert.
 - If the IPS fails, it must either **fail open** (traffic flows uninspected) or **fail closed** (traffic stops), a choice between security and availability.
 - It must keep up with line speed or it becomes a bottleneck.
-
-## Key Points
-
-- **Knowledge-based: few false positives, misses the unknown. Behaviour-based: catches the unknown, more false positives.**
-- **A false negative is worse than a false positive** — the attack goes unnoticed.
-- **Passive response alerts; active response blocks or resets** — and can be tricked into blocking legitimate parties.
-- **NIDS: broad and invisible but blind to encrypted traffic. HIDS: sees decrypted activity and outcomes, but per host and can be disabled.**
-- **IPS is inline and prevents; IDS is out-of-band and detects.**

@@ -4,7 +4,7 @@ Monitoring is the ongoing review of activity — through logs, alerts, and tools
 
 - **Audit trails** — a chronological record of events that lets an investigator reconstruct what happened, who did it, and when. Audit trails are built from logs; together with identification and authentication they deliver accountability (see [[AAA Framework]]).
 - **Accountability** — users who know their actions are recorded and reviewed are less likely to misuse access. Monitoring is therefore also a **deterrent** control, and it depends on unique user identities: a shared account produces a trail that leads to the account, not to a person.
-- **Investigations** — audit trails provide the evidence for internal investigations, disciplinary action, and prosecution, which is why their integrity and the time synchronization behind them matter.
+- **Investigations** — audit trails are the evidence for disciplinary action and prosecution, so their integrity and time synchronization matter.
 - **Problem identification** — the same data reveals failing hardware, misconfigurations, and performance problems, so monitoring supports availability as well as security.
 
 ## Security Information and Event Management
@@ -17,11 +17,7 @@ A **SIEM** collects logs and events from across the environment into one system 
 - **Alerting and dashboards** — notify analysts and show the state of the environment.
 - **Retention and reporting** — keep the data for investigation and compliance.
 
-A SIEM is only as good as its **data sources** (a system that does not send logs is invisible), its **time synchronization** (correlation depends on accurate timestamps), and its **tuning**. Untuned, it produces so many alerts that analysts suffer **alert fatigue** and miss the real ones. It is usually the hub that SOAR and threat intelligence connect to (see [[Security Orchestration and Automation]]).
-
-## Reducing the Volume
-
-**Sampling** and **clipping levels** manage log volume at the cost of missed events; both are covered in [[Log Review]].
+A SIEM is only as good as its **data sources** (a system that does not send logs is invisible), its **time synchronization** (correlation depends on accurate timestamps), and its **tuning**. Untuned, it produces so many alerts that analysts suffer **alert fatigue** and miss the real ones. It is usually the hub that SOAR and threat intelligence connect to (see [[Security Orchestration and Automation]]). Sampling and clipping levels reduce volume at the cost of missed events ([[Log Review]]).
 
 ## Other Monitoring Tools
 
@@ -29,12 +25,3 @@ A SIEM is only as good as its **data sources** (a system that does not send logs
 - **Traffic analysis and trend analysis** — studying patterns in communications, such as who talks to whom, when, and how much, rather than content. It works on encrypted traffic and can reveal exfiltration or command-and-control beaconing. **Flow data** (NetFlow and similar) records conversations between hosts without full packet capture (see [[Network Devices]]).
 - **User and entity behaviour analytics (UEBA)** — baselines of normal behaviour per user and device, flagging anomalies such as a login at an unusual hour from an unusual country.
 - **Continuous monitoring** — the ongoing, largely automated assessment of controls and security state, rather than periodic snapshots (see [[Security Process Data and Indicators]]).
-
-## Key Points
-
-- **Monitoring turns logs into detection, accountability, evidence, and troubleshooting.**
-- **Audit trails reconstruct events; they need unique IDs, integrity, and synchronized time.**
-- **Monitoring deters as well as detects** — users who know they are watched misbehave less.
-- **SIEM: aggregate, normalize, correlate, alert, retain** — correlation finds patterns no single source shows.
-- **Untuned monitoring causes alert fatigue**; sampling and clipping levels manage volume at the cost of missed events.
-- **Keystroke monitoring needs legal approval and informed users.**

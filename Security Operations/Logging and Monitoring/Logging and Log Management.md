@@ -39,11 +39,3 @@ Windows systems record to their own event log format, typically forwarded to the
 - **Disposal** follows the same rules as other data at the end of its retention period (see [[Information and Asset Handling Requirements]]).
 
 **NIST SP 800-92** is the reference guide for computer security log management.
-
-## Key Points
-
-- **Security, system, application, firewall, proxy, and change logs** each answer different questions.
-- **Centralize immediately, restrict and integrity-protect, synchronize clocks.**
-- **Administrators must not be able to alter the logs of their own systems.**
-- **Syslog: UDP 514 traditionally (unreliable, unencrypted); TCP and TLS on 6514 for secure transport; severities 0 to 7.**
-- **Retention is a balance** between losing evidence and keeping liability; rollover settings are a security decision.

@@ -48,12 +48,3 @@ A **threat feed** is a continuous stream of intelligence, mostly IOCs, delivered
 ## Threat Hunting
 
 **Threat hunting** is the proactive search for attackers who are already inside and have not triggered any alert. It starts from the **assumption of breach** and a hypothesis — "an attacker using this technique would leave these traces; are they here?" — usually drawn from intelligence or ATT&CK techniques, then searches logs and endpoint data to confirm or refute it. Hunting is human-led; findings that prove reliable become new automated detections, so each hunt improves the monitoring for the next attacker.
-
-## Key Points
-
-- **Strategic, operational, tactical**: who and why, how, and what traces.
-- **IOCs are easy to act on and easy to evade; TTP-based detection lasts longer.**
-- **Kill chain: reconnaissance, weaponization, delivery, exploitation, installation, C2, actions on objectives** — break any link, the earlier the better.
-- **ATT&CK: tactics (why) and techniques (how), not a sequence** — used to map detection gaps.
-- **STIX describes intelligence, TAXII transports it.**
-- **Threat hunting assumes breach** and looks for what alerts missed.

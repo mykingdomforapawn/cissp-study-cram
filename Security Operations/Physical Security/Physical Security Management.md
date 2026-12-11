@@ -5,10 +5,10 @@ Controls protect only if people are kept safe, rules are followed, and results a
 **People come first.** When protecting assets conflicts with protecting people, safety wins, in control design as much as in emergencies.
 
 - **Egress:** exits are **unobstructed**, marked, lit, and open outward or fail open where required. A door that traps people is a life safety failure (see **fail-safe vs fail-secure** in [[Secure Design Principles]]).
-- **Emergency preparedness:** an **occupant emergency plan (OEP)** covers evacuation routes, assembly points, **roll call** (including visitors), and floor wardens, and is practiced with **drills**. It differs from business continuity, which restores operations (see [[BCP vs DRP]]).
+- **Emergency preparedness:** the occupant emergency plan, roll call, and drills are in [[Personnel Safety and Security]].
 - **Emergency systems:** emergency lighting and signs on backup power, fire alarms, first aid and AEDs, and protected **emergency power off** switches.
-- **Environmental hazards:** hazardous materials, gas suppression (people must be able to leave first: see [[Fire Protection]]), air quality, and earthquakes, floods, storms, and extreme heat, with shelter-in-place plans as well as evacuation.
-- **Staff safety:** duress alarms, escort and lone-worker policies, safe parking and lighting, workplace-violence procedures, and travel safety (see [[Personnel Security Lifecycle]]).
+- **Environmental hazards:** hazardous materials, gas suppression (people must be able to leave first: see [[Fire Protection]]), air quality, and earthquakes, floods, storms, and extreme heat, which call for shelter-in-place as well as evacuation.
+- **Staff safety:** escort and lone-worker policies, safe parking and lighting, and workplace-violence procedures. Duress and travel are in [[Personnel Safety and Security]].
 - **Duty of care** is the organization's responsibility to protect people, and neglecting it creates liability (see [[Risk Management Concepts]]).
 
 ## Regulatory Requirements
@@ -41,10 +41,3 @@ Physical security is measured with KPIs, which are defined in [[Security Process
 
 - Findings feed **lessons learned** and control changes, with periodic assessment of the whole program (see [[Risk Assessment]]).
 - Use a defined method and independent review, since pressure for good numbers can hide problems.
-
-## Key Points
-
-- **Life safety first:** exits open and unobstructed, doors fail open where people could be trapped, emergency lighting and drills.
-- **OEPs** protect people, **business continuity plans** restore operations.
-- Meet **building and fire codes, accessibility laws, safety rules, industry standards**. They vary by jurisdiction. **Privacy** law limits surveillance.
-- **KPIs** (incidents, **time to detect and respond**, false alarms, access audits, uptime, drill and test results) show effectiveness and drive improvement.

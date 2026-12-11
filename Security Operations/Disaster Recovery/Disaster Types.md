@@ -7,7 +7,7 @@ A **disaster** is any event that disrupts critical operations long enough to thr
 | **Earthquake** | Structural damage, power and network cuts, fires, broken pipes | Avoid fault zones, seismic-rated construction, anchored racks, off-site backups |
 | **Flood** | Water damage, site inaccessible, power loss | Avoid flood plains, equipment above ground level, no basement data centers, leak detection (see [[Utilities and Equipment Failure]]) |
 | **Storm** (hurricane, tornado, lightning, ice) | Wind damage, outages, travel blocked, lightning surges | Hardened facilities, surge protection, generators, early-warning monitoring |
-| **Fire** | Equipment and facility loss, smoke and water damage | Detection and suppression (see [[Fire Protection]]), fire-rated construction |
+| **Fire** (lightning, wildfire, arson, accident, electrical) | Equipment and facility loss, smoke and water damage | Detection and suppression (see [[Fire Protection]]), fire-rated construction, housekeeping |
 | **Pandemic** | Staff unavailable, **facilities fine but people absent** | Remote work capability, cross-training, succession, cloud-based services |
 | **Other** (volcano, wildfire, extreme heat, drought) | Regional: air quality, water and cooling shortage, evacuation | Site selection, regional diversity of sites |
 
@@ -18,7 +18,6 @@ A **disaster** is any event that disrupts critical operations long enough to thr
 
 | Disaster                                                       | Typical impact                                | Typical mitigation                                                                                                                            |
 | -------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Fire** (arson, accident, electrical)                         | As above, often from carelessness             | Fire prevention, housekeeping, suppression                                                                                                    |
 | **Terrorism**                                                  | Casualties, building loss, area closed        | Location choice, perimeter and access control (see [[Perimeter Security Controls]]), personnel safety (see [[Personnel Safety and Security]]) |
 | **Bombing / explosion** (also industrial accidents, gas leaks) | Structural loss, area evacuated               | Setback distance, blast-resistant design, evacuation plans                                                                                    |
 | **Power outage**                                               | Systems down, data corruption                 | UPS and generators (see [[Fault Tolerance and High Availability]])                                                                            |
@@ -29,10 +28,3 @@ A **disaster** is any event that disrupts critical operations long enough to thr
 
 - **Utilities are shared dependencies.** A single carrier, a single power feed, or a single route into the building is a single point of failure even when the servers are redundant.
 - **Cyberattacks** (ransomware, destructive malware) are also disasters when they take systems out for days, and are handled by [[Incident Response Process]] with recovery from backups.
-
-## Key Points
-
-- **Likelihood is local**: plan for the disasters the location and business make realistic.
-- **A pandemic** damages nothing but removes staff, so it tests remote work and cross-training.
-- **Regional disasters** hit primary and nearby alternate sites together, so distance matters.
-- **Utility and carrier dependencies** are single points of failure; diversify them.

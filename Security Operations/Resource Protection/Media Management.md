@@ -12,13 +12,6 @@ Media — tapes, disks, USB drives, optical discs, and printed output — is the
 ## Media-Specific Risks
 
 - **USB flash drives** — small, cheap, high capacity, and trivially lost. They are the classic exfiltration channel and a malware entry path (dropped devices in car parks). Controls: endpoint DLP, port blocking or allowlisting by device ID, mandatory encryption, and a policy that only organization-issued media may be connected.
-- **Tape** — still common for backup because of capacity and cost. The risk is concentration: one tape may hold everything. Encrypt tapes before they leave the building, track them through the off-site courier chain, and test restores, since an unverified backup is an assumption.
+- **Tape** — the risk is concentration: one tape may hold everything. Encryption, courier tracking, and restore testing are in [[Backup and Data Recovery]].
 - **Printed output** — needs secure print release, clean-desk rules, and cross-cut shredding.
 - **Mobile devices** — effectively removable media with a radio attached. Full-device encryption and remote wipe are the baseline (see [[Mobile Device Security Features]]).
-
-## Key Points
-
-- Media inherits the **highest classification ever stored on it**, and keeps it until sanitized.
-- The custodian/librarian model gives **accountable possession**: logged check-out, check-in, and periodic inventory.
-- **Retirement method follows classification** (see [[Information and Asset Handling Requirements]]).
-- Removable media is the **most common deliberate exfiltration path** and a standard malware entry point.

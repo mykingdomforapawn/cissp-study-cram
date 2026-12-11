@@ -38,10 +38,9 @@ Involve law enforcement **early**, before evidence is disturbed, if the incident
 - Corporate interviews should include **HR or legal counsel**, be documented, and be conducted by people who are not conflicted. Interviewees should be told the purpose and treated consistently.
 - Do not make promises or threats, and do not accuse before the facts are established.
 
-## Data Integrity and Retention
+## Retention
 
-- **Integrity** — evidence is protected by hashes, access controls, and write protection, and kept in a secure location with the chain of custody maintained.
-- **Retention** — evidence is kept **until the matter is fully closed**, including appeals, and for as long as law, regulation, or a **legal hold** requires (see [[Information and Asset Handling Requirements]]). It is then disposed of securely under the retention schedule.
+Evidence is kept **until the matter is fully closed**, including appeals, and for as long as law, regulation, or a **legal hold** requires (see [[Information and Asset Handling Requirements]]), then disposed of securely under the retention schedule. Integrity protection and chain of custody are in [[Evidence]].
 
 ## Reporting and Documenting
 
@@ -49,11 +48,3 @@ Involve law enforcement **early**, before evidence is disturbed, if the incident
 - The **final report** states the scope, methods, findings, and conclusions, written for its audience: management needs a clear summary without jargon, courts and regulators need defensible detail.
 - Stick to **facts**; label opinion as opinion. Reports can be demanded in litigation, so wording should be careful, and **legal counsel** should direct it where privilege may apply.
 - Findings feed back into the **lessons learned** step of incident response.
-
-## Key Points
-
-- **Subpoena warns the target; a search warrant does not.**
-- **Calling law enforcement is a management and legal decision**, and costs the organization control.
-- **Interviews gather information; interrogations seek confessions** and belong to law enforcement.
-- **Retain evidence until the case is closed**, including appeals.
-- **Reports are factual, audience-appropriate, and may be discoverable.**
