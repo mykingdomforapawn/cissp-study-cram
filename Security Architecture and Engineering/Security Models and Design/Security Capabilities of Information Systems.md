@@ -1,4 +1,4 @@
-Security models say what a system must enforce, and these are the capabilities built into hardware and software that actually enforce it. They are the implementation counterpart to [[Security Model Fundamentals]] and the mechanisms in [[Techniques for Ensuring CIA]]. Several are only introduced here, with the detail covered elsewhere.
+Security models say what a system must enforce, and these are the capabilities built into hardware and software that actually enforce it. They are the implementation counterpart to [[Security Model Fundamentals]] and the mechanisms in [[Techniques for Ensuring CIA]].
 
 ## Memory Protection
 
@@ -9,7 +9,7 @@ Memory is shared by every process, so the system has to stop one from reading or
 
 ## Virtualization
 
-Virtualization runs several **virtual machines (VMs)** on one physical host, each behaving like a complete system, with a **hypervisor** allocating the hardware. It gives strong **isolation** between workloads, easy snapshots and rebuilds from a clean image, and better use of hardware. Its main risk is that the hypervisor becomes a single point of compromise, and a **VM escape** breaks the isolation of everything on the host.
+A hypervisor isolates virtual machines from each other, which makes it a single point of compromise: a **VM escape** breaks the isolation of everything on the host. See [[Virtualization and Hypervisors]] and [[Virtualization Security Management]].
 
 ## Trusted Platform Module (TPM)
 
@@ -34,8 +34,5 @@ This implements least privilege at the point of use. Interfaces also include API
 
 ## Fault Tolerance
 
-**Fault tolerance** is the ability to keep operating when a component fails, with no interruption. It supports **availability** in the [[CIA Triad]] by removing **single points of failure** through redundancy, such as redundant disks, power, and servers with failover. It is not the same as a backup: redundancy keeps the system running through a failure, while backups restore it afterwards. It is related to the fail-secure choice in [[Secure Design Principles]], which is about the *state* a system fails into.
+**Fault tolerance** keeps a system operating through a component failure by removing **single points of failure**, which supports **availability** in the [[CIA Triad]]. It is not a backup, and the detail is in [[Fault Tolerance and High Availability]]. The *state* a system fails into is a separate question (see fail securely in [[Secure Design Principles]]).
 
-## Encryption and Decryption
-
-Encryption protects the **confidentiality** of data at rest, in transit, and in use, and its strength depends on **key management**. The algorithms and mechanisms are in [[Symmetric Key Algorithms]], [[Asymmetric Key Algorithms]], and [[Network Encryption]], and device encryption is in [[Portable Devices and TPM]].

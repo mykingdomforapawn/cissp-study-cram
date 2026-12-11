@@ -7,7 +7,7 @@
 - **Fault injection** — deliberately inducing a hardware fault (voltage glitches, temperature extremes, laser pulses) during a cryptographic operation to cause it to leak key material or produce exploitable incorrect output. Primarily relevant against hardware implementations (smart cards, HSMs — see Asymmetric Key Management).
 - **Side-channel** — exploiting physical information leaked during a cryptographic operation (power consumption, electromagnetic emissions, even sound) rather than attacking the math or the ciphertext directly.
 - **Timing** — a specific side-channel attack: measuring how long an operation takes to execute, since execution time can vary based on the key or data being processed, leaking information bit by bit.
-- **Rainbow tables** — precomputed tables mapping common inputs to their hash outputs, letting an attacker reverse a stolen hash by lookup instead of brute force. See Salting in Hashing Algorithms for why a per-password salt defeats this.
+- **Rainbow tables** — precomputed tables mapping common inputs to their hash outputs, letting an attacker reverse a stolen hash by lookup instead of brute force. A per-password salt defeats this (see [[Hashing Algorithms]]).
 - **Frequency analysis** — exploiting the predictable frequency of letters/patterns in natural language to break simple substitution ciphers. See the Vigenère Cipher in Ciphers for how a polyalphabetic cipher resists this.
 
 ## Attack Models by Attacker Access
@@ -22,9 +22,5 @@ These describe what the attacker has access to, in increasing order of how much 
 ## Protocol-Level Attacks
 
 - **Meet-in-the-middle** — attacks a cipher applied multiple times in sequence (e.g., double encryption) by working forward from the plaintext and backward from the ciphertext simultaneously, meeting in the middle — this is why naive double-DES offered far less than double the expected security, and why 3DES's effective strength is weaker than its nominal key length suggests (see 3DES in Symmetric Algorithm Comparison).
-- **Man-in-the-middle** — an attacker secretly relays and potentially alters communication between two parties who believe they're communicating directly with each other. This is exactly the gap Diffie-Hellman alone doesn't close (see Diffie-Hellman in Asymmetric Algorithm Comparison) — unauthenticated key exchange is vulnerable unless paired with a separate authentication mechanism.
+- **Man-in-the-middle** — an attacker secretly relays and potentially alters communication between two parties who believe they're communicating directly with each other. Unauthenticated Diffie-Hellman is the classic exposure (see [[Asymmetric Algorithm Comparison]]).
 - **Replay** — capturing a legitimate message (or an entire exchange) and resending it later to trick a system into repeating an action (e.g., resending a captured authentication exchange). See Nonce in Crypto Mathematics for the standard defense: a non-repeating value per message that lets the receiver reject anything already seen.
-
-## Salting, Revisited
-
-Rainbow tables above are the attack; **salting** (see Salting in Hashing Algorithms) is the standard mitigation — forcing an attacker to redo the precomputation work per password instead of reusing one universal table.

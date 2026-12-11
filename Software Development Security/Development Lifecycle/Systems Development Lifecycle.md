@@ -21,7 +21,7 @@ Government guidance (NIST SP 800-64) names the same arc as **initiation, develop
 - **Separate environments** — development, test (or staging), and production are kept apart, and developers do not have unreviewed access to production. This is separation of duties applied to software (see [[Organizational Roles and Responsibilities]]).
 - **Never test with live data** unless it is masked or anonymized; test environments are usually less protected (see [[Data Protection Methods]]).
 - **Testing happens at several levels**: units, integration, system, and acceptance. The techniques are covered in [[Security Testing, Assessment, and Audit]] and the Software Testing notes.
-- **Verification versus validation**: verification asks whether the system was built to specification; validation asks whether the specification matches what the stakeholders needed.
+- **Verification versus validation** is covered in [[Information System Lifecycle]].
 
 ## Key Points
 

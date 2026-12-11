@@ -15,10 +15,10 @@ A cryptosystem must remain secure even if everything about it — the algorithm 
 
 The two fundamental operations every cipher builds on:
 
-- **Substitution** — replace each plaintext element with something else (e.g., letter → different letter). See Classic Ciphers (Caesar) for the simplest example.
+- **Substitution** — replace each plaintext element with something else (e.g., letter → different letter).
 - **Transposition** — rearrange the order of plaintext elements without changing them.
 
-Modern ciphers combine both repeatedly across multiple rounds — see Block Ciphers and Modes of Operation.
+Modern ciphers combine both repeatedly across multiple rounds.
 
 ## Confusion and Diffusion
 

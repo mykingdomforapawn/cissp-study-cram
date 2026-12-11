@@ -15,7 +15,7 @@
 
 **Edge computing** processes data **close to where it is generated**, on the device or a nearby gateway, instead of sending everything to a central cloud. It cuts latency and bandwidth use, and keeps working if the connection to the cloud is lost.
 
-A **content delivery network** is a familiar example: many small servers placed close to users (for instance inside ISPs) serve common content locally and fall back to the central servers only for what they lack.
+A **content delivery network** is a familiar example: many small servers placed close to users serve common content locally and fall back to the central servers for the rest (see [[Edge Networks and CDNs]]).
 
 **Concerns:** many scattered locations are hard to secure physically and to patch, and each edge node is another place where data lives and attacks can start.
 
@@ -30,9 +30,3 @@ A **content delivery network** is a familiar example: many small servers placed 
 | **Cloud** | Central data centers | Heavy analysis and long-term storage |
 
 The terms are used loosely, and some sources treat fog as a form of edge computing. The security concerns are the same as for the edge: more distributed nodes to protect and update, and the need to protect data moving between the layers.
-
-## Key Points
-
-- **IoT devices are weakly secured by default**, so segmentation, inventory, and removing defaults come first.
-- **Edge is processing at the device, fog is the layer in between, cloud is central.**
-- **Distribution brings benefits (speed, bandwidth) and costs a larger, harder-to-manage attack surface.**

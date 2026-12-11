@@ -5,7 +5,7 @@
 1. A handshake establishes a shared symmetric session key, typically via (elliptic-curve) Diffie-Hellman (see Diffie-Hellman in Asymmetric Algorithm Comparison), with the server authenticated by a certificate (see Public Key Infrastructure).
 2. The actual traffic is then encrypted with that symmetric session key, usually under an authenticated mode like AES-GCM (see Block Ciphers and Modes of Operation).
 
-SSL itself is obsolete and insecure — "SSL" in casual conversation almost always actually means TLS today, which has gone through several versions as weaknesses in earlier ones were found. Ephemeral key exchange (see Ephemeral Keys in Asymmetric Key Algorithms) is what gives modern TLS forward secrecy: compromising the server's long-term private key doesn't expose past session traffic, since each session's symmetric key was unique and discarded.
+SSL itself is obsolete and insecure — "SSL" in casual conversation almost always actually means TLS today, which has gone through several versions as weaknesses in earlier ones were found. Ephemeral key exchange gives modern TLS forward secrecy (see [[Asymmetric Key Algorithms]]).
 
 HTTPS (HTTP over TLS) runs over **TCP port 443**, distinct from unencrypted HTTP's port 80.
 

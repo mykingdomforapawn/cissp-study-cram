@@ -60,13 +60,4 @@ Virtual memory is a security concern because anything in memory, including keys,
 - **Residual data in swap.** As above, paged-out memory may persist on disk.
 - **Direct memory access (DMA).** Some interfaces, such as Thunderbolt and older FireWire, let peripherals read system memory without going through the CPU, so a malicious device can read RAM (including keys) directly. Controls include port disabling and IOMMU protection.
 - **Unprotected data in use.** Data in RAM is normally unencrypted, so anyone who can read another process's memory can read it, which is why process isolation matters. Hardware features can encrypt memory or run sensitive code in a protected enclave (see [[Security Capabilities of Information Systems]]).
-- **Memory errors in code.** Programs that write past the end of their buffers can corrupt memory or run attacker code. This is a software flaw, but memory protection is the hardware-assisted defense.
-
-## Key Points
-
-- **ROM family** goes from fixed to once-writable (PROM) to UV-erasable (EPROM) to electrically erasable (EEPROM) and block-erased flash. Rewritable means updatable and also alterable.
-- **DRAM vs SRAM.** DRAM is cheap, dense, needs refresh, and serves as main memory. SRAM is fast, expensive, and serves as cache and registers.
-- **A pointer holds an address**, not data. Indirect addressing follows one, and pointer errors lead to memory corruption.
-- **Base + offset addressing** is what makes memory bounds enforceable.
-- **Volatile does not mean instantly gone.** Remanence makes RAM contents recoverable briefly, which is why keys in memory can be attacked.
-- **Cleared on reuse.** Memory must be cleared before a different process gets it, and swap space needs protection too.
+- **Memory errors in code.** Buffer overflows corrupt memory or run attacker code (see [[Common Architecture Flaws]]); memory protection is the hardware-assisted defense.

@@ -2,7 +2,7 @@
 
 Virtual machines on a host connect through a **virtual switch** in the hypervisor, with **virtual network interfaces (vNICs)**. Whole networks (switches, routers, firewalls, load balancers) can be built in software, either inside one host or across many through **overlay** networks and **VLANs**.
 
-- **Benefit:** networks and segments are created quickly, and **virtual firewalls** and **microsegmentation** can place controls around individual workloads.
+- **Benefit:** networks and segments are created quickly, and **virtual firewalls** and **microsegmentation** (see [[Network Segmentation]]) can place controls around individual workloads.
 - **Visibility problem:** traffic between VMs on the same host (**east-west** traffic) never crosses a physical switch, so physical firewalls and monitoring tools cannot see it. Monitoring and filtering have to be built into the virtual layer.
 - **Misconfiguration risk:** a wrong virtual switch or segment setting can silently connect workloads of different sensitivity.
 
@@ -28,9 +28,3 @@ A **security group** is a collection of entities, usually users but also applica
 - It depends on the integrity of the software supply chain.
 
 **Controls:** harden and isolate the controller and its management network, strong authentication and role-based access for administrators and APIs, change control and logging, and redundant controllers. The cloud-delivered security model SASE (see [[Secure Design Principles]]) builds on SD-WAN.
-
-## Key Points
-
-- **East-west traffic is invisible to physical security devices**, so controls move into the virtual layer.
-- **Software-defined means separating the control plane from the data plane** and managing it centrally.
-- **The central controller and its APIs are the new crown jewels.**

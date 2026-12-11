@@ -36,8 +36,8 @@ The most protected space in the facility.
 
 Media needs protection as strong as its data, often in a separate location.
 
-- A **secure, access-controlled area** with locked safes for the most sensitive items, run by a **media librarian or custodian** with check-in/check-out and sanitization of returned media (see [[Media Management]]).
-- **Off-site backups**, far enough away to avoid the same disaster and secured as well as the primary (see [[BCP vs DRP]]).
+- A **secure, access-controlled area** with locked safes for the most sensitive items, run under the custody rules in [[Media Management]].
+- **Off-site backups** are covered in [[Backup and Data Recovery]].
 - Controlled **temperature, humidity**, and protection from magnetic fields, dust, fire, and water. Media-rated safes, since media tolerates less heat than paper.
 
 ## Evidence Storage
@@ -45,9 +45,7 @@ Media needs protection as strong as its data, often in a separate location.
 Evidence must stay both secure and **admissible**.
 
 - A **separate, locked, access-limited** area, away from regular media and from those involved in the case.
-- **Chain of custody:** a documented record of everyone who handled the evidence, when, and why. Any gap weakens it.
-- **Integrity:** keep evidence unaltered (for digital evidence, work from forensic copies and verify hashes). Use **tamper-evident seals** on containers, label it, and protect it from damage.
-- Log every access, and keep it for a defined retention period.
+- Seal containers with **tamper-evident seals**, label them, and log every access. Chain of custody and integrity are in [[Evidence]].
 
 ## Work Area Security
 
@@ -56,16 +54,7 @@ Work areas are exposed mainly through visibility, outsiders, and carelessness.
 - **Restricted areas** for sensitive work, with need-to-know access.
 - **Visitors** are signed in, badged distinctively, **escorted**, and kept out of sensitive areas. Staff challenge anyone without a badge.
 - **Clean desk policy:** lock away sensitive papers and media, and lock screens.
-- **Screen privacy:** privacy filters and screen placement away from windows.
 - **Secure printing and disposal:** shred bins, **cross-cut** shredders, and prompt collection of printouts.
 - **Equipment:** cable locks on laptops, and controls on removable media and personal devices.
 - Clear **whiteboards and meeting rooms** after use. Control reception, mail rooms, and loading docks, where outsiders enter.
 - These controls depend on people, so see [[Security Awareness, Training, and Education]] and [[Social Engineering]].
-
-## Key Points
-
-- **Wiring closets** are neglected but give network access, so lock and monitor them.
-- A **data center** layers location, access control, monitoring, environment, and rack locks.
-- **Backups** go off-site, secured, climate-controlled, and encrypted in transit.
-- **Evidence** needs a locked store and an unbroken **chain of custody**.
-- **Work areas** rely on visitor control, clean desks, screen privacy, and secure disposal.

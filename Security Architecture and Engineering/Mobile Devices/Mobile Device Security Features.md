@@ -25,16 +25,8 @@ Mobile devices (phones and tablets, mainly **iOS** and **Android**) are small, a
 - **Text messaging.** SMS and MMS are **unencrypted**, can be spoofed and intercepted, and are a phishing route (**smishing**). Sensitive information and MFA codes are safer through encrypted messaging apps or authenticator apps.
 - **Push notifications.** Messages sent by a server to the device without the app being open. They pass through the platform vendor's service, and previews on the lock screen can show sensitive content, so previews should be hidden. They can also be abused for phishing.
 - **GPS and location services.** Let apps and the owner locate the device, which helps recovery and enables geofencing. They also create privacy risk and leak location through apps and **geotagged** photos.
-- **Third-party application stores.** Stores other than the platform's official one. They apply little or no vetting, so they are a common route for malware, and are normally blocked on managed devices.
+- **Third-party application stores** apply little or no vetting, so they are normally blocked on managed devices (see sideloading in [[Mobile Device Risks]]).
 
 ## Reducing the Loss
 
 The real risk of a lost laptop or phone is the value of the data on it. **Strong passwords, encryption, and cable locks** are preventive controls that deter and delay but can be bypassed (encryption by a cold boot attack or a configuration error, a cable lock by cutting it, a password by cracking or by removing the drive). The only measure that actually *reduces* the exposure is **storing minimal sensitive data on the device** in the first place.
-
-## Key Points
-
-- **MDM is the control center**, and application control, content management, asset tracking, and remote wipe are mostly done through it.
-- **Lockout and screen locks defend against physical access.** Encryption protects data if they fail.
-- **Selective wipe plus storage segmentation** lets the company remove its data without touching personal data.
-- **SMS is not a secure channel.**
-- **Minimizing the data on the device reduces risk.** Encryption, passwords, and locks are preventive controls that can still be bypassed.

@@ -38,7 +38,7 @@ Out of the box, a system should be in its most restrictive reasonable configurat
 - Least privilege is the starting point for new accounts.
 - Strong encryption and logging are on without being asked.
 
-Connected consumer and IoT devices are the usual example: a Wi-Fi baby monitor or camera taken over because it still had its default credentials and configuration. The reasoning is that most users never change defaults, so the default *is* the deployed configuration for most installations. A convenience-first default scales the same weakness across every customer. It is often summarized as **secure by design, secure by default, secure in deployment**.
+Most users never change defaults, so the default *is* the deployed configuration, and a convenience-first default scales the same weakness across every customer (the usual example is a camera or baby monitor taken over through its default credentials). It is often summarized as **secure by design, secure by default, secure in deployment**.
 
 ## Fail Securely
 
@@ -84,7 +84,7 @@ Several named ideas express the same instinct:
 
 Zero trust is a strategy, not a single product. The enforcement architecture — policy engine, policy administrator, and policy enforcement point, split across a control and a data plane — is in [[Zero Trust Architecture]].
 
-An **air gap** is the opposite end of the spectrum: a system or network physically isolated, with no connection to other networks, so there is no path to verify or filter. It is used for the most sensitive systems (industrial control, classified networks). Zero trust assumes connectivity and controls it request by request, while an air gap removes the connectivity. An air gap is not absolute, since removable media, insiders, and side channels can still cross it.
+An **air gap** (see [[Network Segmentation]]) is the opposite end of the spectrum: zero trust controls connectivity request by request, while an air gap removes it. It is not absolute, since removable media, insiders, and side channels can still cross it.
 
 ## Trust but Verify
 

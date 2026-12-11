@@ -1,4 +1,4 @@
-The processor (CPU) executes instructions and is the component every other protection mechanism ultimately relies on. How it schedules work, how it separates privileged from unprivileged code, and what state a process is in at any moment all have security consequences. The abstract ideas (bounds, isolation, user vs kernel mode) are in [[Techniques for Ensuring CIA]], and this note covers how the hardware implements them.
+The processor (CPU) executes instructions, and every other protection mechanism ultimately relies on it. The abstract ideas (bounds, isolation, user vs kernel mode) are in [[Techniques for Ensuring CIA]]; this note covers how the hardware implements them.
 
 ## Execution Types
 
@@ -14,7 +14,7 @@ These terms describe how a system runs more than one piece of work. They are eas
 
 Multitasking, multiprogramming, and multithreading *interleave* work, so on a single core they only look simultaneous. Multicore and multiprocessing give real parallelism.
 
-Security issues come from sharing: threads inside one process share its memory, so timing becomes a problem. If two threads touch the same data without coordination, the result depends on who gets there first (a **race condition**), and a check can become stale between the moment it is made and the moment it is used (**time-of-check to time-of-use**). Separate processes are kept apart by the memory protection in [[Security Capabilities of Information Systems]], but threads are not.
+Threads inside one process share its memory, which exposes them to race conditions and time-of-check to time-of-use flaws (see [[Common Architecture Flaws]]). Separate processes are kept apart by the memory protection in [[Security Capabilities of Information Systems]], but threads are not.
 
 ## Processing Types
 
@@ -59,12 +59,3 @@ A **process** is a program in execution. The OS tracks which state each process 
 | **Stopped** (terminated) | Finished or ended, and its resources are released |
 
 A process normally cycles between ready, running, and waiting, and enters the supervisory state when it needs privileged work done. Entry to that state must be tightly controlled, and when a process stops its resources must be cleared before reuse (see [[Memory]]).
-
-## Key Points
-
-- **Interleaving vs parallelism.** Multitasking, multiprogramming, and multithreading share a processor over time, while multicore and multiprocessing run work at the same time on separate processing units.
-- **Threads share memory, processes do not.** Shared memory is why threading brings race conditions and TOCTOU problems.
-- **Single-state vs multistate** is about how many classification levels one processor may handle.
-- **The kernel** is the ring 0 core of the OS. A microkernel keeps it small, a monolithic kernel does not.
-- **Rings put the most trusted code at the center.** Crossing a ring goes through a controlled gate, and the hypervisor and firmware sit even below ring 0.
-- **Process states** are ready, running, waiting, supervisory, and stopped.

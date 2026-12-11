@@ -7,8 +7,6 @@ A digital signature combines **hashing** (integrity) with **asymmetric crypto** 
 3. The recipient decrypts the signature with the sender's **public key**, recovering the original digest, and independently hashes the received message themselves.
 4. If the two digests match, the message is both unaltered (integrity, from the hash) and provably from the claimed sender (authentication and non-repudiation, since only the sender's private key could have produced a signature that decrypts correctly with their public key).
 
-This is the concrete mechanism behind Sign with your own private key in Asymmetric Key Algorithms' Two Use Modes, and the reason Why Non-repudiation Requires Asymmetric Crypto (Goals of Cryptography) — only a private key, held by exactly one party, can produce the signature.
-
 ## HMAC (Hash-based Message Authentication Code)
 
 A lighter-weight alternative when both parties already share a secret key (a symmetric scenario, not asymmetric): HMAC combines a hash function with that **shared secret key**, producing a MAC that proves the message is intact and came from someone who holds the shared key.

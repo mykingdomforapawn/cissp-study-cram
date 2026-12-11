@@ -53,10 +53,3 @@ In a **peer-to-peer** network, every participant is both client and server, shar
 | **Control** | Central | A coordinator, but nodes are not controlled | None |
 | **Purpose** | One large computation or dataset | Borrowed computing power for a task | Direct sharing of files or resources |
 | **Main risk** | Scale, integrity, aggregated data | Untrusted nodes and results | Malware, leakage, no control |
-
-## Key Points
-
-- **Parallel systems share work across nodes you own.** The risks are scale, consistency, and concentrated data.
-- **Grid computing borrows spare capacity from nodes you don't control.** The key problem is trusting the nodes and their results, handled by redundancy and keeping sensitive data out.
-- **P2P has no server and no central control**, so the risks are malware, leakage, and legal exposure.
-- **The less control over the nodes, the less you can trust them.**

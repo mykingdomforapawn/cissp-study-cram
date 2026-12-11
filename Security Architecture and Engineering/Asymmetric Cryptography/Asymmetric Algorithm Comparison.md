@@ -11,25 +11,23 @@ All four rely on a hard math problem a sufficiently capable quantum computer wou
 
 ## RSA
 
-Security rests on **integer factorization**: multiplying two large primes together is fast, but factoring the product back into those primes is computationally infeasible at sufficient size. The public key is built from the product; the private key depends on knowing the original primes. The most widely deployed asymmetric algorithm historically, used for key exchange, digital signatures, and certificates throughout PKI. Requires much longer keys than ECC for equivalent strength, because factoring is attacked more efficiently than brute force (see Key Length and Keyspace in Cryptographic Keys).
+Security rests on **integer factorization**: multiplying two large primes is fast, factoring the product back is infeasible at sufficient size. The public key is built from the product, and the private key depends on the primes. Used for encryption, signatures, and certificates throughout PKI. Needs much longer keys than ECC for equivalent strength (see [[Cryptographic Keys]]).
 
 ## Diffie-Hellman Key Exchange
 
-Not an encryption algorithm — a **key exchange protocol**. It lets two parties who share no prior secret derive the *same* shared secret over a channel an eavesdropper can watch in full, without ever transmitting the secret itself (one of the three practical answers to the key distribution problem named in Symmetric Key Management's Key Distribution section, alongside offline distribution and public key encryption).
+Not an encryption algorithm but a **key exchange protocol**: two parties with no prior secret derive the *same* shared secret over a channel an eavesdropper can watch in full, without transmitting the secret itself (one of the three answers to the key distribution problem in [[Symmetric Key Management]]). Each side combines public starting values with its own **private** value, exchanges the result, and combines the other's result with its private value. Security rests on the **discrete logarithm problem**.
 
-Both parties publicly agree on shared starting values, then each combines those with their own **private** value to compute a public value they exchange openly; combining the other party's public value with one's own private value lands both sides on the identical shared secret, even though an eavesdropper who saw every exchanged value can't feasibly reconstruct it. Security rests on the **discrete logarithm problem** — easy to compute forward, infeasible to reverse.
-
-Diffie-Hellman alone doesn't **authenticate** either party — it's vulnerable to a man-in-the-middle attack where an attacker establishes separate shared secrets with each side and relays/alters traffic between them. In practice it's paired with a separate authentication mechanism (e.g., signatures backed by certificates); that pairing belongs to PKI/TLS handshake coverage. The shared secret produced typically becomes (or derives) a symmetric session key, feeding into the hybrid cryptosystem pattern in Asymmetric Key Algorithms. ECDH is the elliptic-curve variant of the same protocol, used throughout modern TLS.
+Diffie-Hellman alone doesn't **authenticate** either party, so it is vulnerable to a man-in-the-middle attack that sets up separate secrets with each side. It is paired with authentication such as certificate-backed signatures (see [[Public Key Infrastructure]]). The shared secret typically becomes a symmetric session key (see [[Asymmetric Key Algorithms]]). **ECDH** is the elliptic-curve variant used throughout modern TLS.
 
 ## ElGamal
 
-Also built on the **discrete logarithm problem**. Primarily used for **encryption**, built directly on a Diffie-Hellman-style key agreement — a shared value is derived, then used to mask the plaintext. A signature variant exists but is far less commonly deployed than its encryption use, and ElGamal overall is less common than RSA or ECC. Ciphertext is roughly double the size of the plaintext — a structural consequence of the algorithm, not a flaw, but one reason it's seen less in bandwidth-sensitive deployments.
+Also built on the **discrete logarithm problem**. Used mainly for **encryption**, on a Diffie-Hellman-style key agreement. A signature variant exists but is rarely used. Ciphertext is roughly **double** the plaintext size, one reason it is less deployed than RSA or ECC.
 
 ## Elliptic Curve Cryptography (ECC)
 
-Security rests on the **elliptic curve discrete logarithm problem**: points on a specially defined elliptic curve combine (add) easily, but working backward to find how many times a point was combined with itself to reach a given result is computationally infeasible at sufficient size — a harder problem per bit than RSA's factoring or classic discrete logs, which is why ECC achieves equivalent strength at much shorter key lengths (faster computation, less bandwidth/storage — the reason it's preferred for constrained environments like mobile devices, smart cards, and IoT).
+Security rests on the **elliptic curve discrete logarithm problem**: points on a curve combine easily, but finding how many times a point was combined with itself is infeasible. It is harder per bit than factoring, so ECC reaches equivalent strength at much shorter keys, with faster computation and less bandwidth and storage, which is why it is preferred for mobile devices, smart cards, and IoT.
 
-ECC isn't a single algorithm but a mathematical foundation other algorithms build on: **ECDH** (elliptic curve Diffie-Hellman, key exchange) and **ECDSA** (elliptic curve digital signature algorithm, signatures) are the common named implementations.
+ECC is a mathematical foundation, not one algorithm: **ECDH** (key exchange) and **ECDSA** (signatures) are the named implementations.
 
 ## Merkle-Hellman Knapsack (Broken, Historical)
 

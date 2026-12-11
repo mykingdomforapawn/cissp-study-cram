@@ -15,11 +15,11 @@ Covert channels are hard to remove completely, and they matter most in high-secu
 
 Flaws left from design or programming open the system to attack. Common ones:
 
-- **Buffer overflow.** A program writes more data into a buffer than it can hold, overwriting adjacent memory, which can crash it or let an attacker run their own code.
-- **Improper input validation.** The program trusts data it receives, which allows **injection** attacks (such as SQL or command injection) and malformed input to cause unexpected behavior.
-- **Race condition and TOCTOU.** The outcome depends on timing. In **time-of-check to time-of-use**, the state changes between the moment a condition is checked and the moment it is relied on (see [[Processors]]).
-- **Maintenance hooks and backdoors.** Special entry points that developers create to bypass normal security for debugging or support. If they are left in production they are an open door.
-- **Hidden code.** Unauthorized functionality such as a **logic bomb** (code that triggers on a condition) that is inserted deliberately.
+- **Buffer overflow.** A program writes more data into a buffer than it can hold, overwriting adjacent memory, which can crash it or let an attacker run their own code, often at the privileges of the vulnerable program. Languages with manual memory management are the usual source (see [[Programming Languages and Development Tools]]); Code Red and the Morris worm both spread through overflows (see [[Malware Types]]).
+- **Improper input validation.** The program trusts data it receives, which allows **injection** attacks (such as SQL or command injection, see [[Injection Attacks]]) and malformed input to cause unexpected behavior.
+- **Race condition and TOCTOU.** The outcome depends on the order or timing of operations, such as threads sharing memory or processes sharing a file without coordination. In **time-of-check to time-of-use**, the state changes between the moment a condition is checked and the moment it is relied on, so a stale check is trusted.
+- **Maintenance hooks and backdoors.** Special entry points that developers create to bypass normal security for debugging or support. If they are left in production they are an open door. Attackers also install their own backdoors, such as a remote access trojan, to keep access after the first compromise (see [[Malware Types]]).
+- **Hidden code.** Unauthorized functionality inserted deliberately, such as a **logic bomb** (see [[Malware Types]]).
 - **Insecure initialization and failure.** A system that starts or fails in an open or unprotected state, instead of failing secure (see [[Secure Design Principles]]).
 
 **Controls:** secure coding standards and training, input validation and bounds checking, code review and testing (static and dynamic analysis, fuzzing), removing debug hooks before release, patching, and OS defenses such as non-executable memory and randomized memory layout.
@@ -47,10 +47,3 @@ An **incremental attack** makes changes so small, or so slow, that they stay bel
 - **Salami attack.** Skimming tiny amounts from many transactions, for example rounding fractions of a cent into an attacker's account. The amounts are trivial one by one and large in total.
 
 **Controls:** separation of duties, reconciliation and audit of totals, integrity checking of data, logging and anomaly detection, and code review of financial and calculation logic.
-
-## Key Points
-
-- **Covert channels leak by storage or by timing**, and can be reduced but rarely removed entirely.
-- **Most coding flaws are about trusting input or timing:** buffer overflow, bad input validation, TOCTOU, and leftover maintenance hooks.
-- **Rootkits hide.** The lower they sit, the harder they are to find, and the answer is rebuilding.
-- **Incremental attacks hide in the small.** Data diddling alters data, a salami attack skims amounts.

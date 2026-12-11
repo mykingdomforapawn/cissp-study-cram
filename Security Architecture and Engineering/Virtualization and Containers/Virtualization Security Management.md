@@ -20,9 +20,3 @@ Virtualization adds a layer, the hypervisor and its management tools, that sits 
 - **Segment** VMs by sensitivity and function, and monitor virtual network traffic.
 - **Encrypt** VM disks, snapshots, backups, and migration traffic, and control access to the stored images.
 - **Limit resource use** with quotas so one VM cannot starve others.
-
-## Key Points
-
-- **The hypervisor and management plane are the critical assets.** Compromising them compromises every guest.
-- **Sprawl and dormant VMs are management failures** that turn into security gaps.
-- **Snapshots are sensitive data** as well as backups.

@@ -23,10 +23,3 @@ Produces a 128-bit digest. Once ubiquitous, now **broken** — practical collisi
 ## RIPEMD
 
 Developed in Europe as an independent alternative to the NSA-developed SHA family. **RIPEMD-160** (160-bit digest) is the common variant — not broken, but never saw the widespread adoption SHA did, so it shows up far less in practice. Worth recognizing by name as a non-US-designed alternative, more than as an active default choice.
-
-## Takeaway: What's Safe to Use Today
-
-- **Use:** SHA-2 (or SHA-3 where a structurally independent option is wanted).
-- **Broken, do not use for security purposes:** MD5.
-- **Deprecated, do not use for new systems:** SHA-1.
-- **Legacy, technically unbroken but rarely the default:** RIPEMD-160.

@@ -1,6 +1,4 @@
-## Block Ciphers, Recap
-
-Block ciphers encrypt fixed-size chunks of plaintext at a time (see Block vs. Stream Ciphers in Ciphers). Everything below is about how those fixed-size blocks get chained together across a whole message — which is what a **mode of operation** defines.
+Block ciphers encrypt fixed-size chunks of plaintext (see [[Ciphers]] for block vs. stream). A **mode of operation** defines how those blocks are chained across a whole message.
 
 ## Block Size and Padding
 

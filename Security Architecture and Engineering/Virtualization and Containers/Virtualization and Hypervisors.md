@@ -1,4 +1,4 @@
-**Virtualization** uses software to present a computer, or part of one, as several independent virtual ones sharing the same physical hardware. A **virtual machine (VM)** is a complete system (a **guest** OS with its applications) running on a **host**, with a **hypervisor** dividing the hardware among the guests. The isolation and VM-escape basics are in [[Security Capabilities of Information Systems]], and this note covers the technology around them.
+**Virtualization** uses software to present a computer, or part of one, as several independent virtual ones sharing the same physical hardware. A **virtual machine (VM)** is a complete system (a **guest** OS with its applications) running on a **host**, with a **hypervisor** dividing the hardware among the guests. VM escape and the other virtualization risks are in [[Virtualization Security Management]].
 
 ## Benefits
 
@@ -30,11 +30,3 @@ Virtualization is what makes both possible, because VMs can be started, stopped,
 - **Virtual mobile infrastructure (VMI)** is the mobile equivalent: a mobile operating system runs on a server and the user reaches it remotely, so no data stays on the phone.
 - **Application virtualization** delivers an application to the user without installing it on the local OS, either streamed or run in an isolated bundle. It simplifies deployment and keeps applications from conflicting with each other.
 - **Virtual servers** are the ordinary VM case: a server OS and its services running on a hypervisor.
-
-## Key Points
-
-- **Type 1 sits on the hardware, Type 2 sits on an OS.** Type 1 is faster and has the smaller attack surface.
-- **Elasticity is automatic scaling in both directions.** Scalability is only the ability to grow.
-- **VDI keeps data central**, and a non-persistent desktop returns to a clean state each session. The endpoint becomes a **thin client**, a low-capability device or virtual interface that only displays the session and runs and stores nothing locally.
-- **Security groups** are collections of users, applications, or devices that are allowed or denied access to specific resources, and are a main cloud access control (see [[Virtual Networking and Software-Defined Everything]]).
-- **Security must be built into the image**, because instances are created and destroyed automatically.

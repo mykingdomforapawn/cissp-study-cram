@@ -2,19 +2,9 @@
 
 A key's strength comes from its length — see Key Space and Brute Force in Core Crypto Concepts for why doubling key length squares the keyspace rather than doubling it. In practice, "how long is long enough" differs by algorithm family: a 128-bit symmetric key and a 2048-bit RSA key offer roughly comparable real-world strength, because asymmetric algorithms rely on mathematical structure (factoring, discrete logs) that can be attacked more efficiently than brute force — see the Asymmetric Key Algorithms note for why that gap exists.
 
-## Symmetric vs. Asymmetric Key Use
+## Symmetric vs. Asymmetric Keys
 
-- **Symmetric** — one shared secret key, used for both encryption and decryption. Both parties must already possess the same key.
-- **Asymmetric** — a mathematically linked key *pair*: a **public key** (shareable with anyone) and a **private key** (kept secret, never shared). What one key encrypts, only the other can decrypt.
-
-Depth on each is in the dedicated Symmetric Key Algorithms and Asymmetric Key Algorithms notes — this note covers only what's common to keys in general.
-
-## Public vs. Private Key — Baseline Vocabulary
-
-- **Public key** — distributed freely; anyone can use it to encrypt a message for the key owner, or verify a signature made by the key owner.
-- **Private key** — never leaves the owner's control; used to decrypt messages encrypted with the matching public key, or to create a digital signature.
-
-Full depth on the key pair itself is in Public and Private Keys (Asymmetric Cryptography).
+**Symmetric** crypto uses one shared secret key for both encryption and decryption. **Asymmetric** crypto uses a mathematically linked key pair: a public key that can be shared with anyone and a private key that never leaves its owner. Depth is in [[Symmetric Key Algorithms]], [[Asymmetric Key Algorithms]], and [[Public and Private Keys]].
 
 ## Key Security Principles
 

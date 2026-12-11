@@ -6,14 +6,14 @@ The principles in [[Secure Design Principles]] say how a system should be shaped
 
 - Typical implementations are sandboxes, containers, chroot-style jails, and virtual machines.
 - It limits the damage of a compromised or malicious program, since the program can only affect what it was given.
-- It also limits **leakage**. A confined process should not be able to pass information out through side routes, such as **covert channels** (using shared resources, timing, or storage to signal data in ways the system was never designed to allow). Preventing those is the hard part of confinement.
+- It also limits **leakage**: a confined process should not be able to pass information out through side routes such as **covert channels** (see [[Common Architecture Flaws]]). Preventing those is the hard part of confinement.
 
 ## Bounds
 
 The **bounds** of a process are the limits on the resources it may use: the lower and upper memory addresses it may access, and the level of privilege it runs with. Every process gets its own bounds, and the operating system enforces them.
 
 - **Memory bounds** — the process gets an address range and any attempt to go outside it is blocked.
-- **Privilege bounds** — processors separate **user mode** (restricted) from **kernel/supervisor mode** (full hardware access). Layered models, such as protection rings, place the most trusted code at the center and the least trusted at the outside. A process gets only the privilege its job requires and must pass through controlled gates (system calls) to cross a ring.
+- **Privilege bounds** — processors separate **user mode** (restricted) from **kernel/supervisor mode** (full hardware access), and a process gets only the privilege its job requires. The ring model and system calls are in [[Processors]].
 
 Confinement says *where* a process is held, while bounds say *how far* it may reach within that. Bounds are what make least privilege enforceable at the system level.
 
@@ -35,7 +35,7 @@ The trade-off is between separation and cooperation. The stronger the isolation,
 
 **Access controls** decide which subjects may perform which actions on which objects, and enforce that decision. Where confinement and isolation limit what a process can reach by construction, access control grants and denies permissions explicitly. Every request is mediated, ideally by a **reference monitor** that cannot be bypassed, and permissions follow **least privilege**.
 
-The subject and object vocabulary is in [[Secure Design Principles]], and authentication, authorization, and accountability are in [[AAA Framework]]. Access control models are not covered further here.
+Subjects and objects are defined in [[Secure Design Principles]], and authentication, authorization, and accountability in [[AAA Framework]].
 
 ## Trust and Assurance
 
@@ -47,6 +47,6 @@ These two terms are easily confused, because both are about security in a system
 | **Established by** | Design: security built into the architecture and enforced by its components | Evidence: testing, evaluation, verification, and independent review |
 | **Nature** | A property of the system | A level of confidence about the system |
 
-- A **trusted system** has protection mechanisms that can reliably enforce its security policy. The set of hardware, firmware, and software that must function correctly for that policy to hold is the **trusted computing base (TCB)**, and the smaller it is, the easier it is to verify (the same reasoning as keeping the design small).
+- A **trusted system** has protection mechanisms that can reliably enforce its security policy, through its **trusted computing base** (see [[Security Model Fundamentals]]).
 - **Assurance** is the degree of confidence that the security mechanisms are correctly implemented and behave as expected. It grows with rigor: more thorough design review, testing, and formal evaluation yield higher assurance.
 - Trust without assurance is only a claim. A system can have strong controls on paper and still be unproven, which is why higher-sensitivity environments demand formal evaluation of products and not just feature lists.

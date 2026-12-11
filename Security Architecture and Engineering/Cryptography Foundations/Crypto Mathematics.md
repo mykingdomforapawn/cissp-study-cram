@@ -41,5 +41,4 @@ No single person holds the complete key or secret — it's divided into pieces, 
 The estimated time and resources required to break a cryptosystem — typically via brute force. It's the practical yardstick for "how secure is secure enough":
 
 - If the work factor exceeds the useful lifetime of the data being protected (data doesn't need to stay secret longer than it takes to crack it), the cipher is considered adequate.
-- Work factor is why key length matters more than almost anything else — see Key Space and Brute Force in Core Crypto Concepts.
-- As computing power increases over time, a fixed key length's work factor shrinks — this is why algorithms and key lengths get deprecated (see Cryptographic Lifecycle).
+- As computing power increases over time, a fixed key length's work factor shrinks — this is why algorithms and key lengths get deprecated.

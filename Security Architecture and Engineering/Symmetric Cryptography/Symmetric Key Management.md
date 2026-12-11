@@ -1,6 +1,6 @@
 ## Key Creation
 
-A key is only as strong as how it's generated: it must be **randomly generated** (see Boolean Math/One-Way Functions and Key Space and Brute Force) so it draws unpredictably from the full keyspace. A key derived from a weak source — a password, a predictable seed — undermines the keyspace regardless of its stated length.
+Keys must be randomly generated, as covered in [[Cryptographic Keys]].
 
 ## Key Distribution
 
@@ -15,7 +15,7 @@ The structural problem described in Symmetric Key Algorithms: both parties need 
 A key must never be stored alongside the data it protects — if both are compromised together, the encryption provides no protection at all. Keys should be:
 
 - Access-controlled separately from the protected data, following least privilege.
-- Where possible, protected by dedicated hardware (a hardware security module, or HSM) rather than sitting in general-purpose storage — mechanics of HSMs are covered in later domains.
+- Where possible, protected by a hardware security module (see [[Asymmetric Key Management]]) rather than sitting in general-purpose storage.
 - Never stored in plaintext in application code, config files, or alongside ciphertext.
 
 ## Key Destruction
@@ -24,7 +24,7 @@ When a key reaches end of life (planned rotation, or a system being decommission
 
 ## Key Escrow
 
-A trusted third party holds a copy of a key for authorized recovery later — for business continuity (an employee leaves, a lost key would otherwise make data permanently inaccessible) or for legally compelled access (e.g., law enforcement with a warrant). Escrow is useful but controversial: see Skipjack in Symmetric Algorithm Comparison for the classic cautionary example (the Clipper Chip), where mandated government escrow became the central objection, independent of the cipher's technical soundness.
+A trusted third party holds a copy of a key for authorized recovery later — for business continuity (an employee leaves, a lost key would otherwise make data permanently inaccessible) or for legally compelled access (e.g., law enforcement with a warrant). Escrow is useful but controversial; the classic example is the Clipper Chip (see Skipjack in [[Symmetric Algorithm Comparison]]).
 
 ## Key Recovery
 

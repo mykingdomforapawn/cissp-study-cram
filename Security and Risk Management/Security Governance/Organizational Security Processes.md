@@ -25,6 +25,6 @@ Technical testing (vulnerability scanning, penetration testing) is covered in [[
 
 External oversight applied to an organization, or by an organization to its own suppliers. The obligation can come from law, regulation, industry standards, contract, or licensing. It generally involves an outside investigator or auditor, using the methods above. An organization is both subject (regulators and customers oversee it) and exerciser (it oversees its vendors).
 
-**Authorization to operate (ATO)** — formal permission for a system or supplier to be used in an environment, granted on evidence that security requirements are met. Failing to provide sufficient documentation can cost an ATO, and when a review finds a supplier below its minimum requirements, **withdrawing the authorization** is the right response (writing a report leaves an inadequately secured supplier in production).
+**Authorization to operate (ATO)** — formal permission for a system or supplier to be used in an environment (see [[Security Evaluation and Authorization]]). Failing to provide sufficient documentation can cost an ATO, and when a review finds a supplier below its minimum requirements, **withdrawing the authorization** is the right response (writing a report leaves an inadequately secured supplier in production).
 
 Minimum security requirements for a third party are modeled on the organization's **own security policy**: a party handling your data should meet at least your own standard. An audit or scan of the vendor shows its current state, not what it ought to meet.

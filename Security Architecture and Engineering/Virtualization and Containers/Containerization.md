@@ -29,9 +29,3 @@ Because containers do not each carry a full guest OS, the same hardware can run 
 - **Patch the host kernel** and the orchestrator, and secure the orchestrator's API and access control.
 - **Segment containers** with network policies, and monitor them at runtime.
 - **Treat containers as disposable:** rebuild and redeploy to update instead of patching in place.
-
-## Key Points
-
-- **Containers share the host kernel**, so they are lighter than VMs and less strongly isolated.
-- **The image is the unit of trust.** Scan it, sign it, and keep secrets out of it.
-- **Least privilege and kernel patching** limit the impact of an escape.

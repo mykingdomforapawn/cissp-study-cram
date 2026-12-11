@@ -13,13 +13,5 @@ These are things users or attackers do to mobile devices, or things devices can 
 - **Onboard camera and video.** They can capture sensitive documents, screens, and facilities, geotag images, and be switched on by malware. Policy or MDM can restrict or disable them in sensitive areas.
 - **Recording microphone.** Can record meetings and conversations, and can be activated covertly by malware or a malicious app.
 - **Tethering and hotspots.** **Tethering** shares the device's cellular connection with another device, over USB or Bluetooth. A **hotspot** does it as a Wi-Fi access point. A device on the corporate network that also tethers can bridge around network filtering and monitoring, and a weak hotspot password lets others in.
-- **Contactless payment** uses NFC and **tokenization** (a one-time token replaces the card number) for mobile wallets. The short range, tokens, and biometric approval make it fairly safe, and the remaining risks are eavesdropping or relay attacks and a lost unlocked device. NFC can be disabled when not needed.
+- **Contactless payment** runs over NFC with tokenization (see [[Bluetooth, RFID, and NFC]]). A lost unlocked device is the added risk, and NFC can be disabled when not needed.
 - **SIM cloning** copies the identity data from a SIM card onto another, so the attacker can use the victim's number and account. It is different from **SIM swapping**, where the attacker tricks the carrier into moving the number to their own SIM. Both undermine SMS-based authentication.
-
-## Key Points
-
-- **Rooting and jailbreaking, sideloading, and custom firmware** all remove vendor protections, so managed devices must detect and block them.
-- **Carrier unlocking** is about carrier lock, not security bypass.
-- **OTA updates should be on, signed, and managed.**
-- **Camera, microphone, tethering, and NFC** are features whose use should be governed by policy.
-- **SIM cloning copies the SIM. SIM swapping hijacks the number.**

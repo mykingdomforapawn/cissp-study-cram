@@ -14,43 +14,36 @@
 
 ## DES (Data Encryption Standard)
 
-The first US federal symmetric encryption standard. Uses a 64-bit key, but 8 bits are parity, leaving an **effective 56-bit key** — far too small by modern standards, and brute-forceable since the late 1990s with purpose-built hardware. Historically significant as the first widely standardized cipher; no longer secure for any real use.
+The first US federal symmetric standard. Its 64-bit key has 8 parity bits, leaving an **effective 56-bit key**, brute-forceable since the late 1990s. No longer secure for any real use.
 
 ## 3DES (Triple DES)
 
-A patch, not a redesign: applies DES three times in an **Encrypt-Decrypt-Encrypt (EDE)** sequence, usually with two or three distinct keys, pushing the effective key strength up toward 112 bits. It extended DES's usable life for years, but is now deprecated — a meet-in-the-middle attack reduces its effective strength well below the nominal key length, and three full passes of an already-slow cipher make it much slower than modern alternatives like AES.
+Applies DES three times in an **Encrypt-Decrypt-Encrypt (EDE)** sequence with two or three distinct keys, raising effective strength toward 112 bits. Deprecated: a meet-in-the-middle attack (see [[Cryptographic Attacks]]) reduces its effective strength below the nominal key length, and three passes of an already-slow cipher make it much slower than AES.
 
 ## IDEA (International Data Encryption Algorithm)
 
-A 128-bit-key, 64-bit-block cipher best known for its use in early versions of PGP for email encryption. Never broken in practice, but largely superseded by AES and no longer in common use.
+A 128-bit-key, 64-bit-block cipher best known from early PGP. Never broken in practice, but superseded by AES.
 
 ## Blowfish
 
-Designed as a free, unpatented replacement for DES. Uses a variable key length (32–448 bits) and a 64-bit block, and remains unbroken in its full form — but its 64-bit block size is now considered a weakness for high-volume traffic (birthday-bound collision risk). Predecessor to Twofish, which addressed the block size issue but didn't see the same adoption.
+A free, unpatented DES replacement with a variable key (32–448 bits) and a 64-bit block. Unbroken, but the 64-bit block is a weakness for high-volume traffic (birthday-bound collision risk). Twofish is its successor.
 
 ## Skipjack
 
-An NSA-designed cipher, notable mainly for its association with the 1990s **Clipper Chip** initiative, which built in a **key escrow** mechanism — a copy of each key held by the government, recoverable with a warrant. The controversy over mandated government access (rather than any cryptographic flaw) is why Skipjack is remembered more for that debate than for its technical design.
+An NSA-designed cipher remembered for the 1990s **Clipper Chip**, which built in **key escrow**: a copy of each key held by the government, recoverable with a warrant. The objection was mandated government access, not a cryptographic flaw.
 
 ## Rivest (RC5 / RC6)
 
-RC5 (and its successor RC6) use a variable key size, block size, and number of rounds, making them flexible but also harder to standardize comparisons against. **RC6 was a finalist in the NIST competition that ultimately selected Rijndael (AES)** — it lost on parts of the evaluation criteria, not on being broken.
+Variable key size, block size, and rounds. **RC6 was an AES finalist** that lost on evaluation criteria, not because it was broken.
 
 ## RC4
 
-A **stream cipher** (see Block vs. Stream Ciphers in Ciphers), once ubiquitous — it was the default for WEP and early SSL/TLS. Now **broken**: statistical biases in its keystream let an attacker recover plaintext from enough captured ciphertext without needing the key at all. It should not be used in any new system; its removal from TLS is a large part of why WEP and early TLS versions are themselves deprecated.
+A **stream cipher** (see [[Ciphers]]) that was the default for WEP and early SSL/TLS. **Broken**: statistical biases in its keystream let an attacker recover plaintext from enough captured ciphertext without the key.
 
 ## CAST-256
 
-A modern, secure block cipher and one of the AES finalists (alongside RC6 above) — it lost the competition but was never broken. Supports key sizes from 128 to 256 bits in 32-bit increments, with a 128-bit block. A reasonable, secure alternative to AES, though far less commonly deployed since AES won the standardization.
+A secure block cipher and AES finalist (128-bit block, 128 to 256-bit keys in 32-bit steps). Never broken, but rarely deployed since AES won.
 
 ## AES (Advanced Encryption Standard)
 
-The current US federal and de facto global standard, based on the **Rijndael** cipher. Uses a 128-bit block and a 128, 192, or 256-bit key (with 10, 12, or 14 rounds respectively — more rounds for longer keys). Won the NIST competition for combining strong security margins with high performance in both software and hardware, replacing DES/3DES as the default choice for new systems.
-
-## Takeaway: What's Safe to Use Today
-
-- **Use:** AES (paired with an authenticated mode like GCM — see Block Ciphers and Modes of Operation), or CAST-256 as a secure alternative.
-- **Broken, do not use:** DES, RC4.
-- **Historical / legacy only, do not use for new systems:** 3DES, IDEA, Skipjack.
-- **Legacy, technically unbroken but not a modern default:** Blowfish, RC5/RC6.
+The current US federal and de facto global standard, based on the **Rijndael** cipher. 128-bit block, 128, 192, or 256-bit key with 10, 12, or 14 rounds (more rounds for longer keys). Won the NIST competition for security margin and performance in software and hardware. Pair it with an authenticated mode such as GCM (see [[Block Ciphers and Modes of Operation]]).

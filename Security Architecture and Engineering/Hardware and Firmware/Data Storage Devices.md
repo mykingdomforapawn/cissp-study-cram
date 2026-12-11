@@ -21,13 +21,4 @@ Storage devices hold data over the long term. Their security concerns are persis
 
 - **Data remanence.** Deleting a file only removes its reference, so the data stays on the media until overwritten, and sometimes even then. SSDs are the hard case because of wear leveling. Sanitization methods by media type are in [[Information and Asset Handling Requirements]].
 - **Theft and loss.** Portable and removable media is the most common source of exposure. **Encryption** (full-disk or file-level) makes a lost device a lesser incident, as it protects the data at rest (see [[Portable Devices and TPM]]).
-- **Unauthorized access.** Storage needs access controls and physical security, and backups need the same protection as the originals.
-- **Malware and data exfiltration.** Removable media can carry malware in or data out, which is why organizations restrict or control USB ports.
-- **Integrity and availability.** Media fails, so redundancy (such as RAID) and tested backups protect availability, and checksums or hashes can detect corrupted or altered data.
-
-## Key Points
-
-- **Primary** is directly addressed by the CPU, **secondary** is persistent bulk storage.
-- **Tape is sequential**, while disks and flash are random access.
-- **Deleted is not erased.** Remanence is the core storage risk, and the sanitization method must fit the media type; SSDs break the old overwrite and degauss assumptions.
-- **Encryption at rest** reduces the impact of lost or stolen media.
+- **Handling and availability.** Media handling, access control, and removable-media risks are in [[Media Management]], backups in [[Backup and Data Recovery]], and redundancy such as RAID in [[Fault Tolerance and High Availability]].

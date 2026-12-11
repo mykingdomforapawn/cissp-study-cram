@@ -21,9 +21,3 @@ BYOD, CYOD, and COPE all let personal and business data mix and leave responsibi
 - **Architecture and infrastructure.** The network and systems that mobile use needs: MDM, VPN, network access control, authentication, wireless capacity, and segmentation of mobile devices from sensitive networks.
 - **Legal concerns.** Privacy and employment laws, employee consent to monitoring and remote wipe, liability for lost personal data, regulation of the data on devices, and cross-border issues.
 - **Acceptable use policy (AUP).** What users may do with the device, its apps, and its data, with consequences for violations, and signed acknowledgment (see [[Employment Agreements and Policies]]). It is where rules on camera, microphone, tethering, and sideloading are set out (see [[Mobile Device Risks]]).
-
-## Key Points
-
-- **Ownership defines control.** BYOD, CYOD, COPE, and COMS run from least to most corporate control.
-- **BYOD needs segmentation and consent**, because company data and personal data share one device.
-- **The policy must settle data ownership, support, patching, forensics, and legal rights in advance**, and the AUP makes it binding.

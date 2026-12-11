@@ -4,7 +4,7 @@ Portable devices (laptops, phones, removable media) are protected mainly against
 
 ## TPM (Trusted Platform Module)
 
-A **TPM** is a dedicated hardware chip on the device's motherboard — the portable-device equivalent of the HSM described in Asymmetric Key Management, but built into consumer hardware rather than a standalone security appliance. It:
+A **TPM** (see [[Security Capabilities of Information Systems]]) is the device-level counterpart of the HSM in [[Asymmetric Key Management]]: a chip built into the hardware rather than a standalone appliance. For full-disk encryption it:
 
 - Generates and stores the disk encryption key, never exposing it outside the chip in plaintext.
 - Binds the key to that specific hardware — the encrypted drive can't simply be moved to another machine and decrypted, since the key material never leaves the original TPM.

@@ -10,7 +10,7 @@ Systems depend on utilities (power, cooling, water) and on equipment continuing 
 
 - Use MTTF and MTBF to replace gear **before** expected end of life and to decide where redundancy is needed. Low MTTR shortens downtime.
 - **SLAs** with vendors set maximum repair or replacement time and must match the recovery objectives from the [[Business Impact Analysis]].
-- Keep **spares**, remove **single points of failure** with redundant components and failover (see [[Techniques for Ensuring CIA]]), and monitor health, since aging hardware is the main source of failures.
+- Keep **spares**, remove **single points of failure** with redundant components and failover (see [[Fault Tolerance and High Availability]]), and monitor health, since aging hardware is the main source of failures.
 
 ## Power
 
@@ -51,12 +51,3 @@ Leaks, burst pipes, flooding, condensation, and sprinkler discharge all threaten
 - **Drainage** and raised equipment where water could collect.
 - Known, accessible, tested **shut-off valves**.
 - Account for flood risk in site selection (see [[Facility Planning and Design]]).
-
-## Key Points
-
-- **MTTF** non-repairable, **MTBF** repairable, **MTTR** repair time. SLAs and spares support recovery objectives.
-- **Blackout** = loss, **sag/brownout** = low, **spike/surge** = high. A **UPS** bridges to a **generator**.
-- **Shielding, separation, grounding** reduce EMI/RFI.
-- **59-89.6°F and 20-80% humidity** are the acceptable ranges. Low humidity means static, high means corrosion.
-- **Hot aisle/cold aisle** layout fixes heat buildup from densely stacked, unorganized equipment.
-- Keep equipment away from water pipes, with leak detection and accessible shut-offs.

@@ -1,4 +1,4 @@
-Choosing controls starts from what the system must achieve, and the confidence that a product or system actually achieves it is established by **evaluation** and then formal **authorization**. This is the evidence side of the trust and assurance distinction in [[Techniques for Ensuring CIA]]: the design supplies the trust, and evaluation supplies the assurance.
+The confidence that a product or system achieves what it claims is established by **evaluation** and then formal **authorization**. This is the evidence side of the trust and assurance distinction in [[Techniques for Ensuring CIA]]: the design supplies the trust, and evaluation supplies the assurance.
 
 ## Common Criteria
 
@@ -31,7 +31,7 @@ A higher EAL means **more rigorous** evaluation, not stronger security features.
 
 ## Authorization to Operate
 
-Evaluating a product says little about whether it is acceptable in a particular environment. **Authorization to operate (ATO)** is the decision, made by the **authorizing official (AO)**, to let a specific system run in a specific environment, and to **accept the residual risk** that remains. The concept itself is covered in [[Organizational Security Processes]].
+Evaluating a product says little about whether it is acceptable in a particular environment. **Authorization to operate (ATO)** is the decision, made by the **authorizing official (AO)**, to let a specific system run in a specific environment, and to **accept the residual risk** that remains.
 
 Two steps are commonly distinguished:
 

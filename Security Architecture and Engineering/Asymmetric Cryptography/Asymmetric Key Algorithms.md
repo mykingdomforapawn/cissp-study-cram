@@ -1,6 +1,6 @@
 ## What Asymmetric Crypto Is
 
-A mathematically linked **key pair**: a public key and a private key. What one key encrypts, only the other can decrypt — and critically, the private key can't feasibly be derived from the public one, even though they're mathematically related (see Modulo and One-Way Functions in Crypto Mathematics for why). The public key is shared freely; the private key never leaves its owner. Full depth on the key pair itself, and on specific algorithms, is in Public and Private Keys and the other Asymmetric Cryptography notes.
+A mathematically linked **key pair**, with a public key shared freely and a private key that never leaves its owner (see [[Public and Private Keys]]). What one key encrypts, only the other can decrypt, and the private key can't feasibly be derived from the public one.
 
 ## Solves the Key Distribution Problem
 
@@ -40,11 +40,3 @@ This combines asymmetric crypto's solution to key distribution with symmetric cr
 ### Ephemeral Keys
 
 The session key in a hybrid cryptosystem is usually **ephemeral** — generated fresh for one session only and discarded afterward, rather than reused across sessions. This limits the damage if a session key is ever compromised: an attacker who recovers one session's key gains nothing about any other session, past or future (a property called **forward secrecy** when combined with an ephemeral Diffie-Hellman exchange — see Diffie-Hellman in Asymmetric Algorithm Comparison). It's also why key rollover (see Asymmetric Key Management) matters for the long-lived asymmetric key pair itself: that pair generates a fresh ephemeral session key every time, so its own compromise would expose every session it was ever used to establish.
-
-## Common Algorithms
-
-RSA, Diffie-Hellman, ElGamal, and ECC — see Asymmetric Algorithm Comparison for the hard problem, trade-offs, and key-length comparison across all four.
-
-## Post-Quantum Note
-
-RSA, Diffie-Hellman, ElGamal, and ECC all rely on math problems that a sufficiently capable quantum computer could solve efficiently, breaking them outright — see Quantum Computing and Cryptography for the full treatment, including post-quantum replacement efforts.

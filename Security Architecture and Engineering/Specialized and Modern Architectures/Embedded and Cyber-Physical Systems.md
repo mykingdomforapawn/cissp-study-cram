@@ -38,10 +38,3 @@ An RTOS is typically stored in ROM or other firmware and runs on embedded hardwa
 - **Supply chain.** The components and firmware come from many vendors (see [[Supply Chain Risk Management]]).
 
 **Controls:** segment and isolate, remove default credentials and unneeded services, require signed firmware and secure boot, monitor, keep an inventory, plan for replacement at end of support, and build security in at design time (see [[Secure Design Principles]]).
-
-## Key Points
-
-- **Embedded** means a dedicated computer inside a product, **static** means deliberately unchanging, and **CPS** means software controlling a physical process.
-- **Microcontroller, SoC, and FPGA** are common embedded building blocks. A simple, non-critical task needs only a microcontroller.
-- **RTOS** means predictable timing, hard (failure) or soft (degraded), and security must not break the deadlines.
-- **Isolation substitutes for patching** when the system cannot be updated.

@@ -5,7 +5,7 @@ Physical security protects people, facilities, and equipment, and underpins ever
 The plan starts from what must be protected, not from the building.
 
 - **Critical path analysis** identifies mission-critical processes and maps the assets, systems, people, and facilities each depends on. It shows which locations need the strongest protection and where one failure stops the business. It is the physical counterpart to the [[Business Impact Analysis]].
-- **Technology convergence** is the tendency of technologies, solutions, and utilities to merge over time, so that formerly separate systems perform similar functions on shared infrastructure. The main example here is physical security (badge readers, cameras, alarms, HVAC, building controls) moving onto the same IP network as IT. This is efficient and centrally manageable, but it creates **single points of failure**: one network outage or compromise can disable physical and logical security together, and physical controls become attackable over the network. Converged systems need the same patching, segmentation, and monitoring as any other networked system, and IT and physical security teams must coordinate (see [[Industrial Control Systems]]).
+- **Technology convergence** is the tendency of technologies, solutions, and utilities to merge over time, so that formerly separate systems perform similar functions on shared infrastructure. The main example here is physical security (badge readers, cameras, alarms, HVAC, building controls) moving onto the same IP network as IT. This is efficient and centrally manageable, but it creates **single points of failure**: one network outage or compromise can disable physical and logical security together, and physical controls become attackable over the network. Converged systems need the same patching, segmentation, and monitoring as any other networked system,, and IT and physical security teams must coordinate.
 - **Layered defense.** Concentric layers (property boundary, building exterior, interior, sensitive rooms) serve six functions, **in this order**:
 
 | Function | Purpose | Example |
@@ -58,13 +58,4 @@ Location is the first security decision, and controls cannot fully fix a poor si
 - **Floors and ceilings:** raised floors must be grounded and load-rated. The spaces above and below a secure room are part of its perimeter.
 - **Separation:** keep public, visitor, employee, and restricted areas apart, and shipping and receiving away from sensitive rooms.
 
-**Fail-safe vs fail-secure.** On power or lock failure a door either **unlocks** (fail-safe) or **stays locked** (fail-secure). Where lives are at stake, such as exits, safety wins and the door fails open. See [[Secure Design Principles]] and [[Physical Security Management]].
-
-## Key Points
-
-- **Critical path analysis** finds what matters most. **Convergence** merges systems onto shared infrastructure: efficient, but a **single point of failure**.
-- Functions in order: **deter, deny, detect, delay, determine, decide**.
-- **CPTED** first generation: access control, natural surveillance, territorial reinforcement, image/milieu. Second generation (social): social cohesion, community culture, connectivity, threshold capacity.
-- Site selection weighs **visibility, surroundings, accessibility, disasters, emergency services, utilities**.
-- Sensitive rooms go in the **core**, behind floor-to-true-ceiling walls, unmarked.
-- **Life safety overrides asset protection** in how doors fail.
+Door failure modes (fail-safe vs fail-secure) are in [[Secure Design Principles]]. Where lives are at stake, such as exits, safety wins and the door fails open.

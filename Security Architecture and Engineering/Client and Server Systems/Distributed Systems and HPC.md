@@ -25,8 +25,3 @@ They share no memory and coordinate by passing messages, so work is concurrent a
 - **Patching is disruptive** when jobs run for days or weeks.
 
 **Controls:** separate management, compute, and storage networks, MFA on the login nodes, job and user isolation, monitoring for unusual usage, and least-privilege access to data.
-
-## Key Points
-
-- **Distributed systems** are independent nodes acting as one. The main risk is interconnectedness (malware propagation and lateral movement), along with network trust, consistency, and scattered visibility.
-- **HPC** is parallel computing at the largest scale, where the security tension is performance versus protection.

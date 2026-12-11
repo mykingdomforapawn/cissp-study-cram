@@ -4,7 +4,7 @@ Controls protect only if people are kept safe, rules are followed, and results a
 
 **People come first.** When protecting assets conflicts with protecting people, safety wins, in control design as much as in emergencies.
 
-- **Egress:** exits are **unobstructed**, marked, lit, and open outward or fail open where required. A door that traps people is a life safety failure (see **fail-safe vs fail-secure** in [[Facility Planning and Design]]).
+- **Egress:** exits are **unobstructed**, marked, lit, and open outward or fail open where required. A door that traps people is a life safety failure (see **fail-safe vs fail-secure** in [[Secure Design Principles]]).
 - **Emergency preparedness:** an **occupant emergency plan (OEP)** covers evacuation routes, assembly points, **roll call** (including visitors), and floor wardens, and is practiced with **drills**. It differs from business continuity, which restores operations (see [[BCP vs DRP]]).
 - **Emergency systems:** emergency lighting and signs on backup power, fire alarms, first aid and AEDs, and protected **emergency power off** switches.
 - **Environmental hazards:** hazardous materials, gas suppression (people must be able to leave first: see [[Fire Protection]]), air quality, and earthquakes, floods, storms, and extreme heat, with shelter-in-place plans as well as evacuation.

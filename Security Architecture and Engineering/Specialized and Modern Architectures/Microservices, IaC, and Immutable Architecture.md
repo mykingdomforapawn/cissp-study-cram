@@ -14,7 +14,7 @@ A **microservice** architecture builds an application as many small, independent
 
 - **Benefits:** repeatable, consistent builds, version control and review of every change, and security baselines enforced from the start. Environments can be rebuilt quickly.
 - **Concerns:** a mistake or insecure setting is **replicated at scale**, secrets can end up in code repositories, and whoever controls the repository and the pipeline controls the infrastructure.
-- **Controls:** code review, automated scanning of templates for misconfiguration, secrets kept in a vault, restricted access to the repository and pipeline, and drift detection to find manual changes (see [[Information System Lifecycle]] for the change-control side).
+- **Controls:** code review, automated scanning of templates for misconfiguration, secrets kept in a vault, restricted access to the repository and pipeline, and drift detection to find manual changes (see [[Configuration Management]]).
 
 ## Immutable Architecture
 
@@ -22,9 +22,3 @@ In an **immutable** architecture, a deployed component is **never modified**. To
 
 - **Benefits:** no configuration drift, patching means rebuilding, tampering or persistence is wiped out by redeploying, and rollback is simple.
 - **Concerns:** the **image and build pipeline** become critical, since a compromised image is replicated everywhere. State must be kept outside the instance, in external storage. Evidence on a replaced instance is lost unless logs are collected first.
-
-## Key Points
-
-- **Microservices** make small independent services, and security shifts to the APIs and the service-to-service trust.
-- **IaC** treats infrastructure as code, so it gets code's benefits (review, versioning) and code's risks (errors at scale, leaked secrets).
-- **Immutable** means replace, don't repair. Protect the image and pipeline, and keep data and logs outside the instance.

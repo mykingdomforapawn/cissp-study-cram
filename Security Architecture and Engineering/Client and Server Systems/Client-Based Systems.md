@@ -25,27 +25,13 @@ Don't confuse an applet with a **servlet**: an applet is code sent to the *clien
 
 ## Local Caches
 
-A **cache** is a local copy of data kept so it does not have to be fetched again. Clients keep several, and each can be poisoned, read, or left behind.
+A **cache** is a local copy of data kept so it does not have to be fetched again. Clients keep several, and each can be poisoned, read, or left behind. The **ARP cache** and **DNS cache** are attacked by poisoning (see [[IP, ICMP, and ARP]] and [[DNS and DNS Attacks]]). The others hold data that stays behind on the device.
 
-| Cache | Holds | Attack or exposure |
+| Cache | Holds | Exposure |
 |---|---|---|
-| **ARP cache** | Mappings of IP addresses to MAC addresses on the local network | **ARP cache poisoning**: forged replies make the client send traffic to the attacker's MAC address, which enables man-in-the-middle and denial of service |
-| **DNS cache** | Mappings of names to IP addresses | **DNS cache poisoning**: false answers send the client to an attacker's server for a legitimate name (**pharming**) |
 | **Browser / temporary internet files** | Pages, images, and scripts already viewed | Sensitive pages and files remain on disk after the session, which is a risk on shared or lost machines |
 | **Credential and offline file caches** | Cached logon credentials and offline copies of server files | Stolen credentials or data from a lost device |
 
-A poisoned entry keeps working until it expires or is flushed (its **time to live**), so one forged answer can affect many connections.
-
 **Controls:**
-- **ARP:** static entries for critical hosts, and switch features that validate ARP traffic (such as dynamic ARP inspection).
-- **DNS:** authenticated DNS responses (**DNSSEC**), trusted resolvers, and encrypted DNS.
 - **Browser:** instruct pages not to be cached (such as `no-store`), clear the cache at logoff, and use private browsing on shared machines.
 - **Local data:** full-disk encryption, and wiping or reimaging devices before reuse (see [[Data Storage Devices]]).
-
-## Key Points
-
-- **Today's concern is JavaScript.** Java applets, ActiveX, and Flash are deprecated or unsupported in current browsers.
-- **Mobile code runs locally with the user's privileges**, so it needs confinement or trust. Applets use a sandbox, ActiveX relies on signing.
-- **A signature identifies the author, not the safety of the code.**
-- **Applet is client-side, servlet is server-side.**
-- **Caches hold trust.** Poisoning an ARP or DNS cache redirects traffic, and browser caches leave data behind on the device.

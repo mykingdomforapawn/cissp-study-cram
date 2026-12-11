@@ -23,9 +23,3 @@
 - **Passive monitoring** of OT traffic, since active scanning can disrupt fragile devices.
 - **Compensating controls** where patching is impossible: allow lists, isolation, and virtual patching.
 - **Physical security** of controllers and strict change management. NIST SP 800-82 is the reference guide.
-
-## Key Points
-
-- **PLC** controls a machine, **DCS** controls one plant, **SCADA** controls widely dispersed assets.
-- **Safety and availability outrank confidentiality** in OT.
-- **Segmentation is the main defense** because the devices themselves cannot be easily hardened or patched.
