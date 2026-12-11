@@ -33,9 +33,27 @@ Users should acknowledge the banner, and the same message belongs in the accepta
 
 ## Antimalware
 
+The threats are described in [[Malware Types]]. **No platform is immune**: Windows is the most targeted because of its share, but macOS, Linux, mobile devices, IoT and industrial systems, virtual machines, and cloud workloads are all attacked, so protection is not limited to the desktop.
+
 Antimalware combines **signature detection** (known malware) with **heuristic and behavioural detection** (suspicious behaviour from unknown code). Signatures must be updated constantly, ideally automatically and centrally managed so users cannot disable protection.
 
 Deploy it at several layers — **email and web gateways**, **servers**, and **endpoints** — so that malware missed at one point is caught at another. Using different vendors at different layers means one vendor's blind spot is not everyone's. Antimalware is most effective combined with least privilege: malware running with a standard user's rights can do far less than malware running as an administrator. Ransomware is the case that shows antimalware is not enough on its own: tested offline backups are the control that makes recovery possible.
+
+Beyond signatures, **advanced threat protection** layers behavioral and machine-learning detection, sandbox detonation, reputation and threat intelligence, and endpoint detection and response on top of basic antimalware to catch **unknown and fileless** threats (see [[Network Access Control and Endpoint Security]] for EPP, EDR, and XDR). Products marketed as **next-generation endpoint protection (NGEP)** are this combination in one agent: signature detection plus behavioral analysis and response.
+
+Match the tool to the question being asked:
+
+| Question | Tool |
+|---|---|
+| Is this file or behavior a **known** malware? | **Signature** detection |
+| Is this **endpoint** behaving suspiciously, and can I contain it? | **EDR** |
+| Is this **user** acting unlike their normal profile, or is the account compromised? | **UEBA** (see [[Security Monitoring and SIEM]]) |
+| Did a **file or configuration change** without authorization? | **Integrity monitoring** |
+| Who watches the alerts and responds, so my team does not have to? | **MDR** (managed detection and response), which pairs these tools with a provider's analysts |
+
+## Integrity Monitoring
+
+**Integrity monitoring** records a **known-good baseline** (hashes and attributes of system files, configuration, and registry) and **alerts when something changes** that should not. It detects what antimalware misses, such as a modified system binary, a changed configuration, or a rootkit, and it supports change control by showing which changes were not authorized (see [[Configuration Management]]). The baseline and the monitoring tool must themselves be protected, and routine legitimate change creates noise unless it is tied to approved changes. Tripwire-style file integrity monitoring is the classic example.
 
 ## Allowlisting and Denylisting
 
@@ -50,7 +68,7 @@ A **sandbox** runs untrusted code in an isolated environment where it cannot aff
 
 ## Third-Party Security Services
 
-Organizations outsource parts of security operations to specialists: **managed security service providers (MSSPs)**, security-as-a-service offerings, outsourced security operations centres, and managed detection and response. These provide round-the-clock monitoring and expertise many organizations cannot staff themselves. The provider takes on the **work, never the accountability**: the organization still owns the risk, must define requirements and response authority in the contract and SLA, and must verify the provider's controls, for example through SOC reports (see [[Audit Types and Reporting Standards]] and [[Vendor, Consultant, and Contractor Agreements]]).
+Organizations outsource parts of security operations to specialists: **managed security service providers (MSSPs)**, security-as-a-service offerings, outsourced security operations centres, and managed detection and response (**MDR**). These provide round-the-clock monitoring and expertise many organizations cannot staff themselves. The provider takes on the **work, never the accountability**: the organization still owns the risk, must define requirements and response authority in the contract and SLA, and must verify the provider's controls, for example through SOC reports (see [[Audit Types and Reporting Standards]] and [[Vendor, Consultant, and Contractor Agreements]]).
 
 ## Key Points
 
@@ -59,5 +77,7 @@ Organizations outsource parts of security operations to specialists: **managed s
 - **Enticement is legal; entrapment (inducing a crime) is not.**
 - **Warning banners remove the expectation of privacy and support prosecution.**
 - **Antimalware at multiple layers, centrally managed; combine with least privilege.**
+- **Match the tool to the question: signatures for known malware, EDR for endpoint behavior, UEBA for user behavior, integrity monitoring for unauthorized change, MDR for outsourced monitoring and response.**
+- **Integrity monitoring compares against a known-good baseline** and catches unauthorized change that signatures miss.
 - **Allowlisting beats denylisting** against unknown malware, at a higher maintenance cost.
 - **Outsourcing transfers the work, not the accountability.**

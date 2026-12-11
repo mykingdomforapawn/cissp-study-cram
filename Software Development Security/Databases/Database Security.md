@@ -35,7 +35,7 @@ Aggregation and inference are possible even when every single access control is 
 - **Access control by role and by privilege** — least privilege for users, applications, and DBAs; administrators are privileged accounts and are monitored accordingly (see [[Privileged Account Management]]).
 - **Encryption** — at rest (including transparent database encryption), in transit, and at the field level for the most sensitive columns, plus **tokenization or masking** for non-production copies (see [[Data Protection Methods]]).
 - **Auditing and logging** of queries and administrator activity (see [[Logging and Log Management]]).
-- **Parameterized queries and stored procedures** so user input is never executed as SQL; the attacks are covered with application attacks (see [[Software Assurance and Failure Handling]]).
+- **Parameterized queries and stored procedures** so user input is never executed as SQL; the attack and the fix are in [[Injection Attacks]] and [[Application Security Controls]].
 - **Hardening and segmentation** — remove default accounts and samples, keep the database off untrusted networks, and allow only application servers to reach its port (see [[Application Layer Protocols]]).
 - **Integrity controls** — referential and semantic integrity, transaction controls, and locking (see [[Database Transactions and Concurrency]]).
 - **Backup and recovery** protected like the live data (see [[Backup and Data Recovery]]).
