@@ -13,7 +13,7 @@ The **systems development lifecycle (SDLC)** is the structured sequence a softwa
 | **System test review** | The assembled system is tested | Security testing, and user acceptance testing that the system does what users need (see [[Dynamic Testing and Fuzzing]]) |
 | **Maintenance and change management** | The system is operated, patched, and modified | Controlled change, patching, and reassessment (see [[Software Change Management]]) |
 
-Government guidance (NIST SP 800-64) names the same arc as **initiation, development/acquisition, implementation, operations and maintenance, and disposal**. Disposal is the phase most often forgotten: data and keys must be sanitized and the system retired deliberately (see [[Information System Lifecycle]]).
+Government guidance (NIST SP 800-64) names the same arc as **initiation, development/acquisition, implementation, operations and maintenance, and disposal** (see [[Information System Lifecycle]]).
 
 ## Principles That Run Through Every Phase
 
@@ -22,10 +22,3 @@ Government guidance (NIST SP 800-64) names the same arc as **initiation, develop
 - **Never test with live data** unless it is masked or anonymized; test environments are usually less protected (see [[Data Protection Methods]]).
 - **Testing happens at several levels**: units, integration, system, and acceptance. The techniques are covered in [[Security Testing, Assessment, and Audit]] and the Software Testing notes.
 - **Verification versus validation** is covered in [[Information System Lifecycle]].
-
-## Key Points
-
-- **The phases run from concept to maintenance**, and security belongs in every one — earliest is cheapest.
-- **Control specifications** are decided before design and coding, not after.
-- **Maintenance is not the end:** change management governs everything after release.
-- **Separate development, test, and production**, and keep live data out of test.

@@ -24,11 +24,4 @@ A key property: a trained network is largely a **black box**. It is hard to expl
 - **Overreliance and accountability** — automation does not transfer responsibility. A human remains accountable, and high-impact decisions need human oversight.
 - **Supply chain** — pre-trained models and data are third-party components to be vetted like any others (see [[Third-Party Software and Service-Level Agreements]]).
 
-Security teams also use ML defensively, for anomaly detection, malware classification, and behavioural analytics (see [[Security Monitoring and SIEM]]), where the tuning of false positives and false negatives matters.
-
-## Key Points
-
-- **Machine learning learns from data**; supervised uses labeled data, unsupervised finds structure in unlabeled data, reinforcement uses rewards.
-- **Neural networks are weighted layers of nodes**; deep learning has many layers and is hard to explain.
-- **The main risks are poisoned training data, adversarial inputs, privacy leakage, bias, and unexplainable decisions.**
-- **Humans stay accountable** for what an automated system decides.
+Defensive use of ML (behaviour-based detection, UEBA) is in [[Security Orchestration and Automation]].

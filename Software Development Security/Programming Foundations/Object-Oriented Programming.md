@@ -30,10 +30,3 @@ The aim is **high cohesion and low coupling**. Microservices are the same princi
 ## Distributed Objects
 
 Objects can run on different systems and call one another across a network, through **object request brokers** (CORBA, Microsoft's DCOM and its successors) that locate objects and pass messages. This is the ancestor of today's web services and APIs (see [[Application Programming Interfaces]]), and it carries the same concern: the network call must be authenticated and its input validated.
-
-## Key Points
-
-- **Class** is the template, **object** is the instance, **methods** are its behaviours, **messages** invoke them.
-- **Encapsulation hides data behind methods**, which is the security-relevant property.
-- **Inheritance** passes behaviour down; **polymorphism** lets the same message do different things.
-- **High cohesion, low coupling** is the quality target, and it makes code easier to secure.

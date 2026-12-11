@@ -4,7 +4,7 @@ Web applications run **custom code exposed to the Internet** and driven by input
 
 These let a user reach something they should not by changing a request, because the server did not check that this user may have it.
 
-- **Insecure direct object reference (IDOR)** — the application exposes an internal identifier (an account number, record ID, or filename in the URL or a parameter) and does not verify the requester's right to that object. Changing `?invoice=1001` to `1002` returns someone else's data. This is **horizontal privilege escalation** (see [[Access Control Attacks]]). The fix is a **server-side authorization check on every request**, not obscure identifiers.
+- **Insecure direct object reference (IDOR)** — the application exposes an internal identifier (an account number, record ID, or filename in the URL or a parameter) and does not verify the requester's right to that object. Changing `?invoice=1001` to `1002` returns someone else's data. This is **horizontal privilege escalation** (see [[Access Control Attacks]]). The fix is a **server-side authorization check on every request**, not obscure identifiers; the same flaw in an API is broken object-level authorization (see [[Application Programming Interfaces]]).
 - **Parameter manipulation (tampering)** — changing values the application sends back and trusts: form fields, hidden fields, URL parameters, cookies (a price, a role, an account number). IDOR is one form of it. The server must **revalidate every value** and keep authoritative data such as prices on the server.
 - **Directory traversal (path traversal)** — input such as `../../etc/passwd` climbs out of the intended folder to read files elsewhere on the server. Defenses: do not build paths from input, **canonicalize** the path and check it stays inside the allowed directory, and run the web server with least privilege.
 - **File inclusion** — the application includes a file chosen by input. **Local file inclusion (LFI)** loads a file already on the server; **remote file inclusion (RFI)** loads and runs a file from an attacker's server, which is **code execution**. Defenses: never include files by user-supplied name, use an allowlist of permitted files, and disable remote includes.
@@ -28,12 +28,4 @@ XSS abuses the user's trust in a site; CSRF abuses the site's trust in a user; S
 
 ## Session Hijacking
 
-The attacker takes over a valid session by stealing or predicting the **session token**, through XSS, network sniffing, or weak token generation, and then acts as the user without logging in. See [[Credential and Session Management]] for token handling and [[Network Attacks]] for hijacking at the network level. Defenses: encrypt all traffic, generate random tokens, regenerate the token at login, set timeouts, and mark cookies `Secure` and `HttpOnly`.
-
-## Key Points
-
-- **IDOR is a missing authorization check on an object**; directory traversal escapes a folder; file inclusion runs a chosen file, and remote inclusion is code execution.
-- **Reflected XSS is echoed from the request; stored XSS persists and hits every visitor.**
-- **XSS targets users via the site; CSRF forges a user's request using their session; SSRF makes the server call somewhere it should not.**
-- **CSRF is stopped by anti-CSRF tokens; XSS by output encoding; SSRF by destination allowlists.**
-- **Always authorize on the server; hiding an identifier is not access control.**
+The attacker takes over a valid session by stealing or **predicting** the session token (XSS, sniffing, or sequential, guessable identifiers) and then acts as the user without logging in. The mechanisms and defenses are in [[Network Attacks]] and [[Credential and Session Management]]; the web-specific points are random tokens, a new token at login, and `Secure` and `HttpOnly` cookies.

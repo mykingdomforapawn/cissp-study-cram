@@ -42,10 +42,3 @@ SAMM's five business functions and their practices:
 | **Implementation** | Secure build, secure deployment, defect management |
 | **Verification** | Architecture assessment, requirements-driven testing, security testing |
 | **Operations** | Incident management, environment management, operational management |
-
-## Key Points
-
-- **CMM levels: Initial, Repeatable, Defined, Managed, Optimizing** — chaos to continuous improvement.
-- **IDEAL is the improvement cycle** (Initiating, Diagnosing, Establishing, Acting, Learning), not a maturity scale.
-- **SAMM prescribes; BSIMM describes.**
-- **Higher maturity means a repeatable, measured process**, which is what makes secure software consistent.

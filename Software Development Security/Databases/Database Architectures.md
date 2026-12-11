@@ -1,4 +1,4 @@
-A **database management system (DBMS)** stores, organizes, and controls access to data for applications. Databases hold an organization's most valuable data in one place, so both the structure and the connections to them matter for security.
+A **database management system (DBMS)** stores, organizes, and controls access to data for applications.
 
 ## Database Models
 
@@ -45,11 +45,3 @@ A **data warehouse** is a large central repository that combines data from many 
 **Open Database Connectivity (ODBC)** is a standard interface that lets applications talk to **any supported database through a driver**, without being written for a specific DBMS. It acts as a **proxy** between the application and the back-end DBMS, which simplifies the programmer's work. The application is independent of the back end, so the database can be changed without rewriting it.
 
 Security concern: ODBC lets a client connect **directly to the database**, which can **bypass the application's own access controls**, and the connection settings often hold stored credentials. Restrict direct database access, keep credentials out of client configuration, and give connecting accounts only the access they need. The same applies to similar interfaces such as JDBC.
-
-## Key Points
-
-- **Relational is the main model**: tables, primary and foreign keys, SQL. **Hierarchical** is a one-parent tree.
-- **Integrity: entity (unique non-null key), referential (foreign keys match), semantic (valid values).**
-- **NoSQL trades structure for scale** and has had weaker built-in security.
-- **A data warehouse concentrates data** and raises aggregation and inference risk.
-- **ODBC decouples applications from the DBMS** but can bypass application controls.

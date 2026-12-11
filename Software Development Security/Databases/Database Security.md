@@ -17,13 +17,11 @@ Aggregation and inference are possible even when every single access control is 
 
 **Controls:**
 
-- **Polyinstantiation** — see below.
 - **Cell suppression** — hide cells that would reveal restricted values.
 - **Query restrictions** — limit what queries are allowed and require a **minimum result-set size**, so a query matching only one person is refused.
 - **Noise and perturbation** — deliberately add small errors or false data so individual values cannot be reconstructed while overall statistics stay useful.
 - **Partitioning** — split the database into separate parts by classification, so a query cannot span levels.
 - **Content- and context-dependent access control** — decide based on the data itself or on the circumstances of the request (see [[Authorization Mechanisms]]).
-- **Limit what a user can see in the first place** with views and least privilege.
 
 ## Polyinstantiation
 
@@ -31,18 +29,11 @@ Aggregation and inference are possible even when every single access control is 
 
 ## Other Database Security Mechanisms
 
-- **Views** — restrict users to selected rows and columns without granting access to the underlying table.
+- **Views** — restrict users to selected rows and columns without granting access to the underlying table, so least privilege applies to what a user can see.
 - **Access control by role and by privilege** — least privilege for users, applications, and DBAs; administrators are privileged accounts and are monitored accordingly (see [[Privileged Account Management]]).
 - **Encryption** — at rest (including transparent database encryption), in transit, and at the field level for the most sensitive columns, plus **tokenization or masking** for non-production copies (see [[Data Protection Methods]]).
 - **Auditing and logging** of queries and administrator activity (see [[Logging and Log Management]]).
-- **Parameterized queries and stored procedures** so user input is never executed as SQL; the attack and the fix are in [[Injection Attacks]] and [[Application Security Controls]].
+- **Parameterized queries** so user input is never executed as SQL (see [[Injection Attacks]] and [[Application Security Controls]]).
 - **Hardening and segmentation** — remove default accounts and samples, keep the database off untrusted networks, and allow only application servers to reach its port (see [[Application Layer Protocols]]).
 - **Integrity controls** — referential and semantic integrity, transaction controls, and locking (see [[Database Transactions and Concurrency]]).
 - **Backup and recovery** protected like the live data (see [[Backup and Data Recovery]]).
-
-## Key Points
-
-- **Aggregation combines low-sensitivity facts into a high-sensitivity result; inference deduces restricted data from allowed data.**
-- **Polyinstantiation keeps multiple versions of a record per classification level** (a cover story) to defeat inference.
-- **Cell suppression, minimum result sizes, noise and perturbation, and partitioning** limit aggregation and inference.
-- **Views, least privilege, encryption, auditing, parameterized queries, and segmentation** are the baseline.

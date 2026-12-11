@@ -17,22 +17,13 @@ A **WAF** sits in front of a web application and inspects HTTP(S) for attack pat
 
 If an attacker reaches the data, make it **less useful** (see [[Database Security]] and [[Data Protection Methods]]):
 
-- **Obfuscation** — hides the real value or meaning: **masking** (showing only part of a value), **tokenization**, hashing, and encryption.
+- **Obfuscation** — hides the real value or meaning: masking, tokenization, hashing, and encryption (the techniques are in [[Data Protection Methods]]).
 - **Camouflage** — substitutes **realistic but fake data** (for example in test or development copies) so the real records are not exposed and the data still looks and behaves normally.
 
 ## Code Security
 
-- **Code signing** proves who published code and that it was not altered (see [[Release Management and Code Repositories]]). It does not prove safety.
-- **Code reuse** — libraries, frameworks, and open-source components save effort but **import their vulnerabilities and supply-chain risk**. Track what is used (a software bill of materials), keep components patched, and obtain them from trusted sources (see [[Third-Party Software and Service-Level Agreements]]).
+- **Code signing and code repositories** — see [[Release Management and Code Repositories]].
+- **Code reuse** — libraries, frameworks, and open-source components **import their vulnerabilities and supply-chain risk**; see [[Programming Languages and Development Tools]] and [[Third-Party Software and Service-Level Agreements]].
 - **Software diversity** — using different implementations, compilers, or randomized memory layouts so that **one exploit does not work everywhere**. It counters a monoculture, at the cost of more to maintain.
-- **Code repositories** — access-controlled, with review and history, so unauthorized changes are visible (see [[Release Management and Code Repositories]]).
 - **Integrity measurement** — measuring (hashing) code and configuration against a **known-good baseline** at load or boot and flagging changes, as in measured boot and attestation with a root of trust (see [[Security Capabilities of Information Systems]]).
 - **Application resilience** — the application keeps working or recovers under attack and failure: rate limiting, resource limits, redundancy, scaling, and graceful failure (see [[Software Assurance and Failure Handling]] and [[Fault Tolerance and High Availability]]).
-
-## Key Points
-
-- **Server-side allowlist input validation is the baseline; parameterized queries are the specific fix for SQL injection.**
-- **Stored procedures help only if they do not build dynamic SQL.**
-- **A WAF compensates and can virtually patch; it does not fix the code.**
-- **Obfuscation hides real values; camouflage replaces them with realistic fakes.**
-- **Reused code brings its vulnerabilities; diversity avoids a single point of exploit; integrity measurement detects tampering.**

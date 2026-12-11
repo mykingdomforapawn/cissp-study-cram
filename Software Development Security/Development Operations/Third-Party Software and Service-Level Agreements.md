@@ -11,13 +11,13 @@ Most software in an organization was not written by it: commercial packages, ope
 
 - **Vendor due diligence** — the vendor's security record, its own secure development practices, how it handles vulnerability reports, and its financial stability.
 - **Independent assurance** — certifications, formal evaluations, or SOC reports (see [[Security Evaluation and Authorization]] and [[Audit Types and Reporting Standards]]).
-- **Know the contents** — request an **SBOM** and run **software composition analysis** to see the libraries inside and their known vulnerabilities.
+- **Know the contents** — request an **SBOM** and run **software composition analysis** (see [[Programming Languages and Development Tools]]).
 - **Test it yourself** — vulnerability scanning, penetration testing, and code review where the source is available (see [[Vulnerability Scanning]] and [[Penetration Testing]]). Never deploy untested software into production.
 - **Evaluate fit** — what data it will touch, what access it needs, and how it integrates (see [[Application Programming Interfaces]]).
 
 ## Source Code Escrow
 
-If a vendor goes out of business or abandons a product, the customer may be left with software nobody can fix. In a **source code escrow** arrangement the vendor deposits the source code with a **neutral third party**, who releases it to the customer only on defined triggers such as bankruptcy or end of support. It protects continuity for critical custom or niche software; it is only useful if the escrowed code is verified to build and stays current.
+If a vendor goes out of business or abandons a product, the customer may be left with software nobody can fix. In a **source code escrow** arrangement the vendor deposits the source code with a **neutral third party**, who releases it to the customer only on defined triggers such as bankruptcy or end of support. It protects continuity for critical custom or niche software; it is only useful if the escrowed code is verified to build and stays current. For SaaS and cloud services, a **cloud or SaaS escrow** also holds data and environment, since source code alone does not recreate a hosted service. It is different from **key escrow**, which holds encryption keys for recovery (see [[Symmetric Key Management]]).
 
 ## Service-Level Agreements
 
@@ -30,10 +30,3 @@ An **SLA** is the contract term that states what service the provider must deliv
 - **Remedies** for missing targets, and **exit terms**: data return and deletion, and transition help.
 
 An SLA only helps if it is **measured and monitored**; unverified commitments are just text.
-
-## Key Points
-
-- **You can outsource the work, never the accountability.**
-- **Open source has no vendor to hold responsible**; know your dependencies through an SBOM and composition analysis.
-- **Test acquired software before production**, regardless of vendor reputation.
-- **Source code escrow** protects against vendor failure; **SLAs** set measurable security and service obligations and must be monitored.

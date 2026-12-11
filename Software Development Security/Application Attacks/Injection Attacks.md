@@ -21,15 +21,7 @@ Input is passed to an **operating system shell**, so the attacker appends their 
 
 ## Defenses
 
-- **Do not build interpreter commands from input.** Use **parameterized queries** and **stored procedures** for SQL, and library calls instead of shell commands (see [[Application Security Controls]]).
-- **Validate input** on the server against an **allowlist** of type, length, and format, and encode output.
+- **Do not build interpreter commands from input**: parameterized queries, allowlist input validation, and a WAF as compensating control (see [[Application Security Controls]]), and library calls instead of shell commands.
 - **Least privilege** for the database and service accounts, so a successful injection reaches little.
-- **Generic error messages** to users, with detail in a protected log.
-- **WAF** as a compensating control, and **testing** with static analysis, dynamic scanning, and fuzzing (see [[Dynamic Testing and Fuzzing]]).
-
-## Key Points
-
-- **Injection happens when untrusted input is executed as code**; the cure is to keep data and instructions separate.
-- **Blind SQL injection: content-based compares page differences, timing-based measures response delay.**
-- **SQL targets the database, command injection targets the OS, code injection targets the application's own interpreter.**
-- **Parameterized queries are the primary fix**; input validation and least privilege back them up.
+- **Generic error messages** to users, with detail in a protected log (see [[Software Assurance and Failure Handling]]).
+- **Testing** with static analysis, dynamic scanning, and fuzzing (see [[Dynamic Testing and Fuzzing]]).

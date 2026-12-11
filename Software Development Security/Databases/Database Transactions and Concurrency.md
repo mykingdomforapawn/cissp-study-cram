@@ -39,10 +39,3 @@ These are timing flaws of the same family as **time-of-check to time-of-use** (s
 - **Timestamps** — ordering transactions by time to decide which change wins.
 
 The trade-off is always **correctness versus performance**.
-
-## Key Points
-
-- **ACID: Atomicity, Consistency, Isolation, Durability.**
-- **Commit makes permanent; rollback undoes;** the transaction log supports recovery.
-- **Two-phase commit** keeps distributed transactions all-or-nothing.
-- **Concurrency problems: lost update, dirty read, nonrepeatable read, phantom read**, controlled by locking and isolation levels.

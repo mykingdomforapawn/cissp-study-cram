@@ -22,10 +22,3 @@ A person called a **knowledge engineer** interviews the human experts and encode
 - **Limits:** only as good as the rules it was given; it **does not learn** by itself, so it needs updating by people; and it cannot handle cases outside its rules. A flawed or biased rule produces flawed results at scale.
 
 Security uses include rule-based detection in intrusion detection systems and automated response playbooks (see [[Intrusion Detection and Prevention Systems]] and [[Security Orchestration and Automation]]).
-
-## Key Points
-
-- **Expert system = knowledge base (rules) + inference engine.**
-- **Forward chaining goes from facts to a conclusion; backward chaining goes from a goal to the supporting facts.**
-- **It does not learn on its own**, unlike machine learning.
-- **Its quality is the quality of its rules.**

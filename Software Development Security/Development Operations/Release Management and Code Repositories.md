@@ -31,11 +31,4 @@ A **code repository** (Git hosted on GitHub, GitLab, Bitbucket, or an internal s
 - **Signed commits** so each change is attributable to a verified developer.
 - Audit logging of repository activity (see [[Logging and Log Management]]).
 
-The repository and the **build pipeline** together are crown jewels: whoever can change either can change what is shipped (see [[DevOps and DevSecOps]]).
-
-## Key Points
-
-- **Release control: authorized deployer, final testing, nothing left in from development.**
-- **Code signing proves origin and integrity, not safety**, and the signing key must be protected.
-- **Secrets in repositories persist in history**; rotate them, and keep secrets out of code.
-- **Protect the repository and the pipeline** with MFA, least privilege, branch protection, and review.
+Protection of the build pipeline is in [[DevOps and DevSecOps]].

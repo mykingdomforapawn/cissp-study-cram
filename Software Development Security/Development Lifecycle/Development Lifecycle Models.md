@@ -47,10 +47,3 @@ Security risk with Agile: **security tasks get dropped as the team chases workin
 
 - **Gantt chart** — a bar chart of tasks against a timeline, showing start, duration, and **dependencies**. It shows what is scheduled when, and who is responsible.
 - **PERT (Program Evaluation and Review Technique)** — a network diagram of tasks with a time estimate for each, from an **optimistic, most likely, and pessimistic** estimate (expected time = (optimistic + 4 × most likely + pessimistic) / 6). It reveals the **critical path**, the longest chain of dependent tasks, which sets the minimum project duration. PERT is also used to estimate software size and effort.
-
-## Key Points
-
-- **Waterfall is sequential and plan-driven; spiral is iterative and risk-driven; Agile is iterative and change-tolerant.**
-- **Agile's weak point for security is skipped security work** — build it into stories, tests, and the pipeline.
-- **SAFe scales Agile to large enterprises** with coordination and governance.
-- **Gantt shows the schedule; PERT estimates time and finds the critical path.**

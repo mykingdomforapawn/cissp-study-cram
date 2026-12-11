@@ -23,7 +23,7 @@ What change control must guard against: a change that **works but weakens securi
 3. **Configuration status accounting** — record the current state, version, and history of every item, so "what is deployed?" always has an answer.
 4. **Configuration audit** — verify that the real system matches the records, to find unauthorized or undocumented changes.
 
-SCM is the software-specific form of [[Configuration Management]], and it is what makes patch decisions possible: knowing exactly which version and components are deployed lets you answer "are we affected?" when a flaw is disclosed (see [[Patch Management]]).
+SCM is the software-specific form of [[Configuration Management]]; version tracking and patching are in [[Change Management]] and [[Patch Management]].
 
 ## Why It Matters for Security
 
@@ -31,10 +31,3 @@ SCM is the software-specific form of [[Configuration Management]], and it is wha
 - Traceability from request to code to release gives **accountability** and speeds up investigation.
 - Controlled, versioned changes let a bad release be **rolled back** quickly.
 - Rapid delivery methods do not remove the need; they **automate the controls** inside the pipeline (see [[DevOps and DevSecOps]]).
-
-## Key Points
-
-- **Request control** (what and why), **change control** (how, tested, reversible), **release control** (approved deployment).
-- **SCM's four parts: identification, control, status accounting, audit.**
-- **No change outside the process**, and every change traceable to a request.
-- **Rollback must always be possible.**

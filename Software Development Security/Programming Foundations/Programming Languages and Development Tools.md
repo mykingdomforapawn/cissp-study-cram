@@ -1,5 +1,3 @@
-Software is the layer where most vulnerabilities are introduced, and the language, tools, and libraries chosen shape what kinds of flaws are likely and how easily they can be found.
-
 ## Language Generations
 
 | Generation | Examples | Character |
@@ -34,14 +32,7 @@ The control is knowing what is included: a **software bill of materials (SBOM)**
 
 - An **integrated development environment (IDE)** combines an editor, compiler or interpreter, and debugger, and increasingly includes security plug-ins that flag insecure code as it is written.
 - **Debuggers** and **debug builds** are valuable to developers and dangerous in production: debug code and verbose error output leak internals (see [[Release Management and Code Repositories]]).
-- **Build tools and pipelines** turn source into the deliverable, which makes them a target — whoever controls the build controls what is shipped (see [[DevOps and DevSecOps]]).
+- **Build tools and pipelines** turn source into the deliverable and are a target (see [[DevOps and DevSecOps]]).
 - **Static and dynamic analysis tools** find flaws before release (see [[Code Review and Static Testing]] and [[Dynamic Testing and Fuzzing]]).
 
 The tool chain itself must be trusted, kept patched, and restricted to authorized developers.
-
-## Key Points
-
-- **Higher-level languages abstract the hardware** and remove classes of memory flaw; lower-level languages give control and more risk.
-- **Interpreted code exposes its source; compiled code does not** (but can still be reverse engineered).
-- **Every library is inherited risk.** Know your components with an SBOM and composition analysis.
-- **The build tool chain is part of the attack surface.**
