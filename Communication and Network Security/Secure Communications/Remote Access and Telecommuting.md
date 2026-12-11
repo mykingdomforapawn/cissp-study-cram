@@ -43,14 +43,7 @@ The policy must also cover **failure and exit**: how a lost or stolen device is 
 
 ## Network Administrative Functions and Management
 
-Remote administration is remote access with the highest possible privilege, so it gets extra controls:
-
-- **Out-of-band management**: administer devices over a path separate from the production network (dedicated management network, console server, or a cellular/dial backup) so that administration survives an outage and is not reachable from user segments.
-- **Jump host / bastion / privileged access workstation**: admins connect to one hardened, heavily logged system and from there to targets, rather than reaching devices directly.
-- **Encrypted management protocols only**: SSH, HTTPS, SNMPv3 — never Telnet, HTTP, or SNMPv1/v2.
-- **Session recording and command logging** for privileged sessions, with TACACS+ providing per-command authorization (see [[Authentication Protocols]]).
-
-**Monitoring and management** of the network more broadly means keeping a current picture of what is on it and how it behaves: configuration backups and versioning, change control for every device change, synchronized time (**NTP**) so logs correlate, and centralized collection of syslog, SNMP traps, and flow records. The operational detail is in [[Network Devices]]. The monitoring infrastructure itself is a high-value target, since it holds credentials for everything.
+Remote administration is remote access with the highest possible privilege: **out-of-band** management through a **jump host / privileged access workstation**, encrypted protocols only, and session recording with per-command authorization. The controls, together with configuration backup, change control, NTP, and central logging, are in [[Network Devices]]. The monitoring infrastructure itself is a high-value target, since it holds credentials for everything.
 
 ## Third-Party Connectivity
 
@@ -61,11 +54,3 @@ Partners, suppliers, managed service providers, and customers often need a conne
 - **Isolate the connection**: terminate it in an **extranet** segment with explicit rules for exactly the systems and ports needed, never flat internal access (see [[Network Segmentation]]).
 - **Identify and log individually**: named accounts for vendor staff, not a shared one; MFA; time-limited or just-in-time access rather than standing access.
 - **Plan the disconnection**: links that outlive the contract are a recurring finding. Termination of the relationship must revoke the access.
-
-## Key Points
-
-- **Service-specific = one application; remote control = taking over a desktop inside the network (data stays in); remote node = the device joins the network as a full member (data leaves).**
-- **MFA plus an encrypted tunnel is the baseline for remote access; callback authenticates by location and is defeated by call forwarding.**
-- **A remote access policy covers four areas: remote connectivity technology, transmission protection, authentication protection, and remote user assistance — plus who may connect at all, and device loss and termination.**
-- **Administer devices out-of-band through a jump host with encrypted protocols and per-command logging.**
-- **Third-party connections inherit the partner's security: contract first, isolate into an extranet, name and time-limit accounts, and disconnect when the relationship ends.**

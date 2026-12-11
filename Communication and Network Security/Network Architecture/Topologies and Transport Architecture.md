@@ -41,12 +41,4 @@ Switching methods are a minor point: **cut-through** switching forwards a frame 
 
 Speeds have gone from 10 Mbps through Fast Ethernet (100 Mbps), Gigabit, 10 Gbps, 40 and 100 Gbps and beyond, over twisted pair or fiber (see [[Transmission Media]]). Ethernet uses **frames** of 64 to 1518 bytes (**jumbo frames** up to about 9000 bytes in data centers) and supports **802.1Q VLAN tagging**.
 
-Security relevant properties: MAC addresses are **not authenticated** (spoofable), broadcast means any device in the domain hears ARP and DHCP traffic, and the same frame format carries everything, so switch features (port security, 802.1X, VLANs, DHCP snooping) are where Ethernet security lives.
-
-## Key Points
-
-- **Physical topology is the cabling; logical topology is the signal path; they can differ.**
-- **Bus fails entirely on one break; ring fails on one break unless dual; star isolates failures to one link but the hub is a single point of failure; mesh is most resilient and most expensive.**
-- **Data plane forwards, control plane decides routes, management plane configures; isolate the management plane and protect the control plane.**
-- **North-south crosses the perimeter; east-west moves inside and is where lateral movement happens.**
-- **Ethernet is broadcast, MAC-addressed, and unauthenticated; its security is in switch features.**
+Security relevant properties: MAC addresses are **not authenticated** (spoofable) and broadcast means any device in the domain hears ARP and DHCP traffic, so Ethernet security lives in switch features (see [[Switch and VLAN Security]]).

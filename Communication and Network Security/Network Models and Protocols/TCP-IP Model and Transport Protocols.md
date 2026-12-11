@@ -28,7 +28,7 @@ A session is closed gracefully with **FIN / ACK** exchanges, or abruptly with **
 Attacks that exploit TCP mechanics:
 
 - **SYN flood** and **TCP reset attacks** abuse the handshake and the RST flag to deny service; see [[Denial-of-Service Attacks]].
-- **Session hijacking / sequence prediction**: if the attacker can guess sequence numbers they can inject into or take over a session. Random initial sequence numbers and encryption are the defenses.
+- **Session hijacking / sequence prediction**: guessable sequence numbers let an attacker inject into or take over a session; see [[Network Attacks]].
 
 ## UDP
 
@@ -48,14 +48,6 @@ A client picks an ephemeral source port and connects to the service's well-known
 
 ## Analyzing Network Traffic
 
-A **protocol analyzer** or **sniffer** (Wireshark, tcpdump) captures frames and decodes them layer by layer, which is exactly de-encapsulation performed by a tool. Capturing all traffic requires a NIC in **promiscuous mode** and a vantage point that sees the traffic: a hub, a **SPAN / mirror port** on a switch, or a **network tap**. On a switched network an attacker who cannot get a mirror port resorts to ARP poisoning or MAC flooding to see other hosts' traffic (see [[IP, ICMP, and ARP]]).
+A **protocol analyzer** or **sniffer** (Wireshark, tcpdump) captures frames and decodes them layer by layer, which is exactly de-encapsulation performed by a tool. Capturing all traffic requires a NIC in **promiscuous mode** and a vantage point that sees the traffic: a hub, a **SPAN / mirror port** on a switch, or a **network tap**. On a switched network an attacker who cannot get a mirror port resorts to ARP poisoning or MAC flooding to see other hosts' traffic (see [[Switch and VLAN Security]]).
 
-Uses: troubleshooting, intrusion detection, forensic capture of an incident, and verifying that a protocol really is encrypted. Risk: anything not encrypted (Telnet, FTP, HTTP, SNMPv1/2 community strings) is readable in a capture, so the same tool serves the attacker. Captured traffic is sensitive data and should be handled accordingly.
-
-## Key Points
-
-- **TCP/IP has four layers: application, transport, internet, link.** The suite was built for interoperability, and security is bolted on.
-- **TCP: connection-oriented, reliable, three-way handshake (SYN, SYN/ACK, ACK), flags.** UDP: connectionless, best-effort, easily spoofed.
-- **Well-known ports are 0 to 1023; ephemeral ports are chosen by the client.**
-- **SYN floods abuse the handshake; reflection attacks abuse UDP's lack of one.**
-- **Sniffing needs promiscuous mode plus a vantage point (hub, mirror port, tap)**; on a switched network it needs ARP poisoning first.
+Uses: troubleshooting, intrusion detection, forensic capture of an incident, and verifying that a protocol really is encrypted. Anything unencrypted is readable in a capture, so the same tool serves the attacker (see [[Network Attacks]]); captured traffic is itself sensitive data.

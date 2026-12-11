@@ -43,14 +43,14 @@ Defenses: **integrity protection** rather than encryption alone — an AEAD ciph
 
 A **replay attack** captures valid traffic and **resends it later** — an authentication exchange, a transaction, a command — without needing to decrypt or understand it. Encryption alone does not stop it, because the replayed message is genuine.
 
-Defenses: **sequence numbers**, **timestamps** with a validity window (the reason Kerberos requires synchronized clocks), **nonces** and challenge-response (the reason CHAP challenges rather than accepting a hash), and **session tokens that expire**. Note that **packet sequencing** and session-layer controls exist in protocols partly for this reason.
+Defenses: **sequence numbers**, **timestamps** with a validity window (the reason Kerberos requires synchronized clocks), **nonces** and challenge-response (the reason CHAP challenges rather than accepting a hash), and **session tokens that expire**.
 
 ## Spoofing and Masquerading
 
 **Spoofing** is claiming an identity that is not yours, at whichever layer is convenient:
 
 - **MAC spoofing** to defeat address-based filtering.
-- **IP spoofing** to bypass address-based trust, hide an attack's origin, or make a reflection/amplification DDoS land on a victim. Mitigated by **ingress and egress filtering** at the network edge.
+- **IP spoofing** to bypass address-based trust, hide an attack's origin, or make a reflection/amplification DDoS land on a victim. Mitigated by **ingress and egress filtering** at the network edge: **drop inbound packets whose source address claims to be internal** (they came from outside, so they are spoofed), and **drop outbound packets whose source is not an internal address** (a spoofed packet from inside). External sources entering and internal sources leaving are normal.
 - **ARP spoofing** for on-path position on the LAN.
 - **DNS spoofing/poisoning** to send a victim to the wrong server (see [[DNS and DNS Attacks]]).
 - **Email and caller-ID spoofing** for social engineering (see [[Email Security]], [[Voice Communications]]).
@@ -63,11 +63,3 @@ The common root: **the protocol carries an identifier but no proof of identity**
 **Hijacking** takes over an **already-authenticated** session, so the attacker never needs the credential. Mechanisms: stealing a session cookie or token (via XSS, sniffing an unencrypted session, or a shared machine), predicting TCP sequence numbers, or inserting into a session from an on-path position. **TCP session hijacking** classically desynchronizes the legitimate client and continues the session in its place.
 
 Defenses: encrypt the whole session (not just the login), random and long session identifiers, **re-authenticate before sensitive actions**, bind the session to attributes that are hard to move, idle and absolute timeouts, cookie flags (Secure, HttpOnly, SameSite), and periodic re-authentication of the link, which is what CHAP does.
-
-## Key Points
-
-- **Eavesdropping is passive and nearly undetectable; encryption makes it useless, but metadata still supports traffic analysis.**
-- **Modification requires an on-path position and is defeated by integrity protection plus endpoint authentication — not by encryption alone.**
-- **Replay resends genuine captured traffic; encryption does not stop it, sequence numbers, timestamps, and nonces do.**
-- **Spoofing works wherever a protocol carries an identifier without proof: MAC, IP, ARP, DNS, email, caller ID.**
-- **Hijacking takes over an authenticated session and bypasses the credential entirely; protect the whole session, not only the login.**

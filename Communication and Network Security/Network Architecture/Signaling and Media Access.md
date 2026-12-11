@@ -45,11 +45,3 @@ When several devices share a medium, something must decide who may transmit. The
 Contention-based methods (CSMA) are simple and efficient at low load but degrade under heavy load as collisions increase; deterministic methods (token, polling) guarantee access and bounded delay but add overhead and a single point of failure (lost token, failed primary).
 
 The security relevance is mostly availability: contention-based media can be saturated by a single misbehaving or malicious device, and on wireless the CSMA/CA mechanism itself can be abused (a device claiming the medium continuously is a form of jamming).
-
-## Key Points
-
-- **Digital signals can be regenerated and are easier to secure; analog degrades gradually.**
-- **Synchronous = shared clock, continuous stream, high speed; asynchronous = start/stop bits per unit.**
-- **Baseband = one channel on the whole medium (Ethernet); broadband = many channels by frequency (cable, DSL).**
-- **Unicast one-to-one, multicast one-to-group, broadcast one-to-all, anycast one-to-nearest.**
-- **CSMA/CD detects collisions (wired Ethernet); CSMA/CA avoids them because radios cannot detect (Wi-Fi); token passing and polling are collision-free and deterministic.**

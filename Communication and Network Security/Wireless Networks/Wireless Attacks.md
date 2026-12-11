@@ -44,18 +44,9 @@ An **initialization vector (IV)** is a nonce combined with the key so that encry
 
 ## Replay
 
-A **replay attack** records legitimate frames and retransmits them later to repeat their effect: re-sending an authentication exchange, an authorization frame, or a transaction. WEP had no replay protection; WPA/WPA2 add **sequence counters** (the TKIP sequence counter, the CCMP packet number) so that out-of-order or repeated frames are discarded, and the four-way handshake uses nonces. At higher layers, replaying captured application traffic is prevented by TLS and by session tokens with timestamps or nonces. KRACK was in effect a replay of handshake message 3 that forced nonce reuse.
+The concept and its defenses are in [[Network Attacks]]. On the air, WEP had no replay protection; WPA/WPA2 add **sequence counters** (the TKIP sequence counter, the CCMP packet number) so that repeated or out-of-order frames are discarded, and the four-way handshake uses nonces. KRACK was in effect a replay of handshake message 3 that forced nonce reuse.
 
 ## Other Attacks Worth Knowing
 
 - **Brute-forcing WPA2-PSK** offline from a captured handshake, and **WPS PIN** brute force (see [[Wireless Fundamentals]]).
-- **MAC spoofing** to bypass MAC filtering or to impersonate a client on a captive portal network.
 - **Bluetooth and NFC** attacks are in [[Bluetooth, RFID, and NFC]].
-
-## Key Points
-
-- **War driving maps networks; assume yours is already mapped.**
-- **Rogue AP = unauthorized AP on your wired network (insider or attacker); evil twin = attacker's AP imitating yours to capture clients.** Wired 802.1X and NAC stop the first; mutual authentication and PMF stop the second.
-- **Deauthentication and disassociation frames were unauthenticated before 802.11w / WPA3**, enabling DoS, handshake capture, and forcing clients onto evil twins.
-- **Jamming is radio-level DoS and cannot be fully prevented; keep a wired fallback.**
-- **IV abuse broke WEP: a short, repeating IV with a stream cipher reuses keystream. Replay is stopped by sequence counters and nonces.**

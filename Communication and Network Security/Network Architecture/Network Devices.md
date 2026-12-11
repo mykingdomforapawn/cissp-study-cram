@@ -16,7 +16,7 @@ Network devices are best understood by the **layer at which they make forwarding
 | **Wireless access point** | 2 | Bridges 802.11 wireless clients onto the wired LAN | See [[Wireless Fundamentals]] |
 | **Proxy** | 7 | Terminates the client connection and makes its own on the client's behalf | See [[Firewalls and Proxies]] |
 
-Switches versus hubs is the classic point: a switch sends a frame only to its destination port, so a sniffer on another port sees nothing unless the attacker uses a mirror port, ARP poisoning, or MAC flooding (see [[IP, ICMP, and ARP]]). Switches also support **VLANs**, **port security**, **802.1X**, DHCP snooping, and dynamic ARP inspection, which makes them security devices, not just connectivity — see [[Switch and VLAN Security]]. **Load balancers** are the other common appliance, covered in [[Load Balancing and Quality of Service]].
+Switches versus hubs is the classic point: a switch sends a frame only to its destination port, so a sniffer on another port sees nothing without extra effort. Switches are also security devices, not just connectivity (VLANs, port security, 802.1X, DHCP snooping, dynamic ARP inspection) — see [[Switch and VLAN Security]]. **Load balancers** are covered in [[Load Balancing and Quality of Service]].
 
 **Collision domain**: the set of devices that can collide on a shared medium; split by bridges and switches. **Broadcast domain**: the set of devices that receive a layer 2 broadcast; split by routers and VLANs.
 
@@ -26,17 +26,10 @@ Network devices are themselves systems with operating systems, credentials, and 
 
 - **Default credentials and configurations** on switches, routers, access points, and management interfaces. Change them before deployment; disable unused services (Telnet, HTTP, SNMPv1/2, CDP where not needed).
 - **Firmware and OS patching** is often neglected because devices are "infrastructure". Treat them like servers with a patch cycle, and verify firmware integrity (signed images, see [[Firmware]]).
-- **Management plane isolation**: administer devices only from a dedicated **management network** or **out-of-band** path (console server, dedicated management port), with SSH/HTTPS and SNMPv3, MFA for admins, and role-based access. Never expose management interfaces to user segments or the internet.
+- **Management plane isolation**: administer devices only from a dedicated **management network** or **out-of-band** path (console server, dedicated management port) reached through a hardened **jump host**, with SSH/HTTPS and SNMPv3, MFA for admins, role-based access, and per-command logging (TACACS+, see [[Authentication Protocols]]). Never expose management interfaces to user segments or the internet.
 - **Configuration management**: back up configurations, version them, review diffs, and alert on unexpected changes; **change control** applies to network changes as much as to servers.
 - **Logging and monitoring**: send syslog, SNMP traps, and flow records (NetFlow/IPFIX) to a central collector; time-synchronize with **NTP** so logs can be correlated.
 - **Physical security**: devices in locked rooms or cabinets; console ports are full access. Unused ports **administratively disabled** and, on switches, assigned to an unused VLAN.
 - **Redundancy and resilience**: redundant power supplies, dual uplinks, spanning tree or link aggregation, and redundant routers (HSRP/VRRP) so that a single device failure does not become an outage; keep spares and vendor support for critical devices.
 - **Secure disposal**: configurations and credentials live in flash; wipe before resale or disposal.
 - **Supply chain**: buy through authorized channels, validate hardware and firmware authenticity; counterfeit devices and tampered firmware are documented risks (see [[Supply Chain Risk Management]]).
-
-## Key Points
-
-- **Hubs and repeaters are layer 1 (everything everywhere), bridges and switches are layer 2 (forward by MAC), routers are layer 3 (forward by IP), gateways translate protocols.**
-- **Switches split collision domains; routers (and VLANs) split broadcast domains.**
-- **A switch limits sniffing to the attacker's own port**, which is why ARP poisoning and MAC flooding exist.
-- **Network hardware fails the same way servers do**: defaults, missing patches, exposed management interfaces, no logging. Isolate the management plane and apply change control.

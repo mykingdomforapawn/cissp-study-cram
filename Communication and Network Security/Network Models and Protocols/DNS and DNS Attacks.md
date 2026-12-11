@@ -41,11 +41,3 @@ A related trick is **typosquatting** / URL hijacking: registering a lookalike na
 ## Homograph Attack
 
 A **homograph attack** registers a domain whose characters **look identical** to a legitimate one but are different Unicode code points, for example a Cyrillic "а" instead of Latin "a". Internationalized domain names are encoded as **Punycode** (xn--...) so the browser bar can show the lookalike while the real name differs. Defenses: browsers rendering mixed-script names as Punycode, user awareness, and email/web filters that flag lookalike domains.
-
-## Key Points
-
-- **DNS trusts the first matching response; the hosts file is checked before DNS.** Both facts drive the attacks.
-- **Cache poisoning hits a resolver and all its clients; hosts file and IP configuration attacks hit one client; rogue DHCP and ARP poisoning are the usual way to install a rogue DNS server.**
-- **DNSSEC gives signed, authenticated records (integrity, not confidentiality); DoH/DoT encrypt the client-to-resolver path.**
-- **Domain hijacking attacks the registration, not resolution**, so registrar lock and MFA are the controls.
-- **Homograph attacks use lookalike Unicode characters; Punycode display exposes them.**

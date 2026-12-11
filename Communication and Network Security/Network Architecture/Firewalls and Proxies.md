@@ -43,11 +43,3 @@ A **proxy** sits between client and server, terminates the client's connection, 
 ## Content and URL Filtering
 
 A **content filter** (secure web gateway) inspects what passes through a proxy and blocks by **URL / domain category** (gambling, malware, phishing), by **content type** (executables, scripts), by **keywords or patterns** (data loss prevention), and by malware scanning. Lists come from reputation feeds; policies differ by user group. Limits: encrypted traffic is opaque unless TLS inspection is performed; categorization lags behind new sites; and filtering is a policy and privacy decision as much as a technical one, so it needs an acceptable use policy behind it.
-
-## Key Points
-
-- **Deny by default; a firewall is blind to what bypasses it or is encrypted through it.**
-- **Packet filter = per-packet headers, stateless; stateful = tracks sessions; application-level gateway = per-protocol proxy with content inspection; circuit-level = validates the session only (SOCKS); NGFW = all of this plus application and user awareness and IPS.**
-- **ISFW addresses east-west traffic inside the network; WAF protects web applications at layer 7.**
-- **Two-tier with a screened subnet is the standard design; multi-tier with mixed vendors is defense in depth.**
-- **Forward proxy protects and polices clients going out; reverse proxy protects servers receiving traffic.**

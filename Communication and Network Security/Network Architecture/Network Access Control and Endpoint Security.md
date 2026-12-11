@@ -23,10 +23,9 @@ Network controls cannot see everything, and a device that leaves the office leav
 
 The layers typically present on an endpoint:
 
-- **Anti-malware / endpoint protection platform (EPP)**: signature, heuristic, and behavioral detection of malicious code.
+- **Anti-malware / endpoint protection platform (EPP)**: signature, heuristic, and behavioral detection of malicious code, with **allowlisting** and integrity monitoring as stronger layers (see [[Preventive Controls]]).
 - **Endpoint detection and response (EDR)**: continuous recording of process, file, registry, and network activity on the host, with detection of suspicious behavior, investigation tools, and remote containment (isolate the host from the network). **XDR** extends this by correlating endpoint data with network, email, identity, and cloud telemetry.
 - **Host-based firewall** and **host IDS/IPS**: filter and monitor the device's own traffic; the building block of microsegmentation.
-- **Application allow-listing** (whitelisting): only approved executables run; stronger than block-listing but higher maintenance.
 - **Full-disk encryption**, **patch management**, **configuration hardening** against a baseline, and **data loss prevention** agents.
 - **Device control**: USB and removable media restrictions.
 - **Mobile device management** for phones and tablets (see [[Mobile Device Security Features]]).
@@ -34,11 +33,3 @@ The layers typically present on an endpoint:
 Principles: endpoints are managed **centrally** (policy, updates, telemetry to a console or SIEM) so that controls cannot be silently disabled by the user; **least privilege** on the endpoint (users are not local administrators) limits what malware can do; and endpoint telemetry is one of the most valuable sources for detection, since the endpoint sees decrypted content and process context that the network cannot.
 
 NAC and endpoint security connect: the endpoint agent reports posture to NAC, and EDR's "isolate host" is a NAC-style enforcement.
-
-## Key Points
-
-- **NAC answers "who is this device and is it healthy?" and enforces by VLAN assignment, ACLs, or refusal.**
-- **Pre-admission checks before access, post-admission monitors after; agent-based sees more, agentless covers devices that cannot run agents.**
-- **A quarantine VLAN lets non-compliant devices remediate without reaching production.**
-- **EPP detects malware, EDR records and responds to behavior, XDR correlates across sources.**
-- **Application allow-listing, host firewalls, least privilege, and central management are the endpoint fundamentals.**

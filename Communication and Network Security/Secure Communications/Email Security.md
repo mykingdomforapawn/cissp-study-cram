@@ -2,11 +2,7 @@
 
 Email is the most-used business application and the most common delivery path for attacks, because the protocols that carry it were designed for a cooperative network and assume good faith.
 
-| Protocol | Role | Port (plain / TLS) |
-|---|---|---|
-| **SMTP** | **Sending** mail between clients and servers and between servers | 25 (server-to-server), 587 submission, 465 implicit TLS |
-| **POP3** | **Downloading** mail to one client, typically removing it from the server | 110 / 995 |
-| **IMAP** | **Accessing** mail kept on the server, synchronized across devices | 143 / 993 |
+**SMTP** sends mail between clients and servers and between servers, **POP3** downloads it to one client, and **IMAP** keeps it on the server synchronized across devices; ports and TLS variants are in [[Application Layer Protocols]].
 
 **MIME** defines how non-text content (attachments, HTML, encodings) is carried; **S/MIME** adds encryption and signatures on top of it (see [[Email Encryption]]).
 
@@ -52,12 +48,3 @@ Stated as the services that must be added, since the protocols provide none of t
 **Infrastructure hygiene**: no open relays, authenticated submission, patched mail servers, hardened webmail with MFA (a stolen mailbox password is the start of most BEC), restricted auto-forwarding to external domains, and logging of mail flow.
 
 **People and process**: awareness training with simulated phishing, an **easy reporting path** for suspicious mail, and out-of-band verification for payment and credential requests — the only real control against BEC, since it carries no technical indicator.
-
-## Key Points
-
-- **SMTP, POP3, and IMAP have no sender authentication and no encryption by default; spoofing is inherent to the protocol.**
-- **SPF lists allowed sending IPs, DKIM signs the message, DMARC aligns them with the visible From and sets the policy (none/quarantine/reject) plus reporting.**
-- **S/MIME and PGP protect the message end to end; TLS only protects a hop.**
-- **An open relay will be abused for spam and gets the domain blacklisted.**
-- **BEC is a financial attack with no malware; out-of-band verification, not filtering, is the control.**
-- **Email is discoverable evidence and needs a retention policy.**

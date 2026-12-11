@@ -18,19 +18,11 @@ Secure communication protocols add **confidentiality, integrity, and authenticat
 
 - **Lower layer means broader and more transparent.** IPsec protects every application without any application change, and hides transport headers (ports) in tunnel mode. It is the choice for site-to-site and remote access VPNs (see [[Virtual Private Networks]]).
 - **Higher layer means more targeted and more application-aware.** TLS protects one session and lets the application decide what to authenticate; SSH protects one administrative connection. Neither hides IP addresses.
-- **Link encryption vs end-to-end**: encryption on a link (including a VPN tunnel) is removed at the tunnel endpoint, so traffic beyond it is exposed again. End-to-end encryption (TLS to the real server, Signal between two devices) stays encrypted through every intermediary. See [[Network Encryption]] for the trade-off.
+- **Link encryption vs end-to-end**: link encryption (including a VPN tunnel) ends at the tunnel endpoint; end-to-end encryption (TLS to the real server, Signal between two devices) survives every intermediary. See [[Network Encryption]].
 
 ## Common Concerns
 
 - **Deprecated versions**: SSLv2/v3, TLS 1.0/1.1, SSH-1, WEP-era ciphers. A secure protocol in an old version is not secure.
 - **Certificate validation**: TLS only authenticates the server if the client actually checks the certificate chain, name, and revocation. Disabled validation makes interception trivial.
 - **Key management**: IPsec pre-shared keys that never rotate, SSH host keys accepted without verification, and long-lived API keys are all common failures.
-- **Encrypted does not mean inspected**: encrypted traffic blinds IDS and DLP; organizations use TLS inspection (a controlled interception proxy) on egress, which has its own privacy and legal considerations.
-
-## Key Points
-
-- **IPsec = layer 3, protects all IP traffic, AH/ESP, transport vs tunnel mode, the VPN workhorse.**
-- **TLS = per-session, certificate-based server authentication, the basis of HTTPS; SSL and TLS 1.0/1.1 are dead.**
-- **SSH = secure remote administration and file transfer, and a tunnel for anything else.**
-- **Kerberos = ticket-based authentication with a KDC and single sign-on; S-RPC authenticates remote calls.**
-- **Signal gives end-to-end encryption with per-message forward secrecy.**
+- **Encrypted does not mean inspected**: encrypted traffic blinds IDS and DLP; organizations use TLS inspection (a controlled interception proxy) on egress, which has its own privacy and legal considerations (see [[Intrusion Detection and Prevention Systems]]).

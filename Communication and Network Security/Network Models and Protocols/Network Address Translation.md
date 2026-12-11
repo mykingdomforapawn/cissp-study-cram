@@ -21,7 +21,7 @@ NAT is paired with the **RFC 1918 private ranges**, which are not routable on th
 
 Other special ranges: **127.0.0.0/8** loopback, **169.254.0.0/16** APIPA (below), **224.0.0.0/4** multicast (class D), and in IPv6 **fc00::/7** unique local and **fe80::/10** link-local.
 
-A packet with a private source address arriving from the internet is **spoofed by definition**; filtering those (ingress/egress filtering, **bogon filtering**) is a basic perimeter control.
+A packet with a private source address arriving from the internet is **spoofed by definition**; filtering those (**bogon filtering**, ingress/egress filtering) is a basic perimeter control; see [[Network Attacks]].
 
 ## Types of Translation
 
@@ -47,21 +47,10 @@ Treat it as topology hiding plus an accidental default-deny inbound, behind a re
 
 **What NAT breaks**: protocols that embed IP addresses in their **payload** rather than only in the header — older FTP (active mode), SIP and other VoIP signaling, and some IPsec configurations. The workarounds are **application-layer gateways** (ALGs) that rewrite the payload too, and **NAT-T**, which wraps IPsec ESP in UDP so it survives translation. NAT also complicates logging and attribution: many users share one public address, so an external log entry does not identify a host without the translation log.
 
-IPv6's address space removes the need for NAT, which is why IPv6 designs expose hosts with global addresses and rely on firewall policy instead (see [[IP, ICMP, and ARP]]).
-
 ## APIPA
 
 **Automatic Private IP Addressing** (link-local addressing) is what a host does when it is configured for **DHCP and gets no answer**: it self-assigns an address in **169.254.0.0/16**, checking that no one else on the link uses it.
 
 - It allows communication with other APIPA hosts **on the same subnet only** — there is no gateway and no DNS, so nothing beyond the local link works.
 - Seeing a 169.254 address is a **diagnostic signal**: the DHCP server is down, unreachable, out of leases, or the host is on the wrong VLAN or a dead link.
-- Security angle: a failed DHCP server can leave a set of hosts able to talk to each other but isolated, and an attacker who **DoSes DHCP** (DHCP starvation) can push clients into this state or onto a **rogue DHCP server** offering real settings. The defenses are **DHCP snooping** on the switch and monitoring for unexpected link-local addresses (see [[Switch and VLAN Security]]).
-
-## Key Points
-
-- **NAT translates addresses at a boundary to conserve public addresses and hide internal topology; it is transparent to hosts.**
-- **Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 — not routable on the internet, so a private source address from outside is spoofed.**
-- **Static NAT = one-to-one, dynamic NAT = a pool, PAT = many-to-one using ports. Stateful NAT keeps a translation table per session, which is why unsolicited inbound traffic is dropped.**
-- **NAT is not a firewall: no policy, no inspection, no protection inside the network.**
-- **NAT breaks protocols that embed addresses in the payload (FTP, SIP, IPsec) — hence ALGs and NAT-T.**
-- **APIPA = 169.254.0.0/16, self-assigned when DHCP fails; local link only, and a sign that DHCP is broken or attacked.**
+- Security angle: a failed DHCP server can leave a set of hosts able to talk to each other but isolated, and an attacker who **DoSes DHCP** (DHCP starvation) can push clients into this state or onto a **rogue DHCP server** offering real settings. The defenses are **DHCP snooping** on the switch (see [[Switch and VLAN Security]]) and monitoring for unexpected link-local addresses.

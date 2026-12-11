@@ -15,10 +15,9 @@ TCP/IP is a **multilayer protocol** suite: a web request is HTTP inside TCP insi
 |---|---|---|
 | **Fibre Channel over Ethernet (FCoE)** | Storage area network traffic over 10 Gbps+ Ethernet | Replaces dedicated Fibre Channel switching; operates at layer 2, not routable |
 | **iSCSI** | SCSI storage commands over IP | Routable, cheaper SAN; needs isolation (dedicated VLAN) and CHAP authentication, as it is cleartext by default |
-| **MPLS** (Multiprotocol Label Switching) | Carrier WAN transport for any protocol | Forwards on short **labels** rather than IP lookups, between layer 2 and 3 ("layer 2.5"); supports traffic engineering and QoS; private but **not encrypted** |
+| **MPLS** (Multiprotocol Label Switching) | Carrier WAN transport for any protocol | Private but **not encrypted**; see [[Switching and WAN Technologies]] |
 | **VoIP** | Voice over the data network | See below |
 | **SDN** | Network control over the data network | See below |
-| **InfiniBand over Ethernet, SMB/NFS over IP, video** | Other examples | Same pattern |
 
 Storage protocols deserve emphasis: a SAN that was once physically separate becomes a target on the data network, and most of these protocols have weak or no authentication. Segmentation, dedicated interfaces, and encryption where supported are the controls.
 
@@ -31,24 +30,10 @@ A **storage area network (SAN)** gives servers block storage over a dedicated or
 
 ## VoIP
 
-**Voice over IP** is the converged protocol people meet first: **SIP** sets up and tears down the call, **RTP** carries the audio, and both ride the ordinary data network, so voice inherits every IP attack — eavesdropping on unencrypted RTP, caller ID spoofing and vishing, toll fraud, denial of service, and hopping between the voice and data VLANs. Controls are a separate voice VLAN, SRTP and SIP over TLS, endpoint authentication, a session border controller, and QoS. The availability dependency is the converged-network trade-off in miniature: when the network or its power is down, so are the phones. Detail, together with the PSTN and PBX world it replaced, is in [[Voice Communications]].
+**Voice over IP** rides the ordinary data network, so voice inherits every IP attack, and when the network or its power is down, so are the phones. SIP, RTP, the attacks, and the controls are in [[Voice Communications]].
 
 ## Software-Defined Networking
 
-**SDN** separates the **control plane** (deciding where traffic goes) from the **data plane** (forwarding it) and centralizes control in software, typically speaking **OpenFlow** to the switches. The concepts, benefits, and the risk of the controller as a single high-value target are covered in [[Virtual Networking and Software-Defined Everything]].
+**SDN** centralizes network control in a software controller, so the controller and its **northbound** (applications to controller) and **southbound** (controller to devices) APIs become the high-value target. Concepts, benefits, and controls are in [[Virtual Networking and Software-Defined Everything]]; SD-WAN is in [[Switching and WAN Technologies]].
 
-From a network security view the additional points are:
-
-- SDN makes **microsegmentation** and rapid policy changes practical, which strengthens zero trust designs.
-- The **northbound API** (applications to controller) and **southbound API** (controller to devices) are new attack surfaces that need authentication and encryption.
-- **SD-WAN** applies the same idea to WAN links, choosing paths per application across MPLS, broadband, and cellular, usually with built-in encryption.
-- **Virtual SAN (VSAN)** is the storage analogue: a logical SAN carved out of shared fabric, isolating storage traffic logically rather than physically.
-
-## Key Points
-
-- **Encapsulation hides traffic from single-layer controls**, enabling tunneling, covert channels, and VLAN hopping.
-- **Converged protocols put storage, voice, and data on one network**: cheaper, but formerly isolated traffic becomes reachable and a shared failure point.
-- **FCoE is layer 2 storage; iSCSI is routable storage; MPLS forwards on labels and is private, not encrypted.**
-- **VoIP uses SIP for signaling and RTP for media; SRTP and SIP over TLS encrypt it; vishing and toll fraud are the characteristic attacks.**
-- **Deduplication saves space but turns one stored copy into a single point of failure; test restores and keep independent backups.**
-- **SDN centralizes the control plane; its controller and APIs become the crown jewels.**
+**Virtual SAN (VSAN)** is the storage analogue: a logical SAN carved out of shared fabric, isolating storage traffic logically rather than physically.

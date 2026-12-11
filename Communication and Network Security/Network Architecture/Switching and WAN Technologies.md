@@ -47,7 +47,7 @@ A **WAN** connects sites across distances that the organization does not own cab
 
 The layer 2 protocols that frame data on these links:
 
-- **PPP** — the point-to-point protocol in current use; replaced SLIP, supports multiple network protocols, error detection, and **authentication negotiation** (PAP, CHAP, EAP) — see [[Authentication Protocols]].
+- **PPP** — the point-to-point protocol in current use; it negotiates authentication (PAP, CHAP, EAP) — see [[Authentication Protocols]].
 - **HDLC**, and IBM's older **SDLC** before it, are the synchronous serial encapsulations PPP displaced: bit-oriented, no authentication.
 
 ## Security Considerations for WAN Links
@@ -56,13 +56,3 @@ The layer 2 protocols that frame data on these links:
 - **The carrier is a third party** with access to the organization's traffic and an outage that is outside its control — contract terms, SLAs, and an alternative path matter (see [[Remote Access and Telecommuting]] on third-party connectivity).
 - **Redundancy**: diverse carriers and diverse physical paths, since two "redundant" links often share the same conduit. A backhoe cutting one trench is the common WAN outage.
 - **Bandwidth and latency drive design**: a WAN link is slow and expensive compared with a LAN, which is why caching, compression, and QoS live at WAN edges.
-
-## Key Points
-
-- **Circuit switching reserves a dedicated path (constant performance, wasteful, PSTN/ISDN/leased lines); packet switching routes each packet independently (efficient, variable, the internet).**
-- **A virtual circuit is a logical dedicated path over a packet network: PVC = always on like a leased line, SVC = built on demand like a dial-up call.**
-- **MPLS forwards on labels and is the provider WAN; SD-WAN steers traffic across several links by policy and encrypts over the internet.**
-- **T1 = 1.544 Mbps, T3 = 44.736 Mbps, E1 = 2.048 Mbps.**
-- **Legacy, for recognition only: X.25 (slow, heavy error checking), Frame Relay (faster, CIR), ATM (53-byte cells), ISDN (BRI 2B+D, PRI 23B+D).**
-- **PPP is the current serial encapsulation and the one that adds authentication; HDLC and SDLC do not.**
-- **Provider WANs are private, not encrypted — encrypt over them anyway, and plan for physically diverse paths.**

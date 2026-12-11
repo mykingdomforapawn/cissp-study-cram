@@ -11,7 +11,7 @@ Each wireless security protocol exists because the previous one was broken. The 
 
 ## WEP
 
-**Wired Equivalent Privacy** was the original 802.11 security. It used **RC4** with a static shared key and a **24-bit initialization vector** sent in cleartext. The IV is too short (repeats after a few thousand frames on a busy network), the key never changes, the integrity check (CRC-32) is linear and does not detect tampering, and the shared key authentication actually leaks keystream. Tools recover the key from captured traffic in minutes. WEP should never be used; its only lasting lesson is why IVs must be long and never reused (see [[Wireless Attacks]] on IV abuse).
+**Wired Equivalent Privacy** was the original 802.11 security. It used **RC4** with a static shared key and a **24-bit initialization vector** sent in cleartext. The short IV repeats on a busy network (see [[Wireless Attacks]] on IV abuse), the key never changes, the integrity check (CRC-32) is linear and does not detect tampering, and shared key authentication leaks keystream. Tools recover the key in minutes; WEP should never be used.
 
 ## WPA
 
@@ -41,14 +41,4 @@ Early implementations had side-channel weaknesses (Dragonblood), and "transition
 
 ## 802.1X and EAP in Wireless
 
-**WPA2/WPA3-Enterprise is 802.1X applied to Wi-Fi**: the client is the **supplicant**, the access point is the **authenticator** that passes nothing but authentication traffic until the client is approved, and a **RADIUS** server makes the decision and can assign a VLAN. The method negotiated inside **EAP** decides the actual strength — **EAP-TLS** (mutual certificates) is strongest, **PEAP** and **EAP-TTLS** tunnel a password method inside server-authenticated TLS, and **LEAP** and **EAP-MD5** are unacceptable. Full comparison in [[Authentication Protocols]].
-
-The failure specific to wireless is clients **not validating the RADIUS server's certificate**: an evil twin with its own RADIUS then harvests credentials (see [[Wireless Attacks]]).
-
-## Key Points
-
-- **WEP (RC4, 24-bit IV) is broken; WPA (TKIP) was a patch; WPA2 (AES-CCMP) is the minimum; WPA3 (SAE) is current.**
-- **PSK means one shared secret, offline-crackable from a captured handshake; enterprise means per-user 802.1X authentication and per-session keys.**
-- **WPA3's SAE resists offline dictionary attacks and gives forward secrecy; protected management frames stop deauthentication attacks.**
-- **802.1X = supplicant, authenticator, authentication server (RADIUS); EAP is the framework, the method decides the strength.**
-- **EAP-TLS is strongest (certificates both ways); PEAP and EAP-TTLS tunnel passwords inside server-authenticated TLS; LEAP and EAP-MD5 are unacceptable.**
+**WPA2/WPA3-Enterprise is 802.1X applied to Wi-Fi**: the access point is the authenticator and a **RADIUS** server decides. Roles, EAP methods, and the strength of each are in [[Authentication Protocols]]. The wireless-specific failure is clients **not validating the RADIUS server's certificate**, which lets an evil twin harvest credentials (see [[Wireless Attacks]]).

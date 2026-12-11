@@ -6,12 +6,7 @@ The switch's forwarding table is the **CAM table** (content-addressable memory),
 
 ## Eavesdropping on a Switched Network
 
-**Eavesdropping (sniffing)** is passive capture of traffic. On a hub, everything is visible to everyone; on a switch, an attacker has to work for it:
-
-- **Port mirroring (SPAN) or a network tap** — the legitimate mechanisms, used by IDS and packet capture. An attacker with switch administration can configure a mirror; an attacker with physical access can insert a tap. Both are nearly undetectable from the network.
-- **ARP poisoning** — forged ARP replies redirect traffic through the attacker, the standard on-path attack on a LAN (see [[IP, ICMP, and ARP]]).
-- **MAC flooding** — forces the switch to behave like a hub (below).
-- **Physical access to the medium** — a tapped copper run or an unused wall port.
+On a hub, everything is visible to everyone; on a switch, an attacker has to work for it: a **mirror (SPAN) port or tap** (see [[TCP-IP Model and Transport Protocols]]), **ARP poisoning** (see [[IP, ICMP, and ARP]]), **MAC flooding** (below), or physical access to the medium. General eavesdropping is in [[Network Attacks]].
 
 The two generic defenses: **encrypt** so captured traffic is useless (TLS, IPsec, and at layer 2 **MACsec**), and **control the port** so an unauthorized device never attaches.
 
@@ -29,7 +24,6 @@ Uses:
 
 - **Impersonating an authorized device** to defeat **MAC filtering** on a switch port or wireless network — which is why MAC filtering is not a security control, only a convenience (see [[Wireless Fundamentals]]).
 - **Taking over an address** so the switch re-learns the victim's MAC on the attacker's port, redirecting their traffic (a layer 2 denial of service or hijack).
-- **Evading address-based tracking or licensing.**
 
 Defense: **802.1X** authenticates the device or user with a credential rather than an address; port security with sticky MACs raises the effort; **DHCP snooping** plus **IP source guard** binds address to port.
 
@@ -83,14 +77,3 @@ The switch-level controls below are the second and third senses in practice.
 | **Private VLANs / port isolation** | Lateral movement between hosts in the same VLAN (guest, hosting, hotel networks) |
 
 Plus the management-plane basics for the switch itself — no defaults, encrypted management, out-of-band access, logging (see [[Network Devices]]).
-
-## Key Points
-
-- **VLANs give traffic isolation, traffic management, and less exposure to sniffers — but no encryption.**
-- **Port security means three things: NAC/802.1X authentication, TCP/UDP port filtering, and physically disabling unused RJ-45 jacks.**
-- **The CAM table is learned without authentication; layer 2 attacks exploit that and are launched from inside the broadcast domain.**
-- **MAC flooding fills the CAM table so the switch fails open and floods frames everywhere — effectively turning it into a hub. Port security is the counter.**
-- **MAC cloning defeats MAC filtering trivially, because MAC addresses are software-settable; 802.1X authenticates with a credential instead.**
-- **VLAN hopping works by switch spoofing (negotiating a trunk) or double tagging (abusing the native VLAN); disable dynamic trunking and use an unused, tagged native VLAN.**
-- **DHCP snooping, dynamic ARP inspection, and IP source guard are the layered counters to rogue DHCP, ARP poisoning, and IP spoofing.**
-- **A VLAN is a configuration-enforced boundary, not a physical one.**

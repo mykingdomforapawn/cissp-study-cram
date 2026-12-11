@@ -51,12 +51,3 @@ Controls: tags with mutual authentication and encryption (modern smart cards), s
 **Near-field communication** is a subset of RFID at 13.56 MHz with a range of a few centimeters, designed for deliberate, touch-like interaction: **contactless payments**, transit cards, pairing devices by tapping, and reading tags in posters or products. It supports active-active mode (two devices), reader mode, and card emulation (a phone acting as a payment card).
 
 The short range is the main defense, but it is not a guarantee: relay attacks, skimming with amplified readers, and eavesdropping at a short distance have been demonstrated. Payment implementations therefore add **tokenization** (a one-time card number per transaction), cryptograms, transaction limits, and device unlock requirements. Malicious NFC tags can trigger URLs or actions on a phone that automatically reads them, so phones should prompt before acting on a tag.
-
-## Key Points
-
-- **FHSS hops frequencies (Bluetooth), DSSS spreads with a chipping code (802.11b, GPS), OFDM uses parallel sub-carriers (modern Wi-Fi, LTE, 5G).**
-- **Bluejacking = unsolicited messages; bluesnarfing = data theft; bluebugging = device takeover.**
-- **Bluetooth defenses: off or non-discoverable, patched, modern pairing, no sensitive data over it.**
-- **Zigbee is a low-power IoT mesh protocol with built-in 128-bit AES; protect the joining and key distribution step.**
-- **RFID tags often answer any reader: skimming, cloning, and tracking are the risks; legacy proximity cards are cloneable.**
-- **NFC's centimeter range is the main control; payments add tokenization and cryptograms; relay and skimming attacks still exist.**

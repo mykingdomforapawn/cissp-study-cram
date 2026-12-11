@@ -38,15 +38,9 @@ Original **classful** addressing split the space by first octet:
 | D | 224 to 239 | n/a | **Multicast** |
 | E | 240 to 255 | n/a | Experimental |
 
-127.0.0.0/8 is **loopback**; 169.254.0.0/16 is **APIPA** (link-local, assigned when DHCP fails). **CIDR** (classless inter-domain routing) replaced classes with variable-length masks written as a prefix length (/22), allowing subnets of any size and route aggregation.
+**CIDR** (classless inter-domain routing) replaced classes with variable-length masks written as a prefix length (/22), allowing subnets of any size and route aggregation.
 
-**Private address ranges** (RFC 1918), not routable on the internet and translated by **NAT**:
-
-- 10.0.0.0/8
-- 172.16.0.0/12 (172.16.0.0 to 172.31.255.255)
-- 192.168.0.0/16
-
-These ranges exist to be translated at the boundary, and a packet arriving from the internet with a private source address is spoofed by definition. Translation itself — static NAT, dynamic NAT, PAT, what it hides and what it breaks — is covered in [[Network Address Translation]]. Related: a **bastion host** or a **screened subnet** uses these ranges to keep the internal network unaddressable from outside; see [[Network Segmentation]].
+The RFC 1918 private ranges, loopback (127.0.0.0/8), APIPA (169.254.0.0/16), and translation are in [[Network Address Translation]].
 
 ## ICMP
 
@@ -68,23 +62,11 @@ The **Internet Group Management Protocol** lets hosts **join and leave multicast
 
 The **Address Resolution Protocol** maps an **IP address to a MAC address** on the local network. A host broadcasts "who has 192.168.1.1?" and the owner replies with its MAC; the answer is cached in the **ARP table**.
 
-The problem is that ARP has **no authentication and accepts unsolicited replies**. **ARP poisoning** (ARP spoofing, cache poisoning) sends forged replies claiming the attacker's MAC for the gateway's IP (and vice versa). Traffic is then routed through the attacker, enabling **on-path (man-in-the-middle)** interception, modification, or a denial of service (if the attacker drops it). **MAC spoofing** is simply changing a NIC's MAC to impersonate another device.
+The problem is that ARP has **no authentication and accepts unsolicited replies**. **ARP poisoning** (ARP spoofing, cache poisoning) sends forged replies claiming the attacker's MAC for the gateway's IP (and vice versa). Traffic is then routed through the attacker, enabling **on-path (man-in-the-middle)** interception, modification, or a denial of service (if the attacker drops it).
 
 Defenses:
 
 - **Static ARP entries** for critical hosts (does not scale).
-- **Dynamic ARP Inspection (DAI)** on switches, which validates ARP against the DHCP snooping binding table.
-- **Port security** limiting MACs per switch port.
+- **Dynamic ARP Inspection (DAI)** on switches, which validates ARP against the DHCP snooping binding table (see [[Switch and VLAN Security]], which also covers MAC flooding and MAC spoofing).
 - **Encryption** of traffic end to end, so interception yields nothing readable.
 - Detection tools that alert when a MAC-to-IP mapping changes (arpwatch, XArp).
-
-Related layer 2 attack: **MAC flooding** overflows the switch's CAM table so it fails open and floods all frames like a hub, letting the attacker sniff. Port security is the control.
-
-## Key Points
-
-- **IPv4 is 32-bit and exhausted; IPv6 is 128-bit, has no broadcast, uses SLAAC, and is often enabled but unmonitored.**
-- **IPv4 and IPv6 coexist through dual stack, tunneling, or NAT-PT (translation); IPsec is security, not coexistence.**
-- **Private ranges: 10/8, 172.16/12, 192.168/16; NAT translates them; 127/8 is loopback; 169.254/16 is APIPA; class D is multicast.**
-- **ICMP is diagnostics with no authentication: Smurf, ping of death, redirects, tunneling. Filter selectively, not entirely.**
-- **IGMP manages multicast group membership.**
-- **ARP has no authentication, so ARP poisoning enables on-path attacks on a LAN; DAI, port security, and encryption are the defenses.**

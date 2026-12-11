@@ -60,11 +60,3 @@ Defenses are mostly human and procedural, not technical: training that treats an
 - **VLAN hopping** between the voice and data VLANs where segmentation is weak (see [[Switch and VLAN Security]]).
 
 Controls: a **separate voice VLAN**, SRTP and TLS, authentication of endpoints, a **session border controller** at the edge to police SIP traffic, and QoS. Note the availability dependency: when the network or the power is down, so are the phones — which matters for **emergency calling**, and for **E911 location**, since an IP phone can be anywhere.
-
-## Key Points
-
-- **PSTN calls are unencrypted and unauthenticated; an unmanaged modem on an analog line bypasses the firewall, which is what war dialing looks for.**
-- **Phreaking exploited in-band signaling (blue box = 2600 Hz free long distance, red box = fake coin tones, black box = unbilled calls); out-of-band signaling ended it.**
-- **PBX fraud is a billing loss: default credentials, DISA, voicemail out-dialing. Controls are disabling unused features, restricting destinations, and reviewing call detail records.**
-- **Vishing exploits spoofable caller ID and human trust; the control is calling back on a known-good number, not technology.**
-- **VoIP = SIP for signaling, RTP for media; protect with SIP/TLS and SRTP, a voice VLAN, a session border controller, and QoS.**

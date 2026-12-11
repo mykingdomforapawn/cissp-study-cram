@@ -55,11 +55,3 @@ Routers exchange reachability information with **routing protocols** and build a
 **Interior gateway protocols** (RIP, OSPF, EIGRP, IS-IS) run inside one autonomous system. **BGP** is the **exterior gateway protocol** of the internet, a path-vector protocol between autonomous systems. Security concern: routing protocols without authentication can be fed false routes (route injection, BGP hijacking) that redirect or black-hole traffic. Defenses are authentication of routing updates, filtering of accepted prefixes, and for BGP, RPKI.
 
 **Static routing** uses manually configured routes; **dynamic routing** uses these protocols.
-
-## Key Points
-
-- **Encapsulation adds a header per layer on the way down; de-encapsulation strips it on the way up.**
-- **PDU names: data, segment/datagram, packet, frame, bits.**
-- **A control at a layer sees only that layer's header and above as payload**, which is why packet filters cannot see application content and proxies can.
-- **Routers are layer 3, switches and bridges layer 2, hubs and repeaters layer 1.**
-- **Distance-vector = hop count, slow (RIP); link-state = full map, fast (OSPF); BGP between autonomous systems.**

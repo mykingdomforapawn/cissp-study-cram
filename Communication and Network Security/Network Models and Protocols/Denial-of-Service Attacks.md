@@ -10,7 +10,7 @@ A **denial-of-service (DoS)** attack prevents legitimate users from using a syst
 
 A **botnet** is a network of compromised computers (**bots** or **zombies**) controlled by an attacker (the **bot herder**) through **command-and-control (C2)** servers or a peer-to-peer structure. Botnets are rented out and used for DDoS, spam, credential stuffing, and cryptocurrency mining. Insecure IoT devices with default passwords made botnets of hundreds of thousands of devices possible (Mirai; see [[IoT, Edge, and Fog Computing]]).
 
-Defending against becoming part of one: patching, antimalware, changing default credentials, and **egress filtering** to detect and block C2 traffic (see [[Egress Monitoring]]). Defending against being attacked by one: see the defenses below.
+Defending against becoming part of one: patching, antimalware, changing default credentials, and **egress filtering** to detect and block C2 traffic (see [[Egress Monitoring]]).
 
 ## Specific Attacks
 
@@ -30,13 +30,4 @@ Defending against becoming part of one: patching, antimalware, changing default 
 - **Absorb the volume** — DDoS scrubbing services, content delivery networks, and upstream ISP filtering handle traffic too large for the organization's own link (see [[Edge Networks and CDNs]]). Elastic cloud capacity absorbs some load but at a cost (see [[Cloud Service and Deployment Models]]).
 - **Detect** — an IDS or traffic monitoring recognizes the start of an attack (see [[Intrusion Detection and Prevention Systems]]).
 - **Plan** — an incident response playbook for DoS, including contacts at the ISP and scrubbing provider (see [[Incident Response Process]]).
-- **Be a good neighbour** — egress filtering of spoofed addresses ensures the organization's own network cannot be used as a reflector or botnet source.
-
-## Key Points
-
-- **DoS targets availability** — by exhausting resources or exploiting a flaw.
-- **DDoS uses many sources (usually a botnet); DRDoS reflects spoofed requests off third parties, often amplified.**
-- **SYN flood: half-open connections fill the table; SYN cookies are the defense.**
-- **Smurf = ICMP to a broadcast address; Fraggle = the same with UDP; both stopped by disabling directed broadcasts.**
-- **TCP reset attacks tear down existing sessions with a forged RST.**
-- **Flaw-based attacks (ping of death, teardrop, LAND) are fixed by patching; volume attacks need filtering and upstream capacity.**
+- **Be a good neighbour** — egress filtering ensures the organization's own network cannot be used as a reflector or botnet source (see [[Network Attacks]]).
