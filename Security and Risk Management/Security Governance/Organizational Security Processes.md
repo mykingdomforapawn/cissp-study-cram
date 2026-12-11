@@ -1,7 +1,6 @@
 Formal activities that confirm the controls defined in [[Security Governance & Management]] and [[Security Control Frameworks]] actually work.
 
-- **Assessment** — evaluates whether controls are effective; typically collaborative, internal or external
-- **Audit** — formal, independent examination for compliance; the auditor has no stake in the outcome
+Testing, assessment, and audit are distinguished in [[Security Testing, Assessment, and Audit]]; audit types and SOC reports are in [[Audit Types and Reporting Standards]].
 
 ## Due Diligence and Due Care
 
@@ -17,7 +16,7 @@ Diligence without care is negligence: an organization that identified a vulnerab
 - **On-site assessment** — visit the site, interview personnel, observe routines to see how policy is implemented in practice (e.g., walking the server room to check physical controls against the documents).
 - **Document exchange and review** — review data flow documentation, data exchange agreements, and prior assessments to evaluate how data is handled and shared.
 - **Process/policy review** — check that written policies are complete, current, and enforceable against a compliance framework (e.g., an AUP that misses cloud storage).
-- **Third-party audit** — an independent external auditor with no stake in the outcome examines controls against a standard (ISO 27001, SOC 2); the report is evidence customers can rely on.
+- **Third-party audit** — an independent auditor examines controls against a standard; see [[Audit Types and Reporting Standards]].
 
 Technical testing (vulnerability scanning, penetration testing) is covered in [[Vulnerability Scanning]] and [[Penetration Testing]].
 

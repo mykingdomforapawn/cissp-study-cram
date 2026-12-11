@@ -1,4 +1,4 @@
-Software testing splits along one fundamental line: **static** techniques examine code **without running it**; **dynamic** techniques examine software **while it runs** (see [[Dynamic Testing and Fuzzing]]). Static testing catches flaws earliest, where they are cheapest to fix (see [[Information System Lifecycle]]).
+**Static** techniques examine code **without running it**; **dynamic** techniques examine software **while it runs** (see [[Dynamic Testing and Fuzzing]]). Static testing catches flaws earliest, where they are cheapest to fix (see [[Information System Lifecycle]]).
 
 ## Code Review
 
@@ -24,9 +24,7 @@ The **Fagan inspection** is the most formal and rigorous review process, with si
 | **5. Rework** | The author corrects the defects found |
 | **6. Follow-up** | The moderator verifies the rework is complete and correct, closing the loop |
 
-Two properties define it: inspectors **prepare individually before the meeting**, and the meeting **finds defects rather than solving them** — debating fixes in the room destroys the throughput that makes inspection work.
-
-Its cost is why it is reserved for high-assurance code — safety-critical systems, cryptographic implementations, authentication logic — rather than applied everywhere.
+Two properties define it: inspectors **prepare individually before the meeting**, and the meeting **finds defects rather than solving them**. Its cost reserves it for high-assurance code — safety-critical systems, cryptographic implementations, authentication logic.
 
 ## Static Application Security Testing
 
@@ -42,12 +40,3 @@ Strengths and limits:
 - **It cannot find business logic flaws**, because it has no notion of what the application is supposed to do.
 
 **Static and dynamic testing are complementary, not alternatives**: static sees all the code but not the running system; dynamic sees the running system but only the paths it reaches.
-
-## Key Points
-
-- **Static testing examines code without executing it; dynamic testing examines software while it runs.**
-- **Manual code review by someone other than the author is the most effective software assurance technique.**
-- **The Fagan inspection is the most formal review, with six steps: planning, overview, preparation, inspection, rework, follow-up.**
-- **Fagan inspectors prepare individually beforehand, and the inspection meeting identifies defects rather than fixing them.**
-- **SAST can achieve full code coverage and points to exact lines, but generates many false positives.**
-- **Static testing cannot find runtime, configuration, or business logic flaws — which is why dynamic testing is also required.**

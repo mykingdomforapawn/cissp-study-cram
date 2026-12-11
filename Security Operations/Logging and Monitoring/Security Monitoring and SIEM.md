@@ -21,10 +21,7 @@ A SIEM is only as good as its **data sources** (a system that does not send logs
 
 ## Reducing the Volume
 
-The amount of data far exceeds what anyone can read. Two standard techniques, covered in detail in [[Log Review]]:
-
-- **Sampling** — review a statistically representative subset; useful for assurance, but will miss individual events.
-- **Clipping levels** — a threshold below which activity is not reported, such as five failed logins before an alert. Set too high, attacks hide below it; set too low, analysts drown.
+**Sampling** and **clipping levels** manage log volume at the cost of missed events; both are covered in [[Log Review]].
 
 ## Other Monitoring Tools
 

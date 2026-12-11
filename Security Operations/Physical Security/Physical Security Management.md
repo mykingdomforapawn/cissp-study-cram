@@ -26,7 +26,7 @@ Laws, codes, and standards vary by location and industry, and compliance is a ba
 
 ## Key Performance Indicators
 
-**KPIs** are measurable values showing whether physical security works and improves. They are tied to objectives, tracked over time, and reported to management (see [[Organizational Security Processes]]).
+Physical security is measured with KPIs, which are defined in [[Security Process Data and Indicators]]. Examples:
 
 | Area | Example indicators |
 |---|---|
@@ -39,7 +39,6 @@ Laws, codes, and standards vary by location and industry, and compliance is a ba
 | **Maintenance** | Equipment inspected on schedule, overdue maintenance |
 | **People** | Training completion, awareness test results |
 
-- Good KPIs are **specific, measurable, relevant, and goal-tied**. Outcomes (time to detect and respond) beat easy counts (badge swipes).
 - Findings feed **lessons learned** and control changes, with periodic assessment of the whole program (see [[Risk Assessment]]).
 - Use a defined method and independent review, since pressure for good numbers can hide problems.
 

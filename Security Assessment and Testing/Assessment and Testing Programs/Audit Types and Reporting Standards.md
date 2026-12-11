@@ -1,4 +1,4 @@
-Audits are classified by **who performs them and who they are for**, and the formal reports they produce follow published standards. The methods auditors use to gather evidence are covered in [[Organizational Security Processes]]; the independence requirement is covered in [[Security Testing, Assessment, and Audit]].
+Audits are classified by **who performs them and who they are for**, and the formal reports they produce follow published standards. Evidence-gathering methods and vendor oversight are in [[Organizational Security Processes]]; the independence requirement is in [[Security Testing, Assessment, and Audit]].
 
 ## Internal, External, and Third-Party Audits
 
@@ -9,8 +9,6 @@ Audits are classified by **who performs them and who they are for**, and the for
 | **Third-party audit** | An auditor engaged on behalf of, or at the demand of, an outside party | **That outside party** — a customer, regulator, or partner | Independent, and serving someone other than the audited organization |
 
 The distinction that matters: an **internal audit function reports to the board or audit committee, not to the executives whose areas it audits** — otherwise the people being examined control the examiner. An **external** audit is commissioned by the organization about itself. A **third-party** audit is commissioned by someone who wants assurance *about* the organization, which is why its report carries weight with customers.
-
-Auditing a supplier is part of third-party governance and vendor oversight (see [[Organizational Security Processes]]) and the agreements in [[Vendor, Consultant, and Contractor Agreements]].
 
 ## SOC Reports
 
@@ -35,17 +33,5 @@ Auditing a supplier is part of third-party governance and vendor oversight (see 
 
 ## Other Audit Standards
 
-- **ISO 27001** — certification against an information security management system (ISMS) standard; see [[Security Control Frameworks]]. Certification is issued by an accredited body, making it a third-party attestation.
-- **ISO 27002** — the control guidance that supports 27001; organizations align to it but are not certified against it.
-- **PCI DSS** — assessed by a Qualified Security Assessor (QSA) for large merchants, or via self-assessment questionnaire for smaller ones; see [[Compliance]].
-- **COBIT** — the control objectives framework auditors frequently measure IT governance against.
-
-## Key Points
-
-- **Internal auditors must report to the board or audit committee rather than to the management they audit.**
-- **A third-party audit is commissioned by an outside party seeking assurance about the organization, which is why its report carries weight with customers.**
-- **SOC 1 covers financial reporting controls; SOC 2 covers the five trust services criteria; SOC 3 is the public summary of a SOC 2.**
-- **SOC 2 reports are confidential and shared under NDA; SOC 3 is the one that can be posted publicly.**
-- **Type I assesses control design at a point in time; Type II assesses operating effectiveness over a period and is far stronger assurance.**
-- **Only two types exist — Type I and Type II. Do not confuse the type with the SOC 1/2/3 report number.**
-- **SOC reports are produced under SSAE 18 (US) and ISAE 3402 (international).**
+- **ISO 27001** — certification is issued by an accredited body, making it a third-party attestation; 27001 versus 27002 is in [[Security Control Frameworks]].
+- **PCI DSS** — assessed by a Qualified Security Assessor (QSA) for large merchants, or by self-assessment questionnaire for smaller ones; see [[Compliance]].
