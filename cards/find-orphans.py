@@ -25,7 +25,7 @@ CARDS_DIR = pathlib.Path(__file__).parent
 
 def normalize(text):
     """Compare on words alone: markup, entities and spacing are noise here."""
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = html.unescape(re.sub(r"<[^>]+>", "", text))
     return " ".join(text.split()).lower()
 
 
