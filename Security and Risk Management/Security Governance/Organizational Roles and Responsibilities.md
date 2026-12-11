@@ -1,4 +1,4 @@
-How roles are structured and managed is itself a governance control. See [[Security Governance & Management]] for the planning and policy context these roles operate within.
+Roles are themselves a governance control. See [[Security Governance & Management]] for the planning and policy context.
 
 **Senior Manager (The Ultimate Responsibility)** 
 * Goal: Bears the final responsibility for all security incidents and the protection of the organization's assets. 
@@ -37,23 +37,18 @@ How roles are structured and managed is itself a governance control. See [[Secur
 
 ## Personnel Governance Controls
 
-How roles are assigned and rotated is a governance mechanism in itself — these controls prevent fraud, limit abuse, and reduce over-reliance on individuals. They are mandated at the governance level (see [[Security Governance & Management]]) and enforced through HR and management processes.
+These controls prevent fraud, limit abuse, and reduce over-reliance on individuals. They are mandated by governance and enforced through HR and management. This note is their home; lifecycle timing is in [[Personnel Security Lifecycle]].
 
-- **Separation of Duties**: No single person controls an entire sensitive process end-to-end. Critical tasks are split across multiple roles so that fraud or error requires collusion. Example: the person who initiates a wire transfer cannot also be the one who approves it.
+- **Separation of Duties (SoD)**: no single person controls a sensitive process end to end; the process is split across roles so fraud requires **collusion**. Example: the person who initiates a wire transfer cannot approve it. Preventive.
 
-- **Two-Person Control (Dual Control)**: A single sensitive *action* requires two authorized people acting together at the same time — two keys turned simultaneously, two approvals before a payment executes, two custodians present to access the key vault. Distinct from separation of duties: separation of duties splits a *process* across different roles over time, while two-person control requires simultaneous participation in *one* step. Both defeat a lone actor; only two-person control stops the single approver from acting alone within their own authority.
+- **Two-Person Control (Dual Control)**: one sensitive *action* needs two authorized people acting together at the same time (two keys turned simultaneously, two custodians present at the key vault). SoD splits a *process* across roles over time; two-person control requires simultaneous participation in *one* step, so it also stops a single approver acting alone within their own authority.
 
-- **Job Rotation**: Employees periodically move between roles. This exposes any irregularities that relied on one person's continuous presence to stay hidden, and cross-trains staff as a secondary benefit. Example: rotating who manages the backup system reveals if someone has been quietly deleting logs.
+- **Job Rotation**: employees periodically move between roles, exposing irregularities that depended on one person's continuous presence, and cross-training staff. Detective.
 
-- **Mandatory Vacation**: Employees are required to take leave and a colleague temporarily covers their duties. Fraud that requires daily intervention to conceal — such as skimming from accounts — surfaces during the absence. Example: a financial controller taking forced leave reveals discrepancies a substitute notices immediately.
+- **Mandatory Vacation**: employees must take continuous leave (typically one to two weeks, with no system access) while a colleague covers. Fraud that needs daily intervention to stay hidden surfaces during the absence. Detective.
 
 ## Shared Responsibility
 
-Security is a responsibility spread across the whole organization and beyond it, not a task that belongs only to the security team.
-
-- **Everyone has some level of security responsibility.** Users follow policy and report problems, managers enforce it, and the security team designs and advises (see the roles above).
-- **The organization answers to its stakeholders** for making sound security decisions that sustain the business.
-- **Third parties share responsibility.** When work is outsourced, above all to a cloud provider, each side must understand which part of operating the service and maintaining its security belongs to it. The provider secures the underlying facilities, hardware, and platform, and the customer secures what it puts on them, mainly its data, identities, and configuration. The more the provider manages (IaaS, then PaaS, then SaaS), the more it is responsible for, but the customer always keeps its data and accountability, because accountability cannot be delegated (see [[Contracting and Procurement]] and [[Supply Chain Risk Management]]).
-- **Responsible disclosure.** Someone who discovers a new vulnerability or threat is expected to report it to the affected vendor, or to an information sharing center, and not publish it before a fix exists or exploit it.
-
-Do not confuse this with related ideas: considering the threat to tangible and intangible assets is a risk management and business impact analysis point (see [[Risk Assessment]]), and layered protection is [[Defense in Depth]].
+- **Everyone has some security responsibility**: users follow policy and report problems, managers enforce it, the security team designs and advises.
+- **Third parties share responsibility.** With outsourcing, especially cloud, each side must know which part it operates and secures. The customer always keeps its data and accountability, because accountability cannot be delegated. Service-model split (IaaS/PaaS/SaaS): [[Cloud Service and Deployment Models]]; contractual side: [[Contracting and Procurement]] and [[Supply Chain Risk Management]].
+- **Responsible disclosure.** Someone who discovers a new vulnerability reports it to the affected vendor or an information sharing center rather than publishing it before a fix or exploiting it.

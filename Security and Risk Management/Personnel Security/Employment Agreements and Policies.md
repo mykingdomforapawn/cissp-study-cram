@@ -1,4 +1,4 @@
-Employment agreements are the contractual instruments that bind personnel to security obligations and create legal recourse if those obligations are breached. Policies translate organizational expectations into rules the workforce must follow. Together they convert security from a technical concern into a binding personal obligation. See [[Personnel Security Lifecycle]], [[Organizational Security Processes]].
+Employment agreements bind personnel to security obligations and give legal recourse if breached; policies turn organizational expectations into workforce rules. See [[Personnel Security Lifecycle]].
 
 ## Core Agreements
 
@@ -12,14 +12,16 @@ Employment agreements are the contractual instruments that bind personnel to sec
 
 ## Key Details
 
-- **NDA** — the most universally enforced agreement. Defines what counts as confidential (often broadly: code, customer data, business strategy, financial info) and the consequences of disclosure. Critical that employees sign *before* receiving any sensitive information.
+- **NDA** — the most universally enforced agreement. Defines what counts as confidential (code, customer data, strategy, financials) and the consequences of disclosure; must be signed *before* any sensitive information is received. Scope variants:
+	- **Unilateral** — one party discloses, the other protects (standard employer–employee NDA).
+	- **Bilateral (mutual)** — both disclose and both protect (business partners evaluating a deal).
+	- **Multilateral** — three or more parties, each bound to protect every other's information (joint ventures, consortiums); avoids many pairwise bilateral NDAs.
 - **NCA** — heavily jurisdiction-dependent. Some regions (e.g., California) refuse to enforce most non-competes; others enforce them if narrowly scoped in geography, duration, and industry. An overbroad NCA is often unenforceable as a whole.
-- **AUP** — operational rules: no personal use of corporate email for business activity, no installing unapproved software, no accessing systems outside job duties. Often referenced when justifying disciplinary action or termination for cause.
-- **Code of Conduct** — covers harassment, discrimination, bribery, and conflicts of interest. Less security-specific but supports the broader risk posture.
+- **AUP** — operational rules (no unapproved software, no access outside job duties); the usual basis for disciplinary action or termination for cause.
+- **Code of Conduct** — harassment, discrimination, bribery, conflicts of interest; less security-specific.
 
 ## Practical Notes
 
-- Agreements should be signed at onboarding, before any access is granted — not retroactively.
-- Periodic re-acknowledgement (usually annual) keeps the obligations top-of-mind and creates a fresh evidentiary record.
-- Updates to policies require re-acknowledgement; otherwise enforcement against the updated terms is weak.
-- For agreements with [[Vendor, Consultant, and Contractor Agreements|third parties]], the same instruments apply but are signed by the contracting entity rather than the individual.
+- Sign at onboarding, before any access is granted, never retroactively.
+- Re-acknowledge periodically (usually annually) and whenever policies change; otherwise enforcement against updated terms is weak.
+- Third parties sign the same instruments as the contracting entity: [[Vendor, Consultant, and Contractor Agreements]].

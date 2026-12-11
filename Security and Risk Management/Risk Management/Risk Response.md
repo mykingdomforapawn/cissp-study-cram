@@ -1,4 +1,4 @@
-Once risk is assessed, each risk gets a treatment decision based on cost, feasibility, and the organization's risk appetite. See [[Risk Assessment]] for how risks are measured and [[Risk Management Concepts]] for core terminology.
+Each assessed risk gets a treatment decision based on cost, feasibility, and risk appetite. See [[Risk Assessment]] for measurement and [[Risk Management Concepts]] for terminology.
 
 ## Treatment Options
 
@@ -12,7 +12,7 @@ Once risk is assessed, each risk gets a treatment decision based on cost, feasib
 
 These four concepts define the boundaries that guide treatment decisions:
 
-- **Risk appetite** — how much risk the organization is willing to accept in pursuit of its objectives
+- **Risk appetite** — how much risk the organization is willing to accept in pursuit of its objectives; set by senior management, and controls bring risk *down to* the appetite, not necessarily to zero
 - **Risk tolerance** — the acceptable deviation from appetite; the band around it before action is required
 - **Risk capacity** — the maximum risk the organization can absorb before threatening viability
 - **Risk limit** — the hard boundary that triggers mandatory escalation or action when crossed

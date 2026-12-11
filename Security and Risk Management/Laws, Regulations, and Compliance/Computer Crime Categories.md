@@ -1,4 +1,4 @@
-Computer crimes are classified by the attacker's **motive**, because motive predicts the target, the skill and persistence, and the likely damage. It is the human side of [[Threat Modeling]], and it shapes which defenses and which investigation type fit (see [[Investigation Types]]). The statutes themselves are in [[Laws]].
+Classified by the attacker's **motive**, which predicts target, skill, persistence, and damage, and shapes the defense and investigation type ([[Investigation Types]]). Statutes: [[Laws]]. Threat modeling: [[Threat Modeling]].
 
 | Category | Motive | Typical target | Typical attacker | Notes |
 |---|---|---|---|---|
@@ -17,10 +17,3 @@ Computer crimes are classified by the attacker's **motive**, because motive pred
 - **Grudge** attacks come from people with legitimate access, so the controls are those against insiders: least privilege, monitoring, and prompt revocation of access at termination (see [[Personnel Security Lifecycle]]).
 - **Thrill** and **hacktivist** attackers are often opportunistic and use public tools, so patching and basic hygiene remove much of the risk.
 - **Terrorist** attacks on critical infrastructure link to industrial control system risk and to national-level reporting.
-
-## Key Points
-
-- **Motive defines the category**: intelligence, competitive advantage, money, fear, revenge, fun, cause.
-- **Grudge = insider revenge; thrill = script kiddies; hacktivism = a cause; terrorism = disruption without profit.**
-- **Military and intelligence attacks are the most skilled and serious.**
-- **Category guides the defense**: insider controls for grudge, hygiene for thrill, strong secrecy controls for espionage.

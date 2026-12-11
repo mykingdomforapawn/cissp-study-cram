@@ -1,4 +1,4 @@
-Security professionals hold privileged access and public trust, so they are bound by ethics as well as by law. The law sets the minimum; ethics covers what is **right** when the law is silent or permissive. Something can be legal and still unethical.
+Security professionals hold privileged access and public trust. Law sets the minimum; ethics covers what is **right** when the law is silent or permissive. Something can be legal and still unethical.
 
 ## Organizational Codes of Ethics
 
@@ -32,11 +32,3 @@ When duties conflict, the order decides: public safety comes first, duties to th
 - Anyone can raise a complaint that a certification holder has violated the Code. It goes to ISC2's **ethics committee**, which investigates and decides.
 - The holder is given a chance to respond and to appeal, so the process is one of **due process**, not summary judgement.
 - Sanctions range up to **revocation of the certification**.
-
-## Key Points
-
-- **Law is the minimum; ethics goes further.**
-- **Organizational codes need support from the top, communication, and enforcement.**
-- **Four canons in order: society, honorable conduct, principals, profession.**
-- **Strict adherence is a condition of ISC2 certification.**
-- **Complaints go to an ethics committee with due process; the worst outcome is revocation.**

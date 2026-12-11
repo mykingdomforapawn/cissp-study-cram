@@ -1,16 +1,16 @@
-Risk management is a continuous process with four activities: *risk assessment* (identifying assets, threats, and vulnerabilities), *risk analysis* (quantifying or qualifying the resulting risk), *risk response* (deciding what to do about it), and *risk awareness* (keeping stakeholders informed so decisions are grounded in shared understanding of exposure). See [[Threat Modeling]] for the foundational vocabulary these build on.
+Risk management is a continuous process with four activities: *risk assessment* (identifying assets, threats, and vulnerabilities), *risk analysis* (quantifying or qualifying the resulting risk), *risk response* (deciding what to do about it), and *risk awareness* (keeping stakeholders informed so decisions are grounded in shared understanding of exposure). See [[Threat Modeling]] for how threats are enumerated.
 
 ## Terminology
 
 - **Asset** — anything of value to the organization (data, systems, reputation, people).
 - **Asset Valuation** — quantifying that value: replacement cost, revenue impact, regulatory consequence.
 - **Threat** — a potential event that could cause harm to an asset.
-- **Threat Agent** — the actor behind a threat (person, group, system, or natural force).
+- **Threat Agent** — the actor behind a threat: person, group, system, or natural force (attacker types: [[Computer Crime Categories]]).
 - **Threat Event** — a specific instance of a threat materializing.
-- **Threat Vector** — the path or method a threat agent uses to reach a target.
+- **Threat Vector** (attack vector) — the path or method a threat agent uses to reach a target.
 - **Vulnerability** — a weakness that a threat can exploit.
 - **Exposure** — the condition of being open to loss if a threat materializes.
-- **Risk** — the probability that a threat exploits a vulnerability, combined with the resulting impact.
+- **Risk** — the probability that a threat exploits a vulnerability, combined with the resulting impact (conceptually threat × vulnerability × impact).
 - **Safeguard** — a control that reduces risk; also called countermeasure or control.
 - **Attack** — a deliberate act that attempts to exploit a vulnerability.
 - **Breach** — a successful unauthorized access or data loss event.
@@ -18,32 +18,28 @@ Risk management is a continuous process with four activities: *risk assessment* 
 
 ## Asset Valuation
 
-Before risk can be assessed, assets must be valued — this determines what gets protected and how much investment is justified. Valuation factors:
+Assets are valued before assessment, because value decides what gets protected and how much spending is justified. Factors:
 
-- **Replacement/purchase cost** — what it costs to rebuild or rebuy
-- **Productivity impact** — revenue or output lost if the asset is unavailable
-- **Competitive advantage** — value of proprietary data, IP, or processes
-- **Legal and regulatory liability** — fines, penalties, or litigation exposure if the asset is compromised
-- **Reputation** — customer trust and brand damage (hard to quantify but often the largest consequence)
+- **Replacement/purchase cost**
+- **Productivity impact** — revenue or output lost if unavailable
+- **Competitive advantage** — proprietary data, IP, processes
+- **Legal and regulatory liability** — fines, penalties, litigation
+- **Reputation** — hard to quantify, often the largest consequence
 
-Tangible assets (hardware, data) can often be valued directly. Intangible assets (reputation, trade secrets) require estimation. The output doesn't need to be a precise dollar figure — it needs to be consistent enough to prioritize one asset over another.
+Tangible assets can usually be valued directly; intangibles (reputation, trade secrets) are estimated. Consistency matters more than precision: the value only has to rank one asset above another.
 
 ## Identifying Threats and Vulnerabilities
 
-Once assets are valued, build a comprehensive list of what could threaten them. Cover both axes:
+Build a complete list; anything missed here is never assessed or treated.
 
 - **Source**: internal (employees, misconfiguration) vs. external (attackers, partners, regulators)
-- **Nature**: human/deliberate, human/accidental, and natural/environmental
-
-For threats, NIST SP 800-30 provides structured threat-source and threat-event tables — a useful starting point rather than building from scratch. MITRE ATT&CK covers adversary techniques in more detail when the threat landscape is well-defined.
-
-Vulnerabilities are identified in parallel: patch levels, configuration gaps, process weaknesses, and physical exposures. The goal at this stage is completeness — a threat or vulnerability missed here never gets assessed or treated.
+- **Nature**: human/deliberate, human/accidental, natural/environmental
+- **Threat references**: NIST SP 800-30 threat-source and threat-event tables; MITRE ATT&CK for adversary techniques
+- **Vulnerabilities**: patch levels, configuration gaps, process weaknesses, physical exposures
 
 ## The Risk Cycle
 
-Threat agents exploit vulnerabilities in assets → creating risk → if unaddressed, risk materializes as an attack → leading to breach or loss → safeguards are applied → reducing risk to a residual level → new threats and environmental changes restart the cycle.
-
-The cycle never terminates. Risk management is an ongoing program, not a one-time assessment. This is the principle of **continuous improvement** — the threat landscape, business environment, and control effectiveness all change over time, so assessments and treatments must be revisited regularly. A risk accepted last year may be unacceptable today.
+Threat agents exploit vulnerabilities in assets, creating risk; unaddressed risk becomes an attack and a breach; safeguards reduce it to a **residual** level; new threats and changes restart the cycle. Risk management is a continuous program (**continuous improvement**), not a one-time assessment: a risk accepted last year may be unacceptable today.
 
 ## Asset-Focused vs. Threat-Focused Approaches
 

@@ -1,4 +1,4 @@
-Several statements of principle predate or sit beside the professional codes. They define acceptable behavior on networks and in handling personal information, and they underlie later law and policy. See [[Professional Ethics]] for the ISC2 code.
+Statements of principle that predate or sit beside the professional codes: acceptable network behavior and handling of personal information. ISC2 code: [[Professional Ethics]].
 
 ## RFC 1087: Ethics and the Internet
 
@@ -39,9 +39,3 @@ Issued in **1973** by the US Department of Health, Education, and Welfare, this 
 - **Purpose limitation.** Information gathered for one purpose cannot be used for another **without consent**.
 - **Correction.** Individuals can correct or amend their records.
 - **Reliability and security.** Organizations that hold personal data must ensure it is reliable for its intended use and must prevent its misuse.
-
-## Key Points
-
-- **RFC 1087 (IAB): five unethical activities**: unauthorized access, disruption, wasted resources, loss of integrity, loss of privacy.
-- **Ten Commandments (Computer Ethics Institute)**: do no harm, no snooping, no theft, respect intellectual property, think about consequences.
-- **Fair Information Practices (1973)**: transparency, access, consent for new uses, correction, and security of personal data.

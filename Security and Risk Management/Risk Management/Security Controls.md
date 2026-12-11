@@ -1,4 +1,4 @@
-Controls are selected after risk response decisions to treat identified risks. They are classified by *category* (what the control is) and *function* (what it does). Most real-world controls span multiple functions. See [[Risk Response]] for how treatment decisions drive control selection and [[Defense in Depth]] for how controls layer together.
+Controls are selected after the risk response decision to mitigate. They are classified by *category* (what the control is) and *function* (what it does). See [[Risk Response]] and [[Defense in Depth]] for how controls layer.
 
 ## Categories
 
@@ -8,22 +8,22 @@ Controls are selected after risk response decisions to treat identified risks. T
 
 ## Functional Types
 
-Apply across all three categories — the same control can serve multiple functions.
+Apply across all three categories — the same control can serve multiple functions, and category and function are independent (a camera is Physical and Detective; a firewall is Technical and Preventive).
 
-| Function | Purpose |
-|---|---|
-| **Preventive** | Stop an incident before it occurs |
-| **Detective** | Identify an incident in progress or after the fact |
-| **Corrective** | Reduce the impact of an incident and restore normal operations |
-| **Deterrent** | Discourage threat agents from attempting an attack |
-| **Recovery** | Restore systems and operations after an incident |
-| **Compensating** | Substitute for a primary control that cannot be implemented |
-| **Directive** | Guide behavior through policy or instruction |
+| Function | Purpose | Example |
+|---|---|---|
+| **Preventive** | Stop an incident before it occurs | Firewall, door lock, access control |
+| **Detective** | Identify an incident in progress or after the fact | IDS, audit logs, cameras |
+| **Corrective** | Reduce the impact of an incident and restore normal operations | Patching, incident response |
+| **Deterrent** | Discourage threat agents from attempting an attack | Visible cameras, warning banners, guards |
+| **Recovery** | Restore systems and operations after an incident | Backups, alternate site |
+| **Compensating** | Substitute for a primary control that cannot be implemented | Extra monitoring where MFA cannot be deployed |
+| **Directive** | Guide behavior through policy or instruction | Acceptable use policy, signage |
 
 ## Security Control Assessment (SCA)
 
-A formal evaluation of security infrastructure and individual mechanisms against a baseline or reliability expectation. SCA verifies that controls are implemented correctly, operating as intended, and producing the desired outcome. It is distinct from selecting controls — selection decides what to implement; assessment determines whether what was implemented actually works.
+Formal evaluation of controls against a baseline or reliability expectation: are they implemented correctly, operating as intended, and producing the desired outcome? Selection decides what to implement; assessment checks that it works.
 
 ## Monitoring and Measurement
 
-Controls must be monitored continuously after implementation to quantify their benefit and detect degradation. Monitoring answers whether a control is still effective over time — not just at the point of deployment. Metrics feed back into risk assessments and support decisions about whether to adjust, replace, or add controls.
+Controls are monitored continuously after deployment to quantify their benefit and detect degradation, not just checked once. Metrics feed back into risk assessments and decide whether to adjust, replace, or add controls.

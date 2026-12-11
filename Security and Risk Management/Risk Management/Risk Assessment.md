@@ -1,4 +1,4 @@
-Risk assessment identifies and evaluates risk so it can be prioritized and addressed. The two main approaches differ in how they express risk — as relative ratings or as dollar figures. See [[Risk Management Concepts]] for the foundational terminology.
+Identifies and evaluates risk so it can be prioritized and addressed. Approaches differ in how they express risk: dollar figures or relative ratings. Terminology: [[Risk Management Concepts]].
 
 ## Quantitative Assessment
 
@@ -9,7 +9,7 @@ Produces dollar-denominated outputs, enabling direct cost-benefit comparisons.
 | **AV** (Asset Value)                | Monetary value of the asset                           | —         |
 | **EF** (Exposure Factor)            | Percentage of asset value lost in a single loss event | 0–100%    |
 | **SLE** (Single Loss Expectancy)    | Cost of one occurrence of the threat                  | AV × EF   |
-| **ARO** (Annual Rate of Occurrence) | Expected frequency of the threat per year — a stable probability, not something that drifts because the event happened to occur or not occur recently; it only changes if the underlying circumstances do | —         |
+| **ARO** (Annual Rate of Occurrence) | Expected frequency of the threat per year; a stable probability that changes only when circumstances change, not because the event did or did not just occur | —         |
 | **ALE** (Annual Loss Expectancy)    | Expected annual cost of the risk                      | SLE × ARO |
 
 **Safeguard cost-benefit**: the value of a safeguard is calculated as:
@@ -40,7 +40,6 @@ Risk analysis conclusions must be communicated to stakeholders. Reports come in 
 Key artifacts:
 - **Risk register** — a living document listing identified risks, their ratings, owners, and treatment decisions
 - **Heat map** — a visual likelihood × impact grid that communicates risk posture at a glance
-- **Logs** — records of assessments, decisions, and control changes that support audit and accountability
 
 ## Semi-Quantitative Assessment
 

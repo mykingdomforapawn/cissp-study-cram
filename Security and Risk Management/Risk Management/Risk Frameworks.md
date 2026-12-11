@@ -1,4 +1,4 @@
-Frameworks provide repeatable processes, common vocabulary, and defensible decisions that ad-hoc risk management lacks. Two NIST frameworks are the most widely used; others are worth recognizing by name and purpose.
+Frameworks give risk management repeatable processes, a common vocabulary, and defensible decisions. The two NIST frameworks are the most widely used; others are worth recognizing by name and purpose.
 
 ## NIST CSF (Cybersecurity Framework)
 
@@ -11,7 +11,7 @@ Outcome-based and voluntary — defines *what* to achieve, not *how*. Organized 
 5. **Respond** — take action when an incident is detected
 6. **Recover** — restore capabilities after an incident
 
-**Version note:** Govern arrived with CSF 2.0 in 2024. CSF 1.1 had five functions, Identify through Recover, and a great deal of existing documentation, training material, and tooling still describes it that way. Adding Govern was an acknowledgement that the other five presuppose someone has set the risk strategy and assigned accountability — previously treated as context, now part of the framework itself. See [[Security Control Frameworks]].
+**Version note:** CSF 1.1 had five functions (Identify through Recover); Govern arrived with CSF 2.0 in 2024. Much existing material still describes five. Related frameworks: [[Security Control Frameworks]].
 
 ## NIST RMF (Risk Management Framework, SP 800-37)
 

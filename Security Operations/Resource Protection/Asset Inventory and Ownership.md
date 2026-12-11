@@ -22,16 +22,12 @@ Every asset has a named **owner** who is accountable for its classification, its
 
 Assets that have value but no physical form, and whose protection is largely legal rather than technical:
 
-- **Patents** — protect an invention for a limited term in exchange for public disclosure.
-- **Trademarks** — protect names, logos, and brand identity.
-- **Copyrights** — protect expression: source code, documentation, media.
-- **Trade secrets** — protect value through secrecy itself, with no registration and no expiry, but no protection at all once disclosed. This is the one where security controls are the protection mechanism.
+Patents, trademarks, copyrights, and trade secrets (legal detail and durations in [[Laws]]). Trade secrets are the one type where security controls *are* the protection mechanism: no registration, no expiry, and no protection once disclosed.
 
-See [[Laws]] for the legal detail. Intangible assets belong in the inventory because they need owners, valuation, and protection decisions like anything else.
+Intangible assets belong in the inventory because they need owners, valuation, and protection decisions like anything else.
 
 ## Key Points
 
 - Inventory precedes every other control — **unknown assets are unmanaged assets**.
 - Every asset needs a **named owner**, not a department.
 - **Software inventory drives patch scope**; shadow IT is unpatched by definition.
-- **Trade secrets lose all protection on disclosure**, unlike patents, trademarks, and copyrights, which are registered and time-bounded.

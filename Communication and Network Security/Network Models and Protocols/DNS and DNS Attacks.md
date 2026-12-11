@@ -36,7 +36,7 @@ DNS was designed without authentication: the resolver trusts the **first respons
 
 **Domain hijacking** (domain theft) is taking over the **registration** of a domain: through stolen registrar credentials, social engineering of the registrar, an expired registration that the attacker re-registers, or abuse of the transfer process. The attacker then controls the real DNS records, so every resolver worldwide points to them and even DNSSEC does not help (they can re-sign). Defenses: **registrar lock**, strong MFA on the registrar account, auto-renewal with monitored contact addresses, and monitoring of WHOIS and NS records.
 
-A related trick is **typosquatting** / URL hijacking: registering a lookalike name (examp1e.com, example.co) and waiting for mistyped visits or for use in phishing.
+A related trick is **typosquatting** / URL hijacking: registering a lookalike name (examp1e.com, example.co) and waiting for mistyped visits or phishing (see [[Social Engineering]]).
 
 ## Homograph Attack
 
