@@ -9,6 +9,8 @@ Structured approaches for implementing, measuring, and communicating security co
 - **SP 800 series** — originally for US federal agencies, now the de-facto standard for detailed technical controls. Free and more prescriptive than ISO.
 - **Cybersecurity Framework (CSF)** — higher-level risk lifecycle organized into functions rather than controls. Functions and version history are in [[Risk Frameworks]], as is the **RMF** (SP 800-37).
 
+**FedRAMP (Federal Risk and Authorization Management Program)** — a US government-wide program that standardizes security assessment, authorization, and **continuous monitoring** for the cloud products and services federal agencies use. Unlike the CSF (critical infrastructure and commercial organizations), ISO 27001 (nation- and industry-agnostic ISMS), or CIS (configuration benchmarks for operating systems, applications, and hardware), it is specific to cloud services sold to the federal government.
+
 **COBIT (Control Objectives for Information and Related Technologies)** — a *governance* framework aligning IT goals with business goals ("does this IT project help the business?"). Heavily used by auditors and for regulatory compliance (SOX). Six principles:
 - **Provide stakeholder value** — IT exists to deliver value to those with a stake
 - **Holistic approach** — people, process, and technology together

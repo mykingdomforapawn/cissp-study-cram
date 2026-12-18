@@ -23,8 +23,10 @@ Awareness programs are easy to run and hard to evaluate. Useful metrics:
 
 - **Phishing simulation click-through rate** — the most common, declining trend over time indicates improving awareness.
 - **Report rate** — even better: how many people actively report suspicious emails rather than just not clicking.
-- **Quiz and assessment scores** — measures recall, but not behavior change.
-- **Incident trends** — fewer personnel-caused incidents over time is the real outcome metric, though attribution is noisy.
+- **Quiz and assessment scores** — measures recall, but not behavior change. Test immediately after the event **and again months later**, since the delayed score shows what was retained.
+- **Incident trends** — fewer personnel-caused incidents over time is the real outcome metric, though attribution is noisy. Compare incident and violation rates before and after training, using indicators collected over time.
+
+Not valid measures: **attendance or completion** (showing up proves nothing about learning or behavior), **fines** for incidents (crude compliance pressure), and **publicly listing** employees who caused incidents (shaming, and unethical). Evaluation should be ongoing, to prove a return on the security investment.
 
 ## Social Engineering as a Focus
 

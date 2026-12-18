@@ -21,6 +21,7 @@ Choosing between them is a trade-off between **convenience and data location**. 
 ## Remote Connection Security
 
 - **Encrypt the channel**: VPN, TLS, or SSH. Never a protocol that exposes credentials or data in transit — see [[Virtual Private Networks]].
+- **Avoid untrusted Wi-Fi**: when a company device has its own cellular link, policy normally requires it over hotel or other open Wi-Fi. A shared network exposes the session to interception and eavesdropping, so credentials captured there can be replayed later against the company (see [[Wireless Attacks]]).
 - **Strong authentication**: **MFA is the baseline** for remote access, because a password alone is exposed to phishing, reuse, and keylogging with no compensating physical control. Certificates or device identity authenticate the machine as well as the user.
 - **Callback** is the legacy control: the server hangs up and dials the user back at a **pre-registered number**, proving location. Defeated by **call forwarding** and useless for mobile users; it is authentication by location.
 - **Caller ID filtering** is the weaker relative — spoofable.

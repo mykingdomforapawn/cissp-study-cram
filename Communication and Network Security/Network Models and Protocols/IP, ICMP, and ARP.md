@@ -6,7 +6,9 @@
 
 | | IPv4 | IPv6 |
 |---|---|---|
-| Address size | 32 bits, dotted decimal (192.168.1.10) | 128 bits, hexadecimal groups (2001:db8::1) |
+| Address size | 32 bits (4 bytes), dotted decimal (192.168.1.10) | 128 bits (16 bytes), hexadecimal groups (2001:db8::1) |
+| Loopback | An entire block, 127.0.0.0/8 | A single address, ::1 |
+| QoS | Type of service field | Traffic class and flow label fields |
 | Address space | About 4.3 billion, exhausted | Effectively unlimited |
 | NAT | Needed to stretch the address space | Designed to be unnecessary |
 | IPsec | Optional add-on | Built into the specification (though still optional to use) |

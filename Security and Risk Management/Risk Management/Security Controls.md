@@ -27,3 +27,7 @@ Formal evaluation of controls against a baseline or reliability expectation: are
 ## Monitoring and Measurement
 
 Controls are monitored continuously after deployment to quantify their benefit and detect degradation, not just checked once. Metrics feed back into risk assessments and decide whether to adjust, replace, or add controls.
+
+- A control whose benefit cannot be **quantified, evaluated, or compared** cannot be shown to provide security, so every control needs a way to measure it.
+- Effectiveness is often a **degree of improvement** (fewer incidents, shorter detection time), not an absolute count of breaches prevented or attacks thwarted.
+- Monitoring can be **native** to the control (its own logs and reports) or **external**, supplied by another system when the control cannot report on itself.

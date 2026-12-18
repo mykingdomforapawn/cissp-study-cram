@@ -4,7 +4,7 @@ Major legal areas that intersect with security. Classification and enforcement: 
 
 Each type protects something different for a different length of time:
 
-- **Copyright** — protects the expression of an idea (source code, documentation, media); automatic on creation, lasts 70 years after the death of the last surviving author
+- **Copyright** — protects the expression of an idea (source code, documentation, media); automatic on creation, lasts 70 years after the death of the last surviving author. The **Digital Millennium Copyright Act (DMCA)** is the US law that prohibits circumventing the technical protection mechanisms (such as DRM, see [[Data Protection Methods]]) a copyright holder places on a work
 - **Trademark** — protects brand identifiers (names, logos, slogans) that distinguish a company's goods/services; use ™ while registration is pending, ® once it's granted
 - **Patent** — protects inventions and novel processes, but not abstract ideas or mathematical algorithms themselves; requires registration, lasts 20 years from the application date, then enters the public domain
 - **Trade secret** — protects confidential business information (formulas, algorithms) that derives value from secrecy; protected only as long as it stays secret, no registration or expiration — and no protection at all once the information is voluntarily published
