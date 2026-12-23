@@ -9,6 +9,8 @@ Two concepts that define legal and ethical responsibility in security:
 - **Due Diligence** — investigating and understanding risk; knowing what you *should* do (reviewing the inventory and finding unpatched systems).
 - **Due Care** — implementing controls to address known risks; *doing* it (applying the patches).
 
+- **Prudent person rule** — the standard both are judged against: act as a person of ordinary prudence and judgment would in similar circumstances, with caution and foresight. A documented, well-considered risk response (for example, technology and procedure changes after investigating a new threat) is a prudent action. Not to be confused with risk *transfer*, which shifts the loss to another party.
+
 Diligence without care is negligence: an organization that identified a vulnerability and did nothing is liable when a breach results.
 
 ## Assessment and Audit Methods

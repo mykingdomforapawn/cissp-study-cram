@@ -22,6 +22,10 @@ Both are defined in [[Ciphers]]. For egress monitoring:
 - **Steganography** lets exfiltrated data pass as an ordinary picture or audio file. It is hard to detect; signs include files larger than they should be, or file hashes that differ from known originals.
 - **Watermarking** lets a DLP system recognize watermarked documents leaving the network and block them, working as a classification label.
 
+## Paths That Bypass the Edge
+
+Edge DLP and firewall logs only see traffic that crosses the monitored network. A company device with its own **cellular data**, tethering to a phone, or a second network adapter is an **out-of-band path** that skips them entirely, so an empty log does not prove nothing left. Endpoint DLP, device controls, and restricting unmanaged connections close the gap.
+
 ## The Encryption Problem
 
 Encrypted traffic hides its content from network DLP. An attacker or insider who encrypts data before sending it, or uses an encrypted channel, defeats content inspection. Responses:

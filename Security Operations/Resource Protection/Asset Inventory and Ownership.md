@@ -1,5 +1,7 @@
 You cannot protect, patch, or decommission what you do not know you have. Inventory is the operational foundation under classification ([[Identifying and Classifying Assets]]), vulnerability management ([[Vulnerability Management Workflow]]), and configuration management ([[Configuration Management]]).
 
+The primary goal of asset management is **preventing loss** by tracking and protecting assets across their lifetime. Accurate inventories, patching, and finding intangible assets are means to that end.
+
 ## Ownership
 
 Every asset has a named **owner** who is accountable for its classification, its protection requirements, and the decision to retire it, and a **custodian** who operates it day to day (see [[Organizational Roles and Responsibilities]] and [[Data Roles]]). Ownership that lands on "IT" in general is ownership by nobody: it is the gap where unpatched, unmonitored, and unbudgeted systems live.

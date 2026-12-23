@@ -33,6 +33,8 @@ A packet with a private source address arriving from the internet is **spoofed b
 
 **Stateful NAT** is the key property: the translator keeps a **translation table** of internal address/port to external address/port per session, and uses it to map replies back to the right host. It therefore **tracks the state of each connection** and times entries out. Because an unsolicited inbound packet matches no table entry, it has nowhere to go and is dropped.
 
+Static NAT is appropriate for publishing hosts in a **screened subnet** or **extranet** that use private addresses. Using it to expose hosts on the internal **LAN** to outsiders is not. NAT works at layers 3 and 4, so it is not tied to a VLAN, which is layer 2.
+
 **Port forwarding** (destination NAT) is the deliberate exception: a static rule maps an external port to an internal host, creating the inbound path that NAT otherwise prevents.
 
 ## NAT Is Not a Firewall

@@ -48,7 +48,7 @@ Remote administration is remote access with the highest possible privilege: **ou
 
 ## Third-Party Connectivity
 
-Partners, suppliers, managed service providers, and customers often need a connection into the network. Each one is a **trust relationship that bypasses the perimeter**, and the organization inherits the weaker party's security.
+Partners, suppliers, managed service providers, and customers often need a connection into the network. Each one is a **trust relationship that bypasses the perimeter**, and the organization inherits the weaker party's security. Cloud services and telecommuters count as well; links between the organization's own branches do not, because no outsider is connected.
 
 - **Formalize it before connecting**: an agreement covering security requirements, permitted access, incident notification, audit rights, and termination. **ISA** (interconnection security agreement) describes the technical connection; MOU/MOA, SLA, and contracts cover the relationship (see [[Vendor, Consultant, and Contractor Agreements]]).
 - **Assess the third party** before and periodically after connection, and treat their compromise as a plausible path into you — the supply chain attack pattern in [[Supply Chain Risk Management]].

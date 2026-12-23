@@ -1,5 +1,7 @@
 Risk management is a continuous process with four activities: *risk assessment* (identifying assets, threats, and vulnerabilities), *risk analysis* (quantifying or qualifying the resulting risk), *risk response* (deciding what to do about it), and *risk awareness* (keeping stakeholders informed so decisions are grounded in shared understanding of exposure). See [[Threat Modeling]] for how threats are enumerated.
 
+The same process is often grouped into two primary elements: **risk assessment** (examining the environment, rating each threat by likelihood and severity, and costing countermeasures) and **risk response** (weighing countermeasures by cost/benefit, adjusting for priorities and resources, and proposing options to senior management). Risk awareness is a separate effort and is about informing, not deciding.
+
 ## Terminology
 
 - **Asset** — anything of value to the organization (data, systems, reputation, people).
