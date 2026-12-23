@@ -10,6 +10,14 @@
 - But it covers **only the paths it reaches**: untested branches, error handlers, and administrative functions behind authentication are easily missed.
 - And it can **modify or destroy data**, since the inputs it submits are real. **Dynamic testing belongs in a test environment**; running it against production risks both damage and misleading results.
 
+## Interactive Application Security Testing
+
+**IAST** places an **agent or sensor inside the running application** and observes code execution, data flow, and library calls while the application is exercised by functional tests, QA, or a DAST scan. It combines the runtime view of DAST with the code-level visibility of SAST.
+
+- Findings point to the **exact line of code and the request that triggered it**, with few false positives.
+- Like DAST, it only sees the **paths that actually get exercised**.
+- It needs access to the running application and adds instrumentation overhead, so it belongs in test environments and CI/CD pipelines, not production.
+
 ## Fuzz Testing
 
 **Fuzzing** submits large volumes of **invalid, unexpected, malformed, or random** input to find inputs the software does not handle safely — crashes, hangs, memory corruption, or unhandled exceptions. It is looking for **failures of input handling**, which is where a large share of exploitable vulnerabilities live.

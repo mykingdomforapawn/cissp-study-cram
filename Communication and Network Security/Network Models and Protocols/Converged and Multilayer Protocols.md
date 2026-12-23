@@ -15,6 +15,8 @@ TCP/IP is a **multilayer protocol** suite: a web request is HTTP inside TCP insi
 |---|---|---|
 | **Fibre Channel over Ethernet (FCoE)** | Storage area network traffic over 10 Gbps+ Ethernet | Replaces dedicated Fibre Channel switching; operates at layer 2, not routable |
 | **iSCSI** | SCSI storage commands over IP | Routable, cheaper SAN; needs isolation (dedicated VLAN) and CHAP authentication, as it is cleartext by default |
+| **InfiniBand over Ethernet (RoCE)** | High-performance, low-latency data center and HPC interconnect carried over Ethernet | Used for clusters and storage; assume a trusted, isolated fabric with little authentication |
+| **Compute Express Link (CXL)** | High-speed interconnect that lets CPUs, accelerators, and memory share resources | Extends the system bus across devices, so memory and devices are exposed beyond a single machine; isolation and access control matter |
 | **MPLS** (Multiprotocol Label Switching) | Carrier WAN transport for any protocol | Private but **not encrypted**; see [[Switching and WAN Technologies]] |
 | **VoIP** | Voice over the data network | See below |
 | **SDN** | Network control over the data network | See below |

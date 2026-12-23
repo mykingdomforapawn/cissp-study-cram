@@ -20,6 +20,7 @@ A **security group** is a collection of entities, usually users but also applica
 | **SD-WAN** | Management of wide-area links, steering traffic over the best path between sites and clouds |
 | **SDS** (software-defined storage) | Storage pooled and managed through software, independent of the hardware |
 | **SDDC** (software-defined data center) | Compute, network, storage, and security all virtualized and managed as software |
+| **Software-defined security** | Security controls (firewall rules, segmentation, access policy, monitoring) defined as code and enforced centrally and automatically, instead of configured box by box |
 
 **Benefits:** agility, automation, consistent policy, and central visibility. **Concerns:**
 - The **controller is a high-value target** and a single point of failure. Compromising it gives control of the whole network.

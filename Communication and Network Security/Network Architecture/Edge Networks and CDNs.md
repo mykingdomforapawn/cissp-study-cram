@@ -6,6 +6,8 @@ Related terms: **edge computing** (processing at or near the data source), **fog
 
 From the network view, edge means: more locations to secure, more links to protect, and policy that must follow the data to wherever it is processed. **SASE** (secure access service edge) is the response on the service side, delivering firewalling, secure web gateway, CASB, and zero trust access from cloud points of presence near the user rather than from a corporate data center.
 
+**Peering** is a direct interconnection between two networks (ISPs, cloud providers, CDNs, large enterprises) to exchange traffic directly, as opposed to buying **transit** through a third network. It reduces latency and cost and gives the organization more control over the path. Peering points are also trust boundaries: the peer is a third party, so traffic is filtered and monitored at ingress and egress as it is at any other edge.
+
 ## Content Distribution Networks
 
 A **content distribution network (CDN)** is a geographically distributed set of **caching servers** that serve copies of content (static files, video, software updates, whole web front ends) from a location close to each user. The origin server is contacted only for cache misses and dynamic content.

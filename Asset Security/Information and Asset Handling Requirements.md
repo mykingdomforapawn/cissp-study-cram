@@ -3,7 +3,7 @@ Once an asset is classified (see [[Identifying and Classifying Assets]]), the cl
 - **Data maintenance** — keeping data accurate, current, and consistent with its classification as it is used and modified
 - **DLP (Data Loss Prevention)** — monitors and blocks unauthorized movement of sensitive data; network, endpoint, and cloud forms are covered in [[Egress Monitoring]], and CASB in [[Data Protection Methods]]
 - **Labeling** — marking data (headers, footers, metadata, physical media stickers) with its classification so handlers know the rules without a lookup. Media-specific rules are in [[Media Management]]
-- **Collection limitations** — collect only the data needed for the stated purpose, which reduces both handling burden and breach exposure. A core privacy principle, echoed in the GDPR's data minimization requirement (see [[Laws]])
+- **Data collection and collection limitations** — collect only the data needed for the stated purpose, which reduces both handling burden and breach exposure. A core privacy principle, echoed in the GDPR's data minimization requirement (see [[Laws]])
 - **Data location** — where data is stored and processed, particularly across borders; see [[Data Localization and Sovereignty]]
 - **Storing sensitive data** — storage controls match the classification tier (encryption, access restriction, physical security for media). Backups are included: an off-site copy needs a secured, access-controlled facility, not just an unstaffed warehouse
 - **Destruction** — deleted data remains on the media until overwritten (**data remanence**), so the sanitization method must match both the classification and the media type:
