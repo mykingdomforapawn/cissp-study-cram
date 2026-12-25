@@ -23,6 +23,7 @@ A **master image** captures an entire hardened, configured system so it can be d
 ## Automation
 
 - **Infrastructure as code and immutable infrastructure** — configuration as version-controlled definitions, with changes made by replacing systems rather than modifying them (see [[Microservices, IaC, and Immutable Architecture]]).
+- **Configuration management systems** — tools that connect to systems over the network to check and apply configuration. A useful side effect is **hardware asset inventory**: they confirm which systems are on the network and running. They verify changes but are not the change management process, they cannot see offline media such as removable drives, and they track tangible assets rather than intangibles.
 - **Continuous enforcement** — tooling reapplies the baseline on a schedule, so manual changes are reverted rather than merely noticed.
 
 ## Configuration Drift

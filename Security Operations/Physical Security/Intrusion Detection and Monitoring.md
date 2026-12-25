@@ -27,6 +27,7 @@ A physical IDS has **sensors**, a **control panel**, and **alerting** to guards 
 - **Auxiliary:** connects directly to police or fire stations.
 - **Deterrent/repellent** alarms (loud, bright) scare intruders off. **Silent notification** alarms alert staff.
 - **Protect the alarm itself:** **tamper protection**, **backup power**, and secure signaling (such as cellular backup if lines are cut). It should fail in a way that raises an alert.
+- **Heartbeat sensor:** a **test signal** sent constantly or at intervals over the path between sensors and the monitoring station. If the station misses it, the alarm triggers, so cutting power or cables or jamming the radio link cannot silence the system unnoticed. It is **not** a pulse detector, and it is different from backup power.
 
 **Tuning:** poorly tuned sensors give **false positives** that teach staff to ignore alarms, or **false negatives** that miss real events.
 

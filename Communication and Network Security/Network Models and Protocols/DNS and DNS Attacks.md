@@ -26,7 +26,7 @@ DNS was designed without authentication: the resolver trusts the **first respons
 
 ## Defenses Against DNS Poisoning
 
-- **DNSSEC** (DNS Security Extensions): authoritative servers **digitally sign** records; a validating resolver checks the signature chain up to the root. It provides **integrity and origin authentication, not confidentiality**, and protects the resolver-to-authoritative leg. Adoption is partial.
+- **DNSSEC** (DNS Security Extensions): authoritative servers **digitally sign** records; a validating resolver checks the signature chain up to the root. The trust chain depends on **public-key cryptography and key management** (a PKI-style hierarchy), which is why DNSSEC needs PKI support and not HTTPS or an HSM. It provides **integrity and origin authentication, not confidentiality**, and protects the resolver-to-authoritative leg. Adoption is partial.
 - **DNS over HTTPS (DoH)** and **DNS over TLS (DoT)** encrypt the **client-to-resolver** leg, stopping on-path spoofing and eavesdropping. Trade-off: DoH bypasses enterprise DNS filtering and monitoring unless the organization controls the resolver.
 - **Resolver hardening**: random source ports and transaction IDs, limiting recursion to internal clients, keeping resolver software patched, short cache TTLs for critical records, and **split DNS** (internal names never visible outside).
 - **Client hardening**: protect the hosts file and network settings with endpoint controls, use DHCP snooping and DAI on switches to stop rogue DHCP/ARP, and run a **DNS filtering / sinkhole** service that blocks known malicious domains.

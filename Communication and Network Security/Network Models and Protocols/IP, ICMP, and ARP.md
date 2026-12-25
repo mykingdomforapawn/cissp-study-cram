@@ -14,7 +14,10 @@
 | IPsec | Optional add-on | Built into the specification (though still optional to use) |
 | Configuration | Manual or DHCP | **Stateless autoconfiguration (SLAAC)** or DHCPv6 |
 | Broadcast | Yes | No; multicast and anycast instead |
+| Loop prevention | **Time to live (TTL)** field | **Hop limit** field |
 | Header | Variable, with checksum and fragmentation by routers | Fixed 40 bytes, simpler, fragmentation only by the sender |
+
+**TTL** (IPv4) and **hop limit** (IPv6) are counters that each router decrements; at zero the packet is dropped. This stops a packet from circulating forever in a routing loop, and it is also what traceroute exploits. Sliding windows and acknowledgment numbers are TCP fields (transport layer), not protection against looping packets.
 
 Security notes on IPv6: it is often **enabled by default and unmonitored**, so an attacker can use it to bypass IPv4-only filters; **dual stack** doubles the attack surface; the loss of NAT exposes hosts directly; and link-local **neighbor discovery** can be spoofed like ARP. **Scope** also matters: an address can be link-local (fe80::), unique local (fc00::/7, the private range), or global.
 

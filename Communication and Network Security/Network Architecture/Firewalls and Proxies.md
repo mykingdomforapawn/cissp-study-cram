@@ -20,6 +20,8 @@ A **firewall** enforces a policy on traffic crossing a boundary between zones of
 
 A **multihomed firewall** has more than one network interface, so it can sit between several zones at once; a **dual-homed** host has exactly two, with IP forwarding disabled so that nothing passes except through the firewall software.
 
+A **TCP wrapper** is a **host-based** access control for network services: it checks the connecting host or user against allow and deny lists before the service runs. It acts as a basic firewall on one system, not a network device.
+
 ## Deployment Architectures
 
 | Architecture | Layout | Trade-off |

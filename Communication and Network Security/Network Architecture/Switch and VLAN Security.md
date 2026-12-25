@@ -47,6 +47,8 @@ Stated positively, before the attacks on them:
 - **Reduced exposure to sniffers** — a captured frame only reveals its own VLAN's traffic.
 - **Flexibility** — membership is a configuration setting, so segments are changed without recabling, and a user keeps their VLAN wherever they plug in.
 
+**VLANs versus subnets.** A VLAN is created on a **switch** (layer 2). A **subnet** is created by **IP addressing and a subnet mask** (layer 3), not by a router; a router only moves traffic between subnets. In practice each VLAN is given its own subnet. A **multilayer (layer 3) switch** adds a routing function, so it can carry traffic between VLANs without a separate router.
+
 What a VLAN does **not** do: **encrypt anything**. Traffic inside a VLAN is cleartext unless something else encrypts it, and a VLAN is a configuration boundary rather than a cryptographic one.
 
 ## The Three Meanings of Port Security
